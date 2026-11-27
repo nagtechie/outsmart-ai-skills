@@ -1,0 +1,67 @@
+{
+  "game_mode": "trick_classifier",
+  "title": "Trick the Animal Classifier!",
+  "age_band": "9-11",
+  "subject": "technology",
+  "theme": "robot",
+  "motto": "Predict First. Trust, But Verify!",
+  "intro": "You are training Bot-3PO to recognize BIRDS! Pick the rules you think define a bird, lock in which sneaky edge-case creature will break your rule, then unleash the test lab!",
+  "target_category": "BIRD",
+  "predict_question": "Before running the test: if your only rule is 'Has Wings + Can Fly = Bird', which real animal will break your classifier?",
+  "hints": [
+    "Hint 1 (Nudge): Think about a bird that wears a tuxedo and swims—and a mammal that flies at night!",
+    "Hint 2 (Analogy): A rule that works for robins and eagles can still get tricked by unusual cousins.",
+    "Hint 3 (First Step): Ask: what single feature do ALL birds share that bats, bees, and drones do NOT have? (Hint: feathers!)"
+  ],
+  "rules": [
+    {"id": "has_wings", "label": "Has Wings"},
+    {"id": "can_fly", "label": "Can Fly"},
+    {"id": "lays_eggs", "label": "Lays Eggs"},
+    {"id": "has_feathers", "label": "Has Feathers"},
+    {"id": "has_beak", "label": "Has a Beak"}
+  ],
+  "test_items": [
+    {
+      "name": "Robin",
+      "emoji": "🐦",
+      "is_target": true,
+      "traits": ["has_wings", "can_fly", "lays_eggs", "has_feathers", "has_beak"],
+      "note": "Classic songbird—almost any bird rule catches this one."
+    },
+    {
+      "name": "Penguin",
+      "emoji": "🐧",
+      "is_target": true,
+      "traits": ["has_wings", "lays_eggs", "has_feathers", "has_beak"],
+      "note": "EDGE CASE! Penguins are real birds, but they CANNOT fly—they swim!"
+    },
+    {
+      "name": "Bat",
+      "emoji": "🦇",
+      "is_target": false,
+      "traits": ["has_wings", "can_fly"],
+      "note": "EDGE CASE! Bats have wings and fly, but they are mammals with fur, not birds!"
+    },
+    {
+      "name": "Platypus",
+      "emoji": "🦫",
+      "is_target": false,
+      "traits": ["lays_eggs", "has_beak"],
+      "note": "EVIL EDGE CASE! A platypus has a duck-like bill and lays eggs, yet it's a mammal!"
+    },
+    {
+      "name": "Ostrich",
+      "emoji": "🦤",
+      "is_target": true,
+      "traits": ["has_wings", "lays_eggs", "has_feathers", "has_beak"],
+      "note": "EDGE CASE! Huge bird with feathers and wings, but too heavy to fly!"
+    },
+    {
+      "name": "Paper Airplane / Drone",
+      "emoji": "✈️",
+      "is_target": false,
+      "traits": ["has_wings", "can_fly"],
+      "note": "EDGE CASE! Has wings and flies, yet it isn't even alive!"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_number": 5,
+  "title": "The Rocket Fuel Fraction Check",
+  "subject": "math",
+  "age_band": "9-11",
+  "theme": "wildcard",
+  "series_characters": "Detective Vera & Bot-3PO",
+  "motto": "Predict First. Trust, But Verify!",
+  "learning_objective": "Check every step of an AI math solution by solving it yourself first—and decide if Bot-3PO slipped up OR nailed it!",
+  "warmup_concept": "Smart math detectives never guess whether a robot is right or wrong. First make your own plan, then check every single number step by step.",
+  "zero_error_wildcard": true,
+  "difficulty": {
+    "error_count": 0,
+    "subtlety": "plausible"
+  },
+  "predict_first_prompt": "STOP before reading Bot-3PO! A tiny rocket tank holds 24 liters of fuel. Stage 1 uses 1/3 of the tank. Stage 2 uses 2/8 of the FULL tank. Estimate or solve how many liters are left!",
+  "ai_prompt_shown": "Ask Bot-3PO: A rocket tank holds 24 liters. Stage 1 uses 1/3 of the tank and Stage 2 uses 2/8 of the full tank. How many liters remain?",
+  "ai_output_title": "Bot-3PO's Step-by-Step Math Log",
+  "ai_output_paragraphs": [
+    "Start with the total fuel in the rocket tank: 24 liters.",
+    "For Stage 1, find 1/3 of 24 liters. Since 24 divided by 3 equals 8, Stage 1 uses 8 liters.",
+    "For Stage 2, notice a neat shortcut: 2/8 is the same fraction as 1/4! Find 1/4 of 24 liters: 24 divided by 4 equals 6 liters.",
+    "Add the fuel used in both stages together: 8 liters + 6 liters = 14 liters used in total.",
+    "Subtract the used fuel from the full tank: 24 liters - 14 liters = 10 liters left in the tank."
+  ],
+  "investigation_prompt": "Test every single math step on paper! Did Bot-3PO hide a mistake, OR did Bot-3PO pass this check 100%? Show your own math proof below!",
+  "verify_prompt": "How I Checked This (my own math steps, drawing a bar model, or working backward):",
+  "fool_me_next_prompt": "What math trick could fool me next time, and how will I double-check it?",
+  "parent_defense_prompt": "60-Second Parent Defense: Walk an adult through Step 3 (why 2/8 = 1/4) and prove whether 10 liters is right!",
+  "hints": [
+    "Hint 1 (Nudge): Double-check the shortcut in Line 3—if you cut a pizza into 8 slices and eat 2 slices, is that really 1/4 of the pizza?",
+    "Hint 2 (Analogy): Work backward! Start with Bot-3PO's final answer (10) and add back Stage 1 and Stage 2. Do you land right back on 24?",
+    "Hint 3 (First Step): Compute 2/8 of 24 the long way too: 24 divided by 8 is 3, and 3 times 2 is 6. Does that match Line 3?"
+  ],
+  "badge_label": "Myth Buster",
+  "answer_key": {
+    "is_zero_error": true,
+    "planted_flaws": [],
+    "verification_notes": [
+      "Line 1: Total = 24 liters (Correct).",
+      "Line 2: 1/3 of 24 = 8 liters (Correct).",
+      "Line 3: 2/8 simplifies to 1/4; 1/4 of 24 = 6 liters (Correct—this equivalent-fraction shortcut often makes kids pause and verify!).",
+      "Line 4: 8 + 6 = 14 liters used (Correct).",
+      "Line 5: 24 - 14 = 10 liters remaining (Correct—and 10 + 8 + 6 = 24 checks out!)."
+    ],
+    "discussion_questions": [
+      "Were you tempted to hunt for a fake mistake just because Bot-3PO usually makes errors? How did solving it yourself protect you?",
+      "Why is checking 2/8 = 1/4 two different ways (simplifying AND computing 24 ÷ 8 × 2) such a strong detective habit?"
+    ],
+    "screen_to_world_bonus": "Grab 24 small coins, Legos, or beans! Split them into 3 equal piles to pull out Stage 1 (8), put them back into 8 equal piles to pull out 2 piles for Stage 2 (6), and count the leftover pile (10)!"
+  }
+}

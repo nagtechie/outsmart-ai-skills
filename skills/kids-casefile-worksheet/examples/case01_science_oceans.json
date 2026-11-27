@@ -1,0 +1,60 @@
+{
+  "case_number": 1,
+  "title": "The Deep-Sea Glow Mystery",
+  "subject": "science",
+  "age_band": "9-11",
+  "theme": "ocean",
+  "series_characters": "Detective Vera & Bot-3PO",
+  "motto": "Predict First. Trust, But Verify!",
+  "learning_objective": "Spot hidden science errors in a confident AI report and prove your fixes with real evidence.",
+  "warmup_concept": "Deep under the ocean waves, no sunlight can reach the midnight zone. Many sea creatures make their own blue-green glow to hunt or hide.",
+  "zero_error_wildcard": false,
+  "difficulty": {
+    "error_count": 2,
+    "subtlety": "plausible"
+  },
+  "predict_first_prompt": "STOP before reading Bot-3PO! How do fish see, hunt, or stay safe in dark deep-sea water? Write your own guess first!",
+  "ai_prompt_shown": "Ask Bot-3PO: Explain how deep-sea creatures survive and glow in the midnight zone.",
+  "ai_output_title": "Bot-3PO's Deep-Sea Field Report",
+  "ai_output_paragraphs": [
+    "The midnight zone starts 1,000 meters down. No sunlight reaches it, and the water stays ice cold.",
+    "Because it is dark, deep-sea anglerfish soak up sunlight on their fins at noon. They store that sun power like solar panels to hunt at night.",
+    "Many deep-sea squid and jellies make their own blue-green light. Safe chemical sparks inside their bodies create this cool glow.",
+    "Deep-sea water pushes down with huge force. Deep fish have soft bodies and no air-filled swim bladders, so they do not get crushed.",
+    "All those glowing fish shine so brightly down there! That bright glow makes the midnight zone warmer than a sunny coral reef."
+  ],
+  "investigation_prompt": "Check every line above! Circle suspect line numbers and check a box below. Write each error and your fix, or prove every line is true.",
+  "verify_prompt": "How I Checked This (book, science facts, quick test, or trusted adult):",
+  "fool_me_next_prompt": "What clever trick could fool me next time, and how will I catch it?",
+  "parent_defense_prompt": "60-Second Parent Defense: Explain ONE clue or science fix out loud to an adult to earn your Detective stamp!",
+  "hints": [
+    "Hint 1 (Nudge): Re-read Line 1 carefully, then see if Line 2 and Line 5 agree with what Line 1 already told you!",
+    "Hint 2 (Analogy): Could a solar-powered calculator charge inside a locked closet with zero windows? And does a tiny glow stick heat up a whole icy swimming pool?",
+    "Hint 3 (First Step): Check Line 2 first—if sunlight never reaches the midnight zone, can a deep-sea anglerfish charge up with sunlight?"
+  ],
+  "badge_label": "Bug Hunter",
+  "answer_key": {
+    "is_zero_error": false,
+    "planted_flaws": [
+      {
+        "location": "Line 2",
+        "flaw_type": "factual_hallucination",
+        "what_ai_said": "Anglerfish soak up sunlight on their fins like solar panels.",
+        "correction": "Anglerfish do NOT use sunlight or solar panels! Their glowing lure is powered by glowing bacteria (bioluminescence) living inside the lure.",
+        "why_it_fools_kids": "Solar panels are a real, familiar way to make light, and the sentence sounds super confident—even though it contradicts Line 1 (no sunlight!)."
+      },
+      {
+        "location": "Line 5",
+        "flaw_type": "logic_leap",
+        "what_ai_said": "Because glowing fish are bright, the midnight zone is warmer than a sunny coral reef.",
+        "correction": "Bioluminescence is 'cold light' that gives off almost no heat, and the midnight zone stays near freezing (about 4°C / 39°F)—much colder than a sunny coral reef.",
+        "why_it_fools_kids": "Kids associate light bulbs and fire with heat, so jumping from 'glowing light' to 'warm water' sounds reasonable unless you check Line 1 and think about cold light."
+      }
+    ],
+    "discussion_questions": [
+      "Notice how Line 2 and Line 5 actually contradicted Line 1 inside the exact same AI report! Why can AI contradict itself just three sentences later?",
+      "Which line sounded surprising at first, even though it turned out to be TRUE? (Line 4 about soft bodies and high pressure!)"
+    ],
+    "screen_to_world_bonus": "Grab a flashlight and a glow stick (or watch a quick video of a firefly). Feel the glow stick: notice how chemical light gives off light WITHOUT heat—just like deep-sea bioluminescence!"
+  }
+}
