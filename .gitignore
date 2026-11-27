@@ -11,3 +11,5 @@ output/
 .agents/skills/
 kid-profiles/
 *.png
+!docs/assets/*.png
+docs/video/out/

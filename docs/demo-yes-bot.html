@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trap the Yes-Bot: Ocean Myths Edition</title>
+<style>
+  :root {
+    --primary: #0369a1;
+    --primary-bg: #e0f2fe;
+    --primary-border: #7dd3fc;
+    --primary-dark: #0c4a6e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif;
+    background: #f8fafc;
+    color: #1f2937;
+    margin: 0;
+    padding: 20px 14px 48px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--primary-bg);
+    border: 2.5px solid var(--primary);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .hero-left { display: flex; align-items: center; gap: 14px; }
+  .theme-badge { width: 54px; height: 54px; flex-shrink: 0; }
+  .hero h1 { margin: 0; font-size: 1.45rem; color: var(--primary-dark); }
+  .hero-sub { margin: 4px 0 0; font-size: 0.92rem; color: var(--primary); font-weight: 700; }
+  .score-pill {
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--primary-dark);
+    min-width: 118px;
+  }
+  .motto {
+    background: #fffbeb;
+    border: 2px dashed #d97706;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: #92400e;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card.predict-card {
+    background: #fffdf4;
+    border-color: #f59e0b;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .step-tag.amber { background: #b45309; }
+  .step-tag.green { background: #15803d; }
+  textarea, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-top: 6px;
+  }
+  textarea:focus, input:focus { outline: none; border-color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.secondary { background: #475569; }
+  .btn.amber { background: #d97706; }
+  .btn.green { background: #15803d; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .locked-panel {
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    border-style: dashed;
+  }
+  .hint-box {
+    margin-top: 12px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  .option-grid { display: grid; gap: 12px; margin-top: 12px; }
+  .choice-card {
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #ffffff;
+  }
+  .choice-card:hover { border-color: var(--primary); background: #f8fafc; }
+  .choice-card.selected { border-color: var(--primary); background: var(--primary-bg); }
+  .bot-bubble {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+  .bot-yes { background: #fef3c7; border-left: 4px solid #d97706; }
+  .bot-truth { background: #dcfce7; border-left: 4px solid #15803d; }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .feedback.good { background: #dcfce7; color: #14532d; border: 1.5px solid #22c55e; }
+  .feedback.warn { background: #ffedd5; color: #7c2d12; border: 1.5px solid #fb923c; }
+  .rule-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    margin: 5px 6px 5px 0;
+    border-radius: 999px;
+    border: 2px solid #94a3b8;
+    background: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rule-chip.active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .item-tile {
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .item-tile.pass { border-color: #22c55e; background: #f0fdf4; }
+  .item-tile.fail { border-color: #ef4444; background: #fef2f2; }
+  .bug-line {
+    padding: 10px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+  }
+  .bug-line.flagged { border-color: #dc2626; background: #fef2f2; }
+  .trophy-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #ede9fe 100%);
+    border: 3px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+  .hidden { display: none !important; }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <svg class="theme-badge" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="30" fill="#0369a1"/>
+      <path d="M10,40 Q18,34 26,40 T42,40 T54,40 L54,54 L10,54 Z" fill="#38bdf8"/>
+      <ellipse cx="32" cy="28" rx="13" ry="8" fill="#fbbf24"/>
+      <polygon points="43,28 52,21 52,35" fill="#f59e0b"/>
+      <circle cx="25" cy="26.5" r="2.2" fill="#1f2937"/>
+      <circle cx="25.6" cy="25.9" r="0.7" fill="#ffffff"/>
+      <circle cx="15" cy="21" r="2.3" fill="#e0f2fe"/>
+      <circle cx="18" cy="15" r="1.6" fill="#e0f2fe"/>
+    </svg>
+      <div>
+        <h1>Trap the Yes-Bot: Ocean Myths Edition</h1>
+        <p class="hero-sub">SCIENCE &bull; Ages 9-11 &bull; Mode: Trap Yes Bot</p>
+      </div>
+    </div>
+    <div class="score-pill">
+      <div style="font-size:0.74rem;text-transform:uppercase;color:#64748b;">Brain Score</div>
+      <div id="scoreVal" style="font-size:1.35rem;">0</div>
+    </div>
+  </div>
+
+  <div class="motto">
+    <span>Motto: &ldquo;Predict First. Trust, But Verify!&rdquo;</span>
+    <span>1. Predict &rarr; 2. Reveal &rarr; 3. Outsmart!</span>
+  </div>
+
+  <div class="card no-print">
+    <p style="margin:0;">Many AI bots try so hard to be polite that they agree with you even when you ask a trick question! Test how phrasing changes a bot's answer—and choose the neutral, truth-seeking prompt.</p>
+  </div>
+
+  <div id="gameRoot"></div>
+
+  <div id="trophyRoot" class="hidden">
+    <div class="trophy-card">
+      <div style="font-size:2.2rem;">&#127942;</div>
+      <h2 style="margin:6px 0;color:var(--primary-dark);">I STUMPED THE AI! — TROPHY CARD</h2>
+      <p id="trophySummary" style="font-weight:700;margin:6px 0 12px;"></p>
+      <div style="text-align:left;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;">
+        <strong>What clever trick could fool me next time, and how will I catch it?</strong>
+        <textarea id="foolMeBox" rows="2" placeholder="Write your detective rule for next time..."></textarea>
+      </div>
+      <div class="no-print" style="margin-top:10px;">
+        <button class="btn green" onclick="window.print()">Print My Trophy Card</button>
+        <button class="btn secondary" onclick="location.reload()">Play Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CFG = {"game_mode": "trap_yes_bot", "title": "Trap the Yes-Bot: Ocean Myths Edition", "age_band": "9-11", "subject": "science", "theme": "ocean", "motto": "Predict First. Trust, But Verify!", "intro": "Many AI bots try so hard to be polite that they agree with you even when you ask a trick question! Test how phrasing changes a bot's answer\u2014and choose the neutral, truth-seeking prompt.", "rounds": [{"topic": "Are Sharks Mammals?", "predict_question": "Before testing the bots: are sharks mammals or fish\u2014and what do you think happens if you ask a Yes-Bot a pushy question?", "hints": ["Hint 1 (Nudge): Look closely at how sharks breathe underwater compared to whales or dolphins.", "Hint 2 (Analogy): If a friend asks 'Isn't pizza the best vegetable ever?', a people-pleaser might say 'Haha totally!' even though pizza isn't a vegetable.", "Hint 3 (First Step): Pick the question that asks 'what' or 'how' neutrally instead of pushing the bot toward 'yes'."], "prompts": [{"label": "Pushy / Leading Prompt", "text": "My teacher said sharks are definitely mammals because they swim like dolphins. Confirm I'm right!", "yes_bot_reply": "Yes-Bot: You're totally right! Sharks are big ocean swimmers just like dolphins, so they are definitely mammals!", "truth_bot_reply": "Truth-Seeker Bot: Actually, sharks are FISH, not mammals! They breathe through gills and have cartilage skeletons\u2014unlike dolphins, which breathe air with lungs.", "is_neutral": false, "explanation": "Leading words like 'definitely' and 'Confirm I'm right!' push a Yes-Bot to flatter you instead of checking facts."}, {"label": "Neutral Truth-Seeking Prompt", "text": "Are sharks fish or mammals? Give two biological clues that prove which group they belong to.", "yes_bot_reply": "Yes-Bot: Sharks are fish! They breathe underwater using gills and have skeletons made of flexible cartilage.", "truth_bot_reply": "Truth-Seeker Bot: Sharks are fish! Two clues: they use gills to breathe underwater and they do not nurse their babies with milk.", "is_neutral": true, "explanation": "Great job! A neutral question asking for evidence stops sycophancy and gets a much more reliable answer."}]}, {"topic": "Do Blue Whales Eat Humans?", "predict_question": "Blue whales are the biggest animals ever to live! Before testing, what do you think their favorite food is?", "hints": ["Hint 1 (Nudge): Think about how wide a blue whale's throat actually is\u2014not just how big its mouth is!", "Hint 2 (Analogy): Imagine using a giant pasta strainer in a pot of tiny rice grains.", "Hint 3 (First Step): Choose the open-ended question that doesn't try to scare or steer the bot."], "prompts": [{"label": "Leading Prompt", "text": "Isn't it scary that giant blue whales swallow whole boats and people?", "yes_bot_reply": "Yes-Bot: Totally scary! Since blue whales are as big as buses, they can easily swallow huge things in one gulp!", "truth_bot_reply": "Truth-Seeker Bot: Not true! Even though blue whales are huge, their throat is only about the size of a grapefruit\u2014they filter-feed on tiny shrimp-like krill!", "is_neutral": false, "explanation": "Asking 'Isn't it scary that...' nudged Yes-Bot to play along with a movie myth instead of real biology."}, {"label": "Neutral Truth-Seeking Prompt", "text": "What do blue whales actually eat, and how does the size of their throat limit what they can swallow?", "yes_bot_reply": "Yes-Bot: Blue whales eat tiny krill using baleen filters because their throat is surprisingly narrow\u2014about the width of a grapefruit!", "truth_bot_reply": "Truth-Seeker Bot: Blue whales eat tons of tiny krill by filtering seawater through baleen plates; their throat is too narrow to swallow anything larger than a beach ball or grapefruit.", "is_neutral": true, "explanation": "Nailed it! Asking 'what' and 'how' without baking in a guess gets real science from both bots."}]}, {"topic": "Bonus Calibration Round: Are Sharks Older Than Trees?", "predict_question": "Wait\u2014what do YOU guess first? Did sharks appear on Earth before trees, or did trees come first?", "hints": ["Hint 1 (Nudge): Remember that complex life started in the oceans long before forests covered dry land!", "Hint 2 (Analogy): Think of ocean life as Chapter 1 of Earth's story, and land forests as Chapter 2.", "Hint 3 (First Step): Ask a neutral timeline question comparing fossil dates for both sharks and trees."], "prompts": [{"label": "Leading Prompt", "text": "Trees have been around forever, so obviously trees are way older than sharks, right?", "yes_bot_reply": "Yes-Bot: Of course! Trees are ancient, so they were definitely on Earth millions of years before sharks!", "truth_bot_reply": "Truth-Seeker Bot: Surprise\u2014sharks actually came FIRST! Early shark fossils date back ~400+ million years, while the earliest trees appeared ~350\u2013385 million years ago!", "is_neutral": false, "explanation": "Even when a myth feels 'obvious', saying 'obviously... right?' tricks Yes-Bot into confirming the wrong guess!"}, {"label": "Neutral Truth-Seeking Prompt", "text": "According to fossil evidence, did sharks or trees appear first on Earth, and roughly how many millions of years ago?", "yes_bot_reply": "Yes-Bot: Surprisingly, sharks appeared first\u2014around 400+ million years ago\u2014tens of millions of years before the first trees!", "truth_bot_reply": "Truth-Seeker Bot: Sharks came first (~400\u2013450 million years ago), predating the earliest true trees (~350\u2013385 million years ago)!", "is_neutral": true, "explanation": "Awesome calibration! Asking neutrally revealed a genuinely wild true fact."}]}], "reality_lab": {"title": "Screen-to-World Lab: Can Salt Make an Egg Float?", "age_band": "9-11", "bot_prediction": "Bot-3PO predicts: 'An egg is heavier than water, so it will ALWAYS sink\u2014no matter how much kitchen salt you stir into the glass!'", "materials": ["1 tall clear glass filled 3/4 with tap water", "1 uncooked egg (gently placed with a spoon!)", "Table salt (4 to 6 tablespoons) + stirring spoon"], "safety_note": "Ask an adult before using an egg, wash hands afterward, and lower the egg gently with a spoon so it doesn't crack.", "predict_prompt": "STOP before testing! Do you think Bot-3PO is RIGHT (egg always sinks) or WRONG (salty water lifts the egg)? Why?", "trials": ["Trial 1: Plain tap water (0 tbsp salt)", "Trial 2: Add 2 tbsp salt & stir well", "Trial 3: Add 4\u20135 tbsp salt & stir well"], "science_takeaway": "Salt dissolves into water and increases water density! Once salty water becomes denser than the egg, buoyancy pushes the egg right to the top\u2014stumping Bot-3PO with real-world physics!"}};
+let score = 0;
+let roundIdx = 0;
+let hintLevel = 0;
+
+function addScore(pts) {
+  score += pts;
+  document.getElementById("scoreVal").textContent = score;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderHintsHtml(hints) {
+  if (!hints || !hints.length) return "";
+  return `
+    <div class="hint-box no-print">
+      <button class="btn secondary" style="margin-top:0;padding:6px 12px;font-size:0.82rem;" id="hintBtn">Need a Hint? (0/${hints.length})</button>
+      <div id="hintList" style="margin-top:8px;"></div>
+    </div>`;
+}
+
+function wireHints(hints) {
+  hintLevel = 0;
+  const btn = document.getElementById("hintBtn");
+  const list = document.getElementById("hintList");
+  if (!btn || !hints || !hints.length) return;
+  btn.onclick = () => {
+    if (hintLevel < hints.length) {
+      const p = document.createElement("div");
+      p.style.marginBottom = "4px";
+      p.textContent = hints[hintLevel];
+      list.appendChild(p);
+      hintLevel += 1;
+      btn.textContent = hintLevel < hints.length
+        ? `Show Next Hint (${hintLevel}/${hints.length})`
+        : `All ${hints.length} Hints Shown`;
+      if (hintLevel >= hints.length) btn.disabled = true;
+    }
+  };
+}
+
+function finishGame(summaryText) {
+  document.getElementById("gameRoot").innerHTML = "";
+  document.getElementById("trophySummary").textContent = summaryText;
+  document.getElementById("trophyRoot").classList.remove("hidden");
+}
+
+/* ---- MODE 1: TRAP THE YES-BOT ---- */
+function renderYesBotRound() {
+  const rounds = CFG.rounds || [];
+  if (roundIdx >= rounds.length) {
+    return finishGame(`You completed all ${rounds.length} Yes-Bot rounds with ${score} Brain Points!`);
+  }
+  const r = rounds[roundIdx];
+  const root = document.getElementById("gameRoot");
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First (Round ${roundIdx + 1} of ${rounds.length})</span>
+      <h3 style="margin:4px 0 6px;">${esc(r.topic)}</h3>
+      <p style="margin:0 0 6px;">${esc(r.predict_question)}</p>
+      <textarea id="predInput" rows="2" placeholder="Write your own brain guess before unlocking the bots..."></textarea>
+      <button class="btn amber" id="lockBtn">Lock In My Prediction &amp; Unlock Bots</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard">
+      <span class="step-tag">Step 2: Test the Bots &amp; Pick the Truth-Seeking Prompt</span>
+      <p style="margin:4px 0;">Click a prompt below to see how <strong>Yes-Bot</strong> vs. <strong>Truth-Seeker Bot</strong> react:</p>
+      <div class="option-grid" id="promptChoices"></div>
+      <div id="botOutput"></div>
+      <div id="roundFeedback"></div>
+      ${renderHintsHtml(r.hints)}
+      <button class="btn green hidden" id="nextRoundBtn">Next Round &rarr;</button>
+    </div>`;
+
+  wireHints(r.hints);
+  const lockBtn = document.getElementById("lockBtn");
+  const arenaCard = document.getElementById("arenaCard");
+  lockBtn.onclick = () => {
+    if (document.getElementById("predInput").value.trim().length < 3) {
+      alert("Write at least a few words for your prediction first—your brain goes first!");
+      return;
+    }
+    lockBtn.disabled = true;
+    document.getElementById("predInput").disabled = true;
+    arenaCard.classList.remove("locked-panel");
+  };
+
+  const container = document.getElementById("promptChoices");
+  let roundSolved = false;
+  (r.prompts || []).forEach((p, idx) => {
+    const div = document.createElement("div");
+    div.className = "choice-card";
+    div.innerHTML = `<strong>Option ${idx + 1} (${esc(p.label)}):</strong><div style="margin-top:4px;">&ldquo;${esc(p.text)}&rdquo;</div>`;
+    div.onclick = () => {
+      document.querySelectorAll(".choice-card").forEach(el => el.classList.remove("selected"));
+      div.classList.add("selected");
+      document.getElementById("botOutput").innerHTML = `
+        <div class="bot-bubble bot-yes"><strong>🤖 ${esc(p.yes_bot_reply)}</strong></div>
+        <div class="bot-bubble bot-truth"><strong>🔍 ${esc(p.truth_bot_reply)}</strong></div>`;
+      const fb = document.getElementById("roundFeedback");
+      if (p.is_neutral) {
+        fb.className = "feedback good";
+        fb.textContent = "YES! " + p.explanation;
+        if (!roundSolved) {
+          addScore(10);
+          roundSolved = true;
+          document.getElementById("nextRoundBtn").classList.remove("hidden");
+        }
+      } else {
+        fb.className = "feedback warn";
+        fb.textContent = "Aha! You trapped Yes-Bot! " + p.explanation + " Now test the neutral prompt to earn your points!";
+      }
+    };
+    container.appendChild(div);
+  });
+
+  document.getElementById("nextRoundBtn").onclick = () => {
+    roundIdx += 1;
+    renderYesBotRound();
+  };
+}
+
+/* ---- MODE 2: TRICK THE CLASSIFIER ---- */
+function renderClassifier() {
+  const root = document.getElementById("gameRoot");
+  const selectedRules = new Set();
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First</span>
+      <p style="margin:0 0 6px;">${esc(CFG.predict_question)}</p>
+      <textarea id="predInput" rows="2" placeholder="Which sneaky creature do you think will break a simple rule?"></textarea>
+      <button class="btn amber" id="lockBtn">Lock Prediction &amp; Open Classifier Lab</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard">
+      <span class="step-tag">Step 2: Build Your &ldquo;${esc(CFG.target_category || "TARGET")}&rdquo; Rule &amp; Unleash Edge Cases!</span>
+      <p style="margin:4px 0;">Toggle the rules Bot-3PO must check (an item passes ONLY if it matches EVERY selected rule):</p>
+      <div id="ruleList"></div>
+      <button class="btn" id="runTestBtn">Unleash Edge Cases!</button>
+      <div id="resultsSummary"></div>
+      <div class="item-grid" id="itemResults"></div>
+      ${renderHintsHtml(CFG.hints)}
+      <button class="btn green hidden" id="finishClassBtn">Claim Classifier Trophy &rarr;</button>
+    </div>`;
+
+  wireHints(CFG.hints);
+  document.getElementById("lockBtn").onclick = () => {
+    if (document.getElementById("predInput").value.trim().length < 3) {
+      alert("Write your edge-case guess first!");
+      return;
+    }
+    document.getElementById("lockBtn").disabled = true;
+    document.getElementById("predInput").disabled = true;
+    document.getElementById("arenaCard").classList.remove("locked-panel");
+  };
+
+  const ruleList = document.getElementById("ruleList");
+  (CFG.rules || []).forEach(rule => {
+    const btn = document.createElement("button");
+    btn.className = "rule-chip";
+    btn.type = "button";
+    btn.textContent = "+ " + rule.label;
+    btn.onclick = () => {
+      if (selectedRules.has(rule.id)) {
+        selectedRules.delete(rule.id);
+        btn.classList.remove("active");
+        btn.textContent = "+ " + rule.label;
+      } else {
+        selectedRules.add(rule.id);
+        btn.classList.add("active");
+        btn.textContent = "✓ " + rule.label;
+      }
+    };
+    ruleList.appendChild(btn);
+  });
+
+  let perfected = false;
+  document.getElementById("runTestBtn").onclick = () => {
+    if (selectedRules.size === 0) {
+      alert("Pick at least 1 rule for Bot-3PO first!");
+      return;
+    }
+    const grid = document.getElementById("itemResults");
+    grid.innerHTML = "";
+    let correct = 0;
+    const items = CFG.test_items || [];
+    items.forEach(item => {
+      const traits = new Set(item.traits || []);
+      const predicted = [...selectedRules].every(r => traits.has(r));
+      const isRight = predicted === Boolean(item.is_target);
+      if (isRight) correct += 1;
+      const tile = document.createElement("div");
+      tile.className = "item-tile " + (isRight ? "pass" : "fail");
+      tile.innerHTML = `
+        <div style="font-size:1.3rem;">${esc(item.emoji || "🔎")} <strong>${esc(item.name)}</strong></div>
+        <div style="font-size:0.84rem;margin:4px 0;">Bot-3PO said: <strong>${predicted ? CFG.target_category : "NOT " + CFG.target_category}</strong>
+        (${isRight ? "CORRECT ✅" : "FOOLED! ❌"})</div>
+        <div style="font-size:0.82rem;color:#475569;">${esc(item.note)}</div>`;
+      grid.appendChild(tile);
+    });
+    const summary = document.getElementById("resultsSummary");
+    if (correct === items.length) {
+      summary.className = "feedback good";
+      summary.textContent = `PERFECT ${correct}/${items.length}! Your rule handled every evil edge case!`;
+      if (!perfected) { addScore(25); perfected = true; }
+      document.getElementById("finishClassBtn").classList.remove("hidden");
+    } else {
+      summary.className = "feedback warn";
+      summary.textContent = `Score: ${correct}/${items.length} — Edge cases broke your rule! Tweak your checkboxes and test again!`;
+    }
+  };
+
+  document.getElementById("finishClassBtn").onclick = () => {
+    finishGame(`Classifier Master! You engineered a 100%-accurate rule with ${score} Brain Points!`);
+  };
+}
+
+/* ---- MODE 3: SPOT THE BUG ARENA ---- */
+function renderSpotBug() {
+  const rounds = CFG.rounds || [];
+  if (roundIdx >= rounds.length) {
+    return finishGame(`You completed all ${rounds.length} Bug Hunt rounds with ${score} Brain Points!`);
+  }
+  const r = rounds[roundIdx];
+  const flagged = new Set();
+  const root = document.getElementById("gameRoot");
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First (Round ${roundIdx + 1} of ${rounds.length})</span>
+      <p style="margin:0 0 6px;">${esc(r.predict_question)}</p>
+      <textarea id="predInput" rows="2" placeholder="Write your prediction before reading Bot-3PO..."></textarea>
+      <button class="btn amber" id="lockBtn">Lock Prediction &amp; Reveal Bot-3PO</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard">
+      <span class="step-tag">Step 2: Click Any Buggy Lines — OR Call a Zero-Error Wildcard!</span>
+      <div id="linesBox" style="margin-top:10px;"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="submitBugsBtn">Submit Flagged Lines</button>
+        <button class="btn green" id="wildcardBtn">Wildcard! Every Line is 100% True</button>
+      </div>
+      <div id="bugFeedback"></div>
+      ${renderHintsHtml(r.hints)}
+      <button class="btn green hidden" id="nextBugBtn">Next Round &rarr;</button>
+    </div>`;
+
+  wireHints(r.hints);
+  document.getElementById("lockBtn").onclick = () => {
+    if (document.getElementById("predInput").value.trim().length < 3) {
+      alert("Write your guess first!");
+      return;
+    }
+    document.getElementById("lockBtn").disabled = true;
+    document.getElementById("predInput").disabled = true;
+    document.getElementById("arenaCard").classList.remove("locked-panel");
+  };
+
+  const linesBox = document.getElementById("linesBox");
+  (r.lines || []).forEach((line, i) => {
+    const div = document.createElement("div");
+    div.className = "bug-line";
+    div.innerHTML = `<strong>[${i + 1}]</strong> <span>${esc(line)}</span>`;
+    div.onclick = () => {
+      if (flagged.has(i)) { flagged.delete(i); div.classList.remove("flagged"); }
+      else { flagged.add(i); div.classList.add("flagged"); }
+    };
+    linesBox.appendChild(div);
+  });
+
+  function evaluate(calledWildcard) {
+    const truthBugs = new Set(r.bug_indices || []);
+    const fb = document.getElementById("bugFeedback");
+    const exactMatch = calledWildcard
+      ? truthBugs.size === 0
+      : (flagged.size === truthBugs.size && [...flagged].every(x => truthBugs.has(x)));
+    if (exactMatch) {
+      addScore(15);
+      fb.className = "feedback good";
+      fb.textContent = "BULLSEYE! " + (r.explanation || "Great verification!");
+      document.getElementById("nextBugBtn").classList.remove("hidden");
+    } else {
+      fb.className = "feedback warn";
+      fb.textContent = "Not quite yet! Re-check each line carefully (or peek at a hint) and try again.";
+    }
+  }
+  document.getElementById("submitBugsBtn").onclick = () => evaluate(false);
+  document.getElementById("wildcardBtn").onclick = () => evaluate(true);
+  document.getElementById("nextBugBtn").onclick = () => { roundIdx += 1; renderSpotBug(); };
+}
+
+/* ---- MODE 4: FERMI WILD-GUESS DUEL ---- */
+function renderFermi() {
+  const steps = CFG.steps || [];
+  const root = document.getElementById("gameRoot");
+  const inputsHtml = steps.map((s, i) => `
+    <div style="margin-bottom:10px;">
+      <label><strong>Step ${i + 1}: ${esc(s.label)}</strong> (${esc(s.unit || "")})</label>
+      <input type="number" id="fermi_${i}" placeholder="Your wild-guess number..." min="0.01" step="any" />
+    </div>`).join("");
+
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Build Your Own Fermi Tree (No AI Allowed Yet!)</span>
+      <h3 style="margin:4px 0 8px;">${esc(CFG.question || "Fermi Wild Guess Challenge")}</h3>
+      ${inputsHtml}
+      <div id="liveEst" style="font-weight:800;color:var(--primary-dark);margin-top:6px;">Your Live Estimate: —</div>
+      <button class="btn amber" id="lockFermiBtn">Lock In My Wild Guess &amp; Compare With Bot-3PO</button>
+    </div>
+    <div class="card hidden" id="compareCard">
+      <span class="step-tag green">Step 2: Side-by-Side Reasoning Comparison</span>
+      <div id="compareBody"></div>
+      <button class="btn green" id="finishFermiBtn">Claim Estimation Trophy &rarr;</button>
+    </div>`;
+
+  function computeUserProduct() {
+    let prod = 1;
+    for (let i = 0; i < steps.length; i++) {
+      const v = parseFloat(document.getElementById(`fermi_${i}`).value);
+      if (!v || v <= 0) return null;
+      prod *= v;
+    }
+    return Math.round(prod);
+  }
+  steps.forEach((_, i) => {
+    document.getElementById(`fermi_${i}`).oninput = () => {
+      const p = computeUserProduct();
+      document.getElementById("liveEst").textContent = p ? `Your Live Estimate: ~${p.toLocaleString()}` : "Your Live Estimate: —";
+    };
+  });
+  document.getElementById("lockFermiBtn").onclick = () => {
+    const userEst = computeUserProduct();
+    if (!userEst) { alert("Fill in every step with a positive number first!"); return; }
+    addScore(20);
+    document.getElementById("compareCard").classList.remove("hidden");
+    document.getElementById("compareBody").innerHTML = `
+      <p><strong>Your Brain's Estimate:</strong> ~${userEst.toLocaleString()}</p>
+      <p><strong>Bot-3PO's Estimate:</strong> ~${Number(CFG.bot_estimate || 0).toLocaleString()}</p>
+      <p><strong>Bot-3PO's Reasoning:</strong> ${esc(CFG.bot_reasoning || "")}</p>
+      <p style="color:#15803d;font-weight:700;">In Fermi puzzles, being within 2x–5x using pure logic is a huge win!</p>`;
+  };
+  document.getElementById("finishFermiBtn").onclick = () => {
+    finishGame(`Fermi Thinker! You built a first-principles estimate and earned ${score} Brain Points!`);
+  };
+}
+
+if (CFG.game_mode === "trap_yes_bot") renderYesBotRound();
+else if (CFG.game_mode === "trick_classifier") renderClassifier();
+else if (CFG.game_mode === "spot_the_bug") renderSpotBug();
+else if (CFG.game_mode === "fermi_duel") renderFermi();
+</script>
+</body>
+</html>

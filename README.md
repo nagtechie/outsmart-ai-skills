@@ -4,6 +4,11 @@ An open, cross-agent **AI Skills suite** (compatible with **Antigravity** and **
 
 Instead of using AI as an answer machine, every skill flips the dynamic so children **predict first, catch flaws, teach confused bots, run real-world experiments, and outsmart statistical clichés**.
 
+![Kids AI Skill Suite Architecture](./docs/assets/hero-workflow.svg)
+
+> **Interactive Showcase & Playground:** Open [`docs/index.html`](./docs/index.html) in any browser (or publish `docs/` via GitHub Pages) to toggle **Antigravity ↔ OpenCode**, flip through real Case File previews, and play a live *Trap the Yes-Bot* demo.
+> **Creator Video Pack:** Editable 9:16 YouTube Short storyboard at [`docs/video/short-9x16.html`](./docs/video/short-9x16.html) + full scripts in [`docs/video/YOUTUBE_SCRIPTS.md`](./docs/video/YOUTUBE_SCRIPTS.md).
+
 ## Included Skills
 
 | Skill | Mode | What It Does |
@@ -12,6 +17,8 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 | **`kids-outsmart-sidekick`** | Live Conversational Agent | 4 interactive AI personas (*Clueless Alien* protégé mode, *Overly Literal Robot*, *Socratic Detective*, *Friendly Devil's Advocate*) with strict Brain-First, 3-tier hint, and Zero-PII safety rules. |
 | **`kids-interactive-lab`** | Offline HTML5 Mini-Games + Reality Labs | Generates standalone single-file HTML mini-games (*Trap the Yes-Bot*, *Trick the Classifier*, *Spot the Bug Arena*, *Fermi Wild-Guess Duel*) plus printable 1-page **Screen-to-World Physical Experiment Cards**. |
 | **`kids-growth-coach`** | Stateful Tracker + Unplugged Play | Zero-PII local `kid-profile.json` engine with **spaced error re-injection**, every-4th-case 4-subject **interleaving**, ~1-in-5 **Zero-Error Wildcard** scheduling, printable 1-page **Growth Map & Trophy Wall** PDF, and unplugged games for ages 6–8. |
+
+![Prompt-to-Printable Walkthrough](./docs/assets/demo-walkthrough.svg)
 
 ## Quick Start
 
@@ -54,6 +61,9 @@ python3 skills/kids-growth-coach/scripts/growth_tracker.py recommend-next \
   --profile output/demo_profile.json
 python3 skills/kids-growth-coach/scripts/growth_tracker.py render-growth-map \
   --profile output/demo_profile.json --output output/Growth_Map.pdf
+
+# Render 9:16 YouTube Short frames + animated WebP (and MP4 when ffmpeg is installed)
+python3 docs/video/render_short.py
 ```
 
 ### 3. Run the Test Suite

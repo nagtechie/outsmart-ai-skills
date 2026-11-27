@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Animated Chat-to-Mission Walkthrough for Antigravity and OpenCode">
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .step1 { animation: show1 8s ease-in-out infinite; }
+      .step2 { animation: show2 8s ease-in-out infinite; }
+      .step3 { animation: show3 8s ease-in-out infinite; }
+      @keyframes show1 {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.92; }
+      }
+      @keyframes show2 {
+        0%, 20% { opacity: 0.82; }
+        32%, 90% { opacity: 1; }
+        100% { opacity: 0.82; }
+      }
+      @keyframes show3 {
+        0%, 42% { opacity: 0.82; }
+        54%, 92% { opacity: 1; }
+        100% { opacity: 0.82; }
+      }
+    </style>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect width="960" height="400" rx="16" fill="#0b1120" stroke="#334155" stroke-width="2"/>
+  <rect width="960" height="38" rx="16" fill="#1e293b"/>
+  <rect y="22" width="960" height="16" fill="#1e293b"/>
+  <circle cx="24" cy="19" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="19" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="19" r="6" fill="#22c55e"/>
+  <text x="480" y="24" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">Antigravity / OpenCode — Live Skill Session Preview</text>
+
+  <!-- LEFT: Prompt & Agent Activation -->
+  <g class="step1">
+    <rect x="26" y="58" width="440" height="82" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="42" y="80" class="sans" font-size="11" font-weight="800" fill="#a5b4fc">PARENT PROMPT</text>
+    <text x="42" y="102" class="sans" font-size="13" fill="#ffffff">"Build Case File #1 on deep-sea oceans for a 9-year-old</text>
+    <text x="42" y="122" class="sans" font-size="13" fill="#ffffff">+ a Trap-the-Yes-Bot browser game!"</text>
+  </g>
+
+  <g class="step2">
+    <rect x="26" y="158" width="440" height="216" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="42" y="180" class="sans" font-size="11" font-weight="800" fill="#38bdf8">AGENT ACTIVATES 2 SKILLS AUTOMATICALLY</text>
+    <text x="42" y="206" class="mono" font-size="11.5" fill="#86efac">▸ Loaded: kids-casefile-worksheet/SKILL.md</text>
+    <text x="42" y="227" class="mono" font-size="11.5" fill="#86efac">▸ Loaded: kids-interactive-lab/SKILL.md</text>
+    <text x="42" y="254" class="mono" font-size="11" fill="#e2e8f0">✓ Readability Gate: FK Grade 3.54 (Target 3.0–6.5)</text>
+    <text x="42" y="275" class="mono" font-size="11" fill="#e2e8f0">✓ Planted 2 subtle bugs (Line 2 hallucination, Line 5 leap)</text>
+    <text x="42" y="296" class="mono" font-size="11" fill="#e2e8f0">✓ Verified PDF layout: 2 student pages + 1 parent key</text>
+    <text x="42" y="317" class="mono" font-size="11" fill="#fde68a">✓ Built offline HTML5 Trap-the-Yes-Bot + Kitchen Lab Card</text>
+    <rect x="42" y="334" width="406" height="26" rx="6" fill="#14532d"/>
+    <text x="245" y="351" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#bbf7d0">Ready to print &amp; play in under 15 seconds!</text>
+  </g>
+
+  <!-- RIGHT: Generated Artifacts -->
+  <g class="step3">
+    <text x="498" y="76" class="sans" font-size="11.5" font-weight="800" fill="#f59e0b" letter-spacing="0.6">GENERATED KID-READY OUTPUTS</text>
+
+    <!-- Card A: Case File PDF -->
+    <rect x="498" y="90" width="436" height="86" rx="12" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/>
+    <rect x="512" y="104" width="52" height="58" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="538" y="139" text-anchor="middle" class="sans" font-size="22">🔍</text>
+    <text x="578" y="118" class="sans" font-size="13.5" font-weight="800" fill="#0c4a6e">Case01_DeepSea_Mystery.pdf (2 pages)</text>
+    <text x="578" y="137" class="sans" font-size="11.5" fill="#334155">Amber Predict-First box · Numbered Bot-3PO lines</text>
+    <text x="578" y="155" class="sans" font-size="11.5" fill="#0369a1" font-weight="700">60-sec Parent Defense · Upside-down 3-Tier Hints</text>
+
+    <!-- Card B: HTML5 Game -->
+    <rect x="498" y="190" width="436" height="86" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+    <rect x="512" y="204" width="52" height="58" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="538" y="239" text-anchor="middle" class="sans" font-size="22">🤖</text>
+    <text x="578" y="218" class="sans" font-size="13.5" font-weight="800" fill="#134e4a">Trap_The_Yes_Bot.html (Offline Game)</text>
+    <text x="578" y="237" class="sans" font-size="11.5" fill="#334155">Locked Predict-First gate · Test Pushy vs Neutral prompts</text>
+    <text x="578" y="255" class="sans" font-size="11.5" fill="#0f766e" font-weight="700">Printable "I Stumped the AI!" Trophy Card built in</text>
+
+    <!-- Card C: Parent Key + Growth Coach -->
+    <rect x="498" y="290" width="436" height="84" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="512" y="303" width="52" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="538" y="338" text-anchor="middle" class="sans" font-size="22">🏆</text>
+    <text x="578" y="318" class="sans" font-size="13.5" font-weight="800" fill="#78350f">ParentKey.pdf + Growth Map Tracker</text>
+    <text x="578" y="337" class="sans" font-size="11.5" fill="#451a03">Explains why each flaw fools kids + 5-min Kitchen Lab</text>
+    <text x="578" y="355" class="sans" font-size="11.5" fill="#b45309" font-weight="700">Logs missed flaw types for spaced re-injection later!</text>
+  </g>
+</svg>
