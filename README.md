@@ -42,29 +42,28 @@ Useful flags:
 - `./scripts/sync-skills.sh --copy` — copy directories instead of symlinking
 - `./scripts/sync-skills.sh --unlink` — cleanly remove symlinks managed by this repo
 
-### 2. Try the Sample Generators
+### 2. Run Everything Easily via `Makefile`
+
+Run `make` (or `make help`) to see every command in one place:
 
 ```bash
-# Generate Case File #1 (2-page student PDF + 1-page Parent Answer Key PDF)
-python3 skills/kids-casefile-worksheet/scripts/generate_casefile.py \
-  --config skills/kids-casefile-worksheet/examples/case01_science_oceans.json \
-  --output output/Case01_Ocean_Mystery.pdf
+make sync                        # Link all 5 skills into .agents, Antigravity & OpenCode
+make sync-status                 # Check symlink status
+make test                        # Run automated test suite
 
-# Generate an interactive offline HTML mini-game ("Trap the Yes-Bot")
-python3 skills/kids-interactive-lab/scripts/generate_lab_game.py \
-  --config skills/kids-interactive-lab/examples/yes_bot_ocean_challenge.json \
-  --output output/Trap_The_Yes_Bot.html
+# Printable worksheets, HTML labs & Growth Map
+make casefile                    # 2-page Case File #1 PDF + 1-page Parent Key
+make casefile-wildcard           # Zero-Error Wildcard Math Case File PDF + Key
+make lab                         # Offline Trap-the-Yes-Bot HTML game + Reality Lab PDF
+make demo-all                    # Generate all sample PDFs & HTML demos into output/
 
-# Initialize a zero-PII kid profile and render a printable Growth Map PDF
-python3 skills/kids-growth-coach/scripts/growth_tracker.py init-profile \
-  --profile output/demo_profile.json --nickname "Explorer" --age-band 9-11 --themes "oceans,space,dinosaurs"
-python3 skills/kids-growth-coach/scripts/growth_tracker.py recommend-next \
-  --profile output/demo_profile.json
-python3 skills/kids-growth-coach/scripts/growth_tracker.py render-growth-map \
-  --profile output/demo_profile.json --output output/Growth_Map.pdf
-
-# Render 30fps 9:16 YouTube Short MP4 with neural voiceover + synced karaoke captions + SFX
-uv run --with edge-tts --with playwright --with pillow python3 docs/video/render_short.py
+# Kinetic Voiced Videos (uv-managed, switch voices easily!)
+make voices                      # List curated presets + live English Edge-TTS voices
+make audition VOICE=male         # Fast ~3s audio preview before encoding MP4
+make video-female                # Render 30fps MP4 with female voice (en-US-AriaNeural)
+make video-male                  # Render 30fps MP4 with male voice (en-US-GuyNeural)
+make video-kid                   # Render 30fps MP4 with kid narrator (en-US-AnaNeural)
+make video VOICE=male-uk RATE="+8%" VIDEO_OUT=output/short_uk.mp4
 ```
 
 ### 3. Run the Test Suite

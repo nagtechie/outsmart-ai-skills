@@ -44,6 +44,20 @@ uv run --with edge-tts python3 skills/kinetic-short-video/scripts/generate_video
 
 > **Multi-Voice Dialogue:** Set a default `"voice"` at the top of the JSON config, and optionally override `"voice"` on individual scenes (e.g., `"male"` host + `"kid"` character line!).
 
+## Makefile Shortcuts (From Repo Root)
+
+All `uv` invocations are wrapped in the repo `Makefile` for quick execution:
+
+```bash
+make voices                      # List curated presets + live English voices
+make voices LOCALE=en-US GENDER=Male
+make audition VOICE=male         # Fast ~3s audio preview
+make video-female                # Render 30fps Short (en-US-AriaNeural)
+make video-male                  # Render 30fps Short (en-US-GuyNeural)
+make video-kid                   # Render 30fps Short (en-US-AnaNeural)
+make video VOICE=male-uk ASPECT=16:9 VIDEO_OUT=output/explainer.mp4
+```
+
 ## Workflow
 
 ### 1. Build a Storyboard JSON
