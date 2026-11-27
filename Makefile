@@ -30,10 +30,15 @@ AGE_BAND     ?= 9-11
 THEMES       ?= ocean,space,dino
 GROWTH_OUT   ?= output/Growth_Map.pdf
 
+PORT         ?= 18400
+HOST         ?= 0.0.0.0
+SERVE_PID    := /tmp/kids-ai-skills-http.pid
+SERVE_LOG    := /tmp/kids-ai-skills-http.log
+
 .PHONY: help sync sync-status sync-project sync-global unlink test \
         voices voices-presets video video-male video-female video-kid video-short \
         audition casefile casefile-wildcard lab growth-init growth-next growth-map \
-        demo-all clean
+        demo-all serve serve-bg serve-stop serve-status clean
 
 help: ## Show all available commands and configurable variables
 	@echo ""
@@ -129,6 +134,36 @@ growth-map: ## Render 1-page printable Growth Map & Trophy Wall PDF
 
 demo-all: casefile casefile-wildcard lab growth-init growth-map ## Generate all sample PDFs and interactive HTML demos into output/
 	@echo "All sample printables and interactive HTML demos generated in output/."
+
+# ---- Local / LAN HTTP Showcase Server (http://promaxgb10-7010.local:18400) ----
+
+serve: ## Serve docs/ and output/ over LAN HTTP in foreground (PORT=18400)
+	$(PYTHON) scripts/serve_docs.py --host $(HOST) --port $(PORT)
+
+serve-bg: ## Start LAN HTTP server in background (PORT=18400)
+	@if [ -f $(SERVE_PID) ] && kill -0 $$(cat $(SERVE_PID)) 2>/dev/null; then \
+		echo "Server already running (PID $$(cat $(SERVE_PID))) on port $(PORT)."; \
+	else \
+		nohup $(PYTHON) scripts/serve_docs.py --host $(HOST) --port $(PORT) </dev/null > $(SERVE_LOG) 2>&1 & \
+		echo $$! > $(SERVE_PID); \
+		sleep 0.5; \
+		cat $(SERVE_LOG); \
+	fi
+
+serve-status: ## Check whether the background HTTP server is running
+	@if [ -f $(SERVE_PID) ] && kill -0 $$(cat $(SERVE_PID)) 2>/dev/null; then \
+		echo "Running (PID $$(cat $(SERVE_PID))):"; \
+		cat $(SERVE_LOG); \
+	else \
+		echo "HTTP server is not running. Start with: make serve-bg"; \
+	fi
+
+serve-stop: ## Stop the background HTTP server
+	@if [ -f $(SERVE_PID) ] && kill -0 $$(cat $(SERVE_PID)) 2>/dev/null; then \
+		kill $$(cat $(SERVE_PID)) && rm -f $(SERVE_PID) && echo "Stopped HTTP server."; \
+	else \
+		rm -f $(SERVE_PID); echo "HTTP server was not running."; \
+	fi
 
 # ---- QA & Cleanup ----
 

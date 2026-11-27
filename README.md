@@ -56,6 +56,8 @@ make casefile                    # 2-page Case File #1 PDF + 1-page Parent Key
 make casefile-wildcard           # Zero-Error Wildcard Math Case File PDF + Key
 make lab                         # Offline Trap-the-Yes-Bot HTML game + Reality Lab PDF
 make demo-all                    # Generate all sample PDFs & HTML demos into output/
+make serve-bg                    # Serve docs/ & output/ over LAN at http://<host>.local:18400/
+make serve-stop                  # Stop background HTTP server
 
 # Kinetic Voiced Videos (uv-managed, switch voices easily!)
 make voices                      # List curated presets + live English Edge-TTS voices
