@@ -62,8 +62,8 @@ python3 skills/kids-growth-coach/scripts/growth_tracker.py recommend-next \
 python3 skills/kids-growth-coach/scripts/growth_tracker.py render-growth-map \
   --profile output/demo_profile.json --output output/Growth_Map.pdf
 
-# Render 9:16 YouTube Short frames + animated WebP (and MP4 when ffmpeg is installed)
-python3 docs/video/render_short.py
+# Render 30fps 9:16 YouTube Short MP4 with neural voiceover + synced karaoke captions + SFX
+uv run --with edge-tts --with playwright --with pillow python3 docs/video/render_short.py
 ```
 
 ### 3. Run the Test Suite

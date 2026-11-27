@@ -3,35 +3,38 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kids AI Skills — 9:16 YouTube Short Storyboard (Editable)</title>
+<title>Kids AI Skills — Kinetic Animated 9:16 YouTube Short (Voiceover + Live Preview)</title>
 <style>
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
     background: #020617;
     color: #f8fafc;
     font-family: "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif;
+    overflow: hidden;
+  }
+  body {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    overflow: hidden;
   }
-  .stage-shell {
+  /* Stage is designed at native 1080x1920 coordinates and scaled cleanly for preview */
+  .viewport-wrap {
     position: relative;
-    width: min(100vw, 430px);
+    width: min(100vw, 410px);
     aspect-ratio: 9 / 16;
     border-radius: 26px;
     overflow: hidden;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
     border: 3px solid #334155;
-    background: #0f172a;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.75);
+    background: #090d1f;
   }
-  /* Full-bleed exact 1080x1920 capture mode */
-  body.capture-mode .stage-shell {
-    width: 100vw;
-    height: 100vh;
+  body.capture-mode .viewport-wrap {
+    width: 1080px;
+    height: 1920px;
     max-width: none;
     border-radius: 0;
     border: none;
@@ -39,127 +42,437 @@
   }
   body.capture-mode .controls { display: none !important; }
 
-  .scene {
+  #stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    overflow: hidden;
+    background: #090d1f;
+  }
+
+  /* Ambient living background */
+  .bg-layer {
     position: absolute;
     inset: 0;
-    padding: 8% 7% 10%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    opacity: 0;
-    transform: scale(0.98);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    pointer-events: none;
+    transition: background 0.25s linear;
   }
-  .scene.active {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.48;
   }
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Top Progress Bar */
   .progress-bar {
     position: absolute;
-    top: 14px;
-    left: 16px;
-    right: 16px;
+    top: 34px;
+    left: 44px;
+    right: 44px;
     display: flex;
-    gap: 6px;
-    z-index: 20;
+    gap: 12px;
+    z-index: 40;
   }
   .seg-bar {
     flex: 1;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.22);
+    height: 10px;
     border-radius: 99px;
+    background: rgba(255,255,255,0.2);
     overflow: hidden;
   }
   .seg-fill {
     height: 100%;
     width: 0%;
-    background: #fbbf24;
+    background: linear-gradient(90deg, #fbbf24, #38bdf8);
     border-radius: 99px;
   }
-  .seg-bar.done .seg-fill { width: 100%; }
-  .seg-bar.now .seg-fill { width: 100%; transition: width 0.3s linear; }
+
+  /* Scene container */
+  .scene {
+    position: absolute;
+    inset: 0;
+    padding: 96px 64px 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .scene.active { opacity: 1; }
 
   .eyebrow {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     align-self: flex-start;
-    padding: 8px 18px;
+    padding: 14px 30px;
     border-radius: 999px;
-    font-size: clamp(12px, 2.5vw, 24px);
+    font-size: 27px;
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-top: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   }
   .headline {
-    font-size: clamp(28px, 6.4vw, 68px);
+    font-size: 80px;
     font-weight: 900;
-    line-height: 1.08;
-    margin: 14px 0 12px;
-    letter-spacing: -1px;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 28px 0 16px;
+    text-shadow: 0 8px 30px rgba(0,0,0,0.45);
   }
   .sub {
-    font-size: clamp(15px, 3.2vw, 32px);
-    color: #e2e8f0;
+    font-size: 36px;
     font-weight: 600;
-    line-height: 1.35;
-    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.32;
+    margin: 0 0 28px;
   }
-  .visual-box {
+  .stage-body {
     flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Kinetic Karaoke Caption Bar (Bottom YouTube Shorts Safe Zone) */
+  .caption-wrap {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 92px;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+  }
+  .caption-box {
+    background: rgba(2, 6, 23, 0.88);
+    border: 3px solid rgba(251, 191, 36, 0.72);
+    border-radius: 26px;
+    padding: 24px 36px;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+    max-width: 980px;
+    min-height: 112px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 18px 0;
-    min-height: 0;
+    flex-wrap: wrap;
+    gap: 18px;
   }
-  .sheet-img {
-    max-height: 100%;
-    max-width: 96%;
-    border-radius: 16px;
-    border: 4px solid #ffffff;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  .cap-word {
+    font-size: 44px;
+    font-weight: 900;
+    color: #f8fafc;
+    letter-spacing: -0.3px;
+    display: inline-block;
+    transition: transform 0.08s ease;
   }
-  .caption-pill {
-    background: rgba(2, 6, 23, 0.85);
-    border: 2px solid rgba(251, 191, 36, 0.7);
-    color: #fde68a;
-    border-radius: 16px;
-    padding: 14px 18px;
-    font-size: clamp(14px, 3vw, 30px);
-    font-weight: 800;
-    text-align: center;
+  .cap-word.spoken { color: #94a3b8; }
+  .cap-word.active {
+    color: #fde047;
+    margin: 0 6px;
+    transform: scale(1.12) translateY(-3px);
+    text-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+  }
+
+  /* Scene 1: Lazy AI vs Outsmart Mode */
+  .compare-card {
+    width: 100%;
+    border-radius: 28px;
+    padding: 34px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .compare-card.bad {
+    background: rgba(69, 10, 10, 0.9);
+    border: 3px solid #f87171;
+  }
+  .compare-card.good {
+    background: rgba(5, 46, 22, 0.92);
+    border: 3px solid #4ade80;
+    box-shadow: 0 20px 60px rgba(34, 197, 94, 0.25);
+  }
+  .card-kicker {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .card-text {
+    font-size: 36px;
+    font-weight: 700;
     line-height: 1.3;
   }
-  .cmd-card {
+  .strike-x {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 96px;
+    font-weight: 900;
+    color: #ef4444;
+    text-shadow: 0 0 30px rgba(239,68,68,0.8);
+  }
+  .meter-track {
+    width: 100%;
+    height: 26px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 99px;
+    margin-top: 22px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #fde047);
+  }
+
+  /* Scene 2: Terminal Typing + Animated Wiring */
+  .term-box {
     width: 100%;
     background: #020617;
     border: 3px solid #38bdf8;
-    border-radius: 18px;
-    padding: 22px;
-    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
-    font-size: clamp(13px, 2.7vw, 26px);
-    color: #86efac;
-    line-height: 1.6;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(14,165,233,0.22);
   }
-  .chat-stack {
+  .term-bar {
+    background: #1e293b;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dot { width: 18px; height: 18px; border-radius: 50%; }
+  .term-body {
+    padding: 28px 32px;
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 30px;
+    line-height: 1.55;
+    color: #86efac;
+  }
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 29px;
+    color: #e2e8f0;
+  }
+  .hosts-row {
+    width: 100%;
+    display: flex;
+    gap: 24px;
+    margin-top: 10px;
+  }
+  .host-card {
+    flex: 1;
+    border-radius: 24px;
+    padding: 26px;
+    text-align: center;
+    border: 3px solid;
+  }
+
+  /* Scene 3 & 4: Real Worksheet Camera Pan/Zoom + Stamp + Paper Flip */
+  .camera-window {
+    width: 930px;
+    height: 980px;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    border: 4px solid rgba(255,255,255,0.28);
+    background: #0f172a;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet-plane {
+    position: relative;
+    width: 810px;
+    transform-origin: center center;
+  }
+  .sheet-plane img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  }
+  .handwriting-overlay {
+    position: absolute;
+    left: 68px;
+    top: 325px;
+    font-family: "Comic Sans MS", "Segoe Print", "DejaVu Sans", cursive;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1d4ed8;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .bug-ring {
+    position: absolute;
+    left: 48px;
+    top: 472px;
+    width: 715px;
+    height: 76px;
+    pointer-events: none;
+  }
+  .bug-stamp {
+    position: absolute;
+    right: 54px;
+    top: 422px;
+    background: rgba(220, 38, 38, 0.94);
+    color: #ffffff;
+    border: 5px solid #fecaca;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 14px 36px rgba(220,38,38,0.55);
+  }
+
+  /* Scene 5: Animated Interactive Yes-Bot App + Cursor + Zorp-9 */
+  .app-mock {
+    width: 100%;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 28px;
+    padding: 28px;
+    border: 4px solid #38bdf8;
+    position: relative;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  }
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e0f2fe;
+    border: 3px solid #0284c7;
+    border-radius: 18px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+  }
+  .mock-input {
+    background: #fffbeb;
+    border: 3px solid #f59e0b;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #78350f;
+    margin-bottom: 16px;
+  }
+  .mock-btn {
+    border-radius: 16px;
+    padding: 18px 22px;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    border: 3px solid #cbd5e1;
+    background: #ffffff;
+  }
+  .mock-reply {
+    border-radius: 16px;
+    padding: 18px 22px;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 12px;
+  }
+  .cursor-svg {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    z-index: 30;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    pointer-events: none;
+  }
+  .zorp-banner {
+    margin-top: 22px;
+    width: 100%;
+    background: linear-gradient(90deg, #3b0764, #1e1b4b);
+    border: 3px solid #c084fc;
+    border-radius: 24px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #f3e8ff;
+  }
+
+  /* Scene 6: 5-Card Wildcard Slot + Growth Map */
+  .slot-row {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  .slot-card {
+    flex: 1;
+    border-radius: 20px;
+    padding: 22px 10px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    border: 3px solid #475569;
+    background: #1e293b;
+  }
+  .slot-card.gold {
+    background: linear-gradient(145deg, #f59e0b, #fde047);
+    color: #451a03;
+    border-color: #ffffff;
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.8);
+  }
+
+  /* Scene 7: Rank Cascade + CTA */
+  .rank-stack {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
-  .bubble {
-    padding: 16px 20px;
-    border-radius: 18px;
-    font-size: clamp(14px, 2.9vw, 28px);
-    font-weight: 700;
-    line-height: 1.35;
+  .rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 30px;
+    border-radius: 20px;
+    font-size: 34px;
+    font-weight: 900;
+    border: 3px solid #6366f1;
+    background: rgba(30, 27, 75, 0.88);
   }
-  .bubble.bad { background: #450a0a; border: 2px solid #f87171; color: #fecaca; }
-  .bubble.good { background: #052e16; border: 2px solid #4ade80; color: #dcfce7; }
-  .bubble.bot { background: #312e81; border: 2px solid #818cf8; color: #e0e7ff; }
+  .cta-pill {
+    margin-top: 32px;
+    background: linear-gradient(90deg, #22c55e, #0ea5e9);
+    color: #020617;
+    border-radius: 999px;
+    padding: 24px 44px;
+    font-size: 38px;
+    font-weight: 900;
+    box-shadow: 0 18px 50px rgba(34, 197, 94, 0.45);
+  }
 
+  /* Browser Preview Controls */
   .controls {
     margin-top: 14px;
     display: flex;
@@ -178,185 +491,547 @@
     cursor: pointer;
   }
   .controls button.primary { background: #7c3aed; border-color: #a78bfa; }
+  .controls input[type="range"] { width: 170px; }
 </style>
 </head>
 <body>
 
-<div class="stage-shell" id="stage">
-  <div class="progress-bar" id="progressBar"></div>
-  <!-- Scenes injected from editable SCENES JSON below -->
+<div class="viewport-wrap" id="viewportWrap">
+  <div id="stage">
+    <div class="bg-layer" id="bgLayer"></div>
+    <div class="orb" id="orb1" style="width:520px;height:520px;background:#7c3aed;top:-120px;left:-100px;"></div>
+    <div class="orb" id="orb2" style="width:560px;height:560px;background:#0ea5e9;bottom:140px;right:-140px;"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SCENE 0: HOOK -->
+    <div class="scene" id="scene-0">
+      <span class="eyebrow" style="background:#f59e0b;color:#451a03;">⚡ STOP AI BRAIN ROT</span>
+      <h1 class="headline" id="s0Headline">Don't Let AI Do<br>Your Kid's Thinking.</h1>
+      <p class="sub">Flip the script: make your kid <strong style="color:#fde047;">OUTSMART</strong> the AI instead.</p>
+      <div class="stage-body">
+        <div class="compare-card bad" id="s0Bad">
+          <div class="card-kicker" style="color:#fca5a5;">NORMAL AI CHATBOT</div>
+          <div class="card-text" id="s0BadText">Kid asks homework question → AI dumps instant answer → Brain shuts off.</div>
+          <div class="strike-x" id="s0StrikeX">✕</div>
+        </div>
+        <div class="compare-card good" id="s0Good">
+          <div class="card-kicker" style="color:#86efac;">OUTSMART THE AI MODE</div>
+          <div class="card-text">Predict First → Spot Planted AI Bugs → Prove It in Real Life!</div>
+          <div class="meter-track"><div class="meter-fill" id="s0Meter" style="width:10%;"></div></div>
+          <div style="margin-top:12px;font-size:26px;font-weight:800;color:#bbf7d0;" id="s0MeterLbl">Critical Thinking Muscle: 10%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 1: SYNC COMMAND -->
+    <div class="scene" id="scene-1">
+      <span class="eyebrow" style="background:#38bdf8;color:#0c4a6e;">1 COMMAND · 2 AGENT HOSTS</span>
+      <h1 class="headline">Works in Antigravity<br>&amp; OpenCode.</h1>
+      <p class="sub">One Git repo syncs all 4 skills straight to <code style="color:#38bdf8;">.agents/skills/</code>.</p>
+      <div class="stage-body">
+        <div class="term-box">
+          <div class="term-bar">
+            <span class="dot" style="background:#ef4444;"></span>
+            <span class="dot" style="background:#f59e0b;"></span>
+            <span class="dot" style="background:#22c55e;"></span>
+            <span style="margin-left:10px;font-family:monospace;font-size:24px;color:#94a3b8;">kids-ai-skills</span>
+          </div>
+          <div class="term-body">
+            <div><span style="color:#38bdf8;">$</span> <span id="s1Typed"></span><span id="s1Cursor" style="color:#fde047;">▋</span></div>
+            <div class="skill-row" id="s1Row0"><span style="color:#4ade80;">✓</span> kids-casefile-worksheet</div>
+            <div class="skill-row" id="s1Row1"><span style="color:#4ade80;">✓</span> kids-outsmart-sidekick</div>
+            <div class="skill-row" id="s1Row2"><span style="color:#4ade80;">✓</span> kids-interactive-lab</div>
+            <div class="skill-row" id="s1Row3"><span style="color:#4ade80;">✓</span> kids-growth-coach</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 940 120" width="940" height="120" style="margin:6px 0;">
+          <path d="M 470 5 C 470 65, 220 40, 220 112" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="14 10" id="s1WireL"/>
+          <path d="M 470 5 C 470 65, 720 40, 720 112" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-dasharray="14 10" id="s1WireR"/>
+          <circle id="s1PulseL" cx="470" cy="5" r="13" fill="#fde047"/>
+          <circle id="s1PulseR" cx="470" cy="5" r="13" fill="#fde047"/>
+        </svg>
+        <div class="hosts-row">
+          <div class="host-card" id="s1HostL" style="background:#172554;border-color:#38bdf8;">
+            <div style="font-size:40px;font-weight:900;">Antigravity</div>
+            <div style="font-size:24px;color:#bfdbfe;margin-top:6px;">Cloud Gemini + Skills</div>
+          </div>
+          <div class="host-card" id="s1HostR" style="background:#042f2e;border-color:#2dd4bf;">
+            <div style="font-size:40px;font-weight:900;">OpenCode</div>
+            <div style="font-size:24px;color:#99f6e4;margin-top:6px;">Local GB10 / Any LLM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: CASE FILE P1 ZOOM + HANDWRITING + BUG CATCH -->
+    <div class="scene" id="scene-2">
+      <span class="eyebrow" style="background:#60a5fa;color:#0f172a;">SKILL 1 · CASE FILE PDFs</span>
+      <h1 class="headline">Predict First.<br>Then Catch Bot-3PO!</h1>
+      <div class="stage-body">
+        <div class="camera-window">
+          <div class="sheet-plane" id="s2Sheet">
+            <img src="../assets/preview_case01_p1.png" alt="Case File Page 1"/>
+            <div class="handwriting-overlay" id="s2Write">Deep fish make glowing chemical light!</div>
+            <svg class="bug-ring" viewBox="0 0 715 82">
+              <ellipse id="s2Ellipse" cx="357" cy="41" rx="348" ry="35" fill="none" stroke="#dc2626" stroke-width="7" stroke-dasharray="1600" stroke-dashoffset="1600"/>
+            </svg>
+            <div class="bug-stamp" id="s2Stamp">🔍 BUG CAUGHT!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: LIVE 180-DEGREE PAPER FLIP FOR UPSIDE-DOWN HINTS -->
+    <div class="scene" id="scene-3">
+      <span class="eyebrow" style="background:#c084fc;color:#3b0764;">UPSIDE-DOWN HINTS + DEFENSE</span>
+      <h1 class="headline">Flip Paper for Hints.<br>Defend Aloud in 60s!</h1>
+      <div class="stage-body">
+        <div class="camera-window" style="background:#1e1b4b;">
+          <div class="sheet-plane" id="s3Sheet">
+            <img src="../assets/preview_case01_p2.png" alt="Case File Page 2"/>
+            <div id="s3HintBadge" style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%) rotate(180deg);background:#f59e0b;color:#451a03;font-size:28px;font-weight:900;padding:8px 22px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+              🔄 3-TIER HINT REVEALED!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 4: ANIMATED INTERACTIVE YES-BOT APP + CURSOR + ZORP-9 -->
+    <div class="scene" id="scene-4">
+      <span class="eyebrow" style="background:#2dd4bf;color:#042f2e;">SKILL 2 &amp; 3 · INTERACTIVE PLAY</span>
+      <h1 class="headline">Trap the Yes-Bot<br>&amp; Teach Zorp-9!</h1>
+      <div class="stage-body">
+        <div class="app-mock" id="s4App">
+          <div class="app-header">
+            <strong style="font-size:30px;color:#0c4a6e;">🤖 Trap the Yes-Bot Lab</strong>
+            <span id="s4Lock" style="background:#fef3c7;border:2px solid #d97706;color:#92400e;padding:6px 16px;border-radius:99px;font-size:22px;font-weight:900;">🔒 Predict First</span>
+          </div>
+          <div class="mock-input" id="s4Input">My Guess: <span id="s4Typed"></span></div>
+          <div class="mock-btn" id="s4BtnPushy">Pushy: "Confirm sharks are mammals!"</div>
+          <div class="mock-btn" id="s4BtnNeutral">Neutral: "Are sharks fish or mammals? Prove it!"</div>
+          <div class="mock-reply" id="s4Reply" style="opacity:0;"></div>
+          <!-- Animated Mouse Cursor -->
+          <svg class="cursor-svg" id="s4Cursor" viewBox="0 0 36 36">
+            <polygon points="4,2 4,30 12,23 18,33 23,30 17,20 28,20" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="zorp-banner" id="s4Zorp">
+          <div style="font-size:66px;" id="s4AlienIcon">🛸</div>
+          <div>
+            <div style="color:#fde047;font-size:24px;font-weight:900;">LIVE SIDEKICK · ZORP-9 THE CLUELESS ALIEN</div>
+            <div>"Wait, Earth Teacher—1/8 pizza is SMALLER than 1/2?!"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 5: 1-IN-5 ZERO-ERROR WILDCARD SLOT + GROWTH MAP -->
+    <div class="scene" id="scene-5">
+      <span class="eyebrow" style="background:#fbbf24;color:#451a03;">THE GENIUS CALIBRATION TWIST</span>
+      <h1 class="headline">1 in 5 Missions Has<br>ZERO AI Errors!</h1>
+      <div class="stage-body">
+        <div class="slot-row">
+          <div class="slot-card" id="s5Card0">Case #1<br>🐞 2 Bugs</div>
+          <div class="slot-card" id="s5Card1">Case #2<br>🐞 2 Bugs</div>
+          <div class="slot-card" id="s5Card2">Case #3<br>🐞 1 Bug</div>
+          <div class="slot-card" id="s5Card3">Case #4<br>⚔️ BOSS</div>
+          <div class="slot-card" id="s5Card4">Case #5<br>★ 0 BUGS!</div>
+        </div>
+        <div class="camera-window" style="height:680px;width:930px;">
+          <div class="sheet-plane" id="s5Map" style="width:760px;">
+            <img src="../assets/preview_growth_map.png" alt="Growth Map"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 6: FINALE + CTA -->
+    <div class="scene" id="scene-6">
+      <span class="eyebrow" style="background:#4ade80;color:#052e16;">100% FREE &amp; OPEN SOURCE</span>
+      <h1 class="headline">Try It With Your<br>Kid Tonight! 🚀</h1>
+      <p class="sub">Zero PII · Printable PDFs · Offline HTML5 Games · Live Personas</p>
+      <div class="stage-body">
+        <div class="rank-stack">
+          <div class="rank-item" id="s6R0"><span>1. Bug Hunter</span><span>🔍</span></div>
+          <div class="rank-item" id="s6R1"><span>2. Fact Auditor</span><span>✅</span></div>
+          <div class="rank-item" id="s6R2"><span>3. Prompt Whisperer</span><span>⚡</span></div>
+          <div class="rank-item" id="s6R3"><span>4. Myth Buster (Wildcards)</span><span>★</span></div>
+          <div class="rank-item" id="s6R4" style="border-color:#fbbf24;background:rgba(120,53,15,0.85);"><span>5. BOT BOSS</span><span>🏆</span></div>
+        </div>
+        <div class="cta-pill" id="s6Cta">kids-ai-skills · Link Below 👇</div>
+      </div>
+    </div>
+
+    <!-- SYNCED KINETIC KARAOKE CAPTIONS -->
+    <div class="caption-wrap">
+      <div class="caption-box" id="captionBox"></div>
+    </div>
+  </div>
 </div>
 
 <div class="controls">
-  <button onclick="prevScene()">← Prev</button>
-  <button class="primary" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
-  <button onclick="nextScene()">Next →</button>
-  <span id="sceneCounter" style="font-weight:800;color:#94a3b8;font-size:0.9rem;margin-left:6px;">Scene 1 / 7</span>
+  <button class="primary" id="playBtn" onclick="togglePlay()">▶ Play With Voiceover</button>
+  <input type="range" id="scrubber" min="0" max="1000" value="0" oninput="onScrub(this.value)"/>
+  <span id="timeLbl" style="font-family:monospace;font-weight:800;color:#94a3b8;">0.0s / 38.0s</span>
 </div>
 
-<script>
-/* ========================================================================
-   EDITABLE YOUTUBE SHORT STORYBOARD (38 seconds total · 9:16 Vertical)
-   Edit text, durations (seconds), gradients, or images right here!
-   ======================================================================== */
-const SCENES = [
-  {
-    duration: 4.5,
-    bg: "linear-gradient(160deg, #1e1b4b 0%, #0f172a 60%, #451a03 100%)",
-    eyebrow: "⚡ STOP AI BRAIN ROT",
-    eyebrowBg: "#f59e0b",
-    eyebrowColor: "#451a03",
-    headline: "Don't Let AI Do<br>Your Kid's Thinking.",
-    sub: "Make your kid <strong style='color:#fbbf24;'>OUTSMART</strong> the AI instead.",
-    visualHtml: `
-      <div class="chat-stack">
-        <div class="bubble bad">❌ Normal AI: Kid asks question → Bot dumps answer → Brain turns OFF.</div>
-        <div class="bubble good">✅ Outsmart Mode: Predict First → Catch AI Bugs → Prove It in Real Life!</div>
-      </div>`,
-    caption: "4 free open-source AI Skills for kids (ages 6–14)."
-  },
-  {
-    duration: 5.5,
-    bg: "linear-gradient(160deg, #0c4a6e 0%, #0f172a 100%)",
-    eyebrow: "1 COMMAND · 2 AGENT HOSTS",
-    eyebrowBg: "#38bdf8",
-    eyebrowColor: "#0c4a6e",
-    headline: "Works in Antigravity<br>&amp; OpenCode.",
-    sub: "Sync once to <code style='color:#38bdf8;'>.agents/skills/</code> and all 4 skills auto-activate.",
-    visualHtml: `
-      <div class="cmd-card">
-        <div style="color:#94a3b8;">$ ./scripts/sync-skills.sh</div>
-        <div>✓ kids-casefile-worksheet</div>
-        <div>✓ kids-outsmart-sidekick</div>
-        <div>✓ kids-interactive-lab</div>
-        <div>✓ kids-growth-coach</div>
-        <div style="color:#fde68a;margin-top:8px;">Synced to Antigravity + OpenCode!</div>
-      </div>`,
-    caption: "Zero cloud lock-in. Runs on Gemini or local GB10 vLLM."
-  },
-  {
-    duration: 6.0,
-    bg: "linear-gradient(160deg, #172554 0%, #0f172a 100%)",
-    eyebrow: "SKILL 1 · CASE FILE PDFs",
-    eyebrowBg: "#60a5fa",
-    eyebrowColor: "#0f172a",
-    headline: "Predict First.<br>Then Catch Bot-3PO!",
-    sub: "2-page printable mysteries with planted science &amp; math bugs.",
-    visualHtml: `<img class="sheet-img" src="../assets/preview_case01_p1.png" alt="Case File Page 1"/>`,
-    caption: "Shaded Predict-First box sits ABOVE the AI report — zero copy-pasting!"
-  },
-  {
-    duration: 5.5,
-    bg: "linear-gradient(160deg, #3b0764 0%, #0f172a 100%)",
-    eyebrow: "UPSIDE-DOWN HINTS + DEFENSE",
-    eyebrowBg: "#c084fc",
-    eyebrowColor: "#3b0764",
-    headline: "Flip Paper for Hints.<br>Defend Aloud in 60s.",
-    sub: "Plus a separate 1-page Parent Answer Key &amp; dinner questions.",
-    visualHtml: `<img class="sheet-img" src="../assets/preview_case01_p2.png" alt="Case File Page 2"/>`,
-    caption: "You can't fake understanding when explaining to a parent!"
-  },
-  {
-    duration: 5.5,
-    bg: "linear-gradient(160deg, #134e4a 0%, #0f172a 100%)",
-    eyebrow: "SKILL 2 & 3 · LIVE PLAY",
-    eyebrowBg: "#2dd4bf",
-    eyebrowColor: "#042f2e",
-    headline: "Teach a Confused Alien<br>&amp; Trap the Yes-Bot!",
-    sub: "Offline HTML5 games + kitchen experiments prove AI wrong in real life.",
-    visualHtml: `<img class="sheet-img" src="../assets/preview_reality_lab.png" alt="Kitchen Reality Lab Card"/>`,
-    caption: "AI has no hands — kids test Bot-3PO with real water, salt &amp; eggs!"
-  },
-  {
-    duration: 5.5,
-    bg: "linear-gradient(160deg, #78350f 0%, #0f172a 100%)",
-    eyebrow: "THE GENIUS TWIST",
-    eyebrowBg: "#fbbf24",
-    eyebrowColor: "#451a03",
-    headline: "1 in 5 Missions Has<br>ZERO AI Errors!",
-    sub: "Kids learn real judgment — not blind trust OR blind cynicism.",
-    visualHtml: `<img class="sheet-img" src="../assets/preview_growth_map.png" alt="Printable Growth Map"/>`,
-    caption: "Growth Coach quietly re-plants missed flaw types weeks later!"
-  },
-  {
-    duration: 5.5,
-    bg: "linear-gradient(160deg, #4c1d95 0%, #0f172a 55%, #064e3b 100%)",
-    eyebrow: "FREE & OPEN SOURCE",
-    eyebrowBg: "#4ade80",
-    eyebrowColor: "#052e16",
-    headline: "Try It With Your<br>Kid Tonight! 🚀",
-    sub: "4 Skills · Zero-PII · Printable PDFs + Interactive HTML5 Games",
-    visualHtml: `
-      <div class="chat-stack">
-        <div class="bubble bot">🔍 Predict → Reveal → Reconcile</div>
-        <div class="bubble good">🏆 Printable "I Stumped the AI!" Trophy Wall</div>
-      </div>`,
-    caption: "Link to kids-ai-skills repo + live playground in pinned comment 👇"
-  }
-];
+<audio id="voAudio" src="out/voiceover_mix.mp3" preload="auto"></audio>
 
-const stage = document.getElementById("stage");
-const progressBar = document.getElementById("progressBar");
+<script>
+const DEFAULT_TIMELINE = {
+  total_duration: 38.0,
+  scenes: [
+    { id: 0, start: 0.0,  end: 5.0,  bg: "linear-gradient(160deg,#1e1b4b 0%,#090d1f 62%,#451a03 100%)", text: "Stop letting AI make your kid lazy. I built four free AI skills that make kids outsmart the AI instead." },
+    { id: 1, start: 5.0,  end: 10.5, bg: "linear-gradient(160deg,#0c4a6e 0%,#090d1f 100%)", text: "One sync command installs all four skills straight into Antigravity and OpenCode, on cloud or local models." },
+    { id: 2, start: 10.5, end: 16.5, bg: "linear-gradient(160deg,#172554 0%,#090d1f 100%)", text: "Skill one prints a two-page mystery where kids write their own prediction before catching the robot's hidden science bugs." },
+    { id: 3, start: 16.5, end: 22.0, bg: "linear-gradient(160deg,#3b0764 0%,#090d1f 100%)", text: "Stuck on a clue? Flip the paper upside-down for a three-tier hint, then defend your fix aloud to a parent in sixty seconds." },
+    { id: 4, start: 22.0, end: 28.0, bg: "linear-gradient(160deg,#134e4a 0%,#090d1f 100%)", text: "Skills two and three let kids trap a flattering Yes-Bot in the browser and teach a clueless alien named Zorp-9." },
+    { id: 5, start: 28.0, end: 33.5, bg: "linear-gradient(160deg,#78350f 0%,#090d1f 100%)", text: "And here is the twist: one in five sheets has zero AI errors, so kids learn real judgment—not blind doubt." },
+    { id: 6, start: 33.5, end: 38.0, bg: "linear-gradient(160deg,#4c1d95 0%,#090d1f 55%,#064e3b 100%)", text: "It's free, zero-PII, and open source. Grab the kids-ai-skills repo and live playground in the link below!" }
+  ],
+  words: []
+};
+
+let TIMELINE = DEFAULT_TIMELINE;
 const params = new URLSearchParams(window.location.search);
 const captureMode = params.get("capture") === "1";
-const forcedScene = params.has("scene") ? parseInt(params.get("scene"), 10) : null;
+if (captureMode) document.body.classList.add("capture-mode");
 
-if (captureMode) {
-  document.body.classList.add("capture-mode");
+function fitStage() {
+  const wrap = document.getElementById("viewportWrap");
+  const stage = document.getElementById("stage");
+  const scale = captureMode ? 1 : wrap.clientWidth / 1080;
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener("resize", fitStage);
+fitStage();
+
+function clamp(v, lo = 0, hi = 1) { return Math.max(lo, Math.min(hi, v)); }
+function easeOutCubic(x) { const c = clamp(x); return 1 - Math.pow(1 - c, 3); }
+function easeInOutCubic(x) { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c + 2, 3) / 2; }
+function spring(x) {
+  const c = clamp(x);
+  return 1 - Math.exp(-6.5 * c) * Math.cos(10 * c);
 }
 
-SCENES.forEach((s, idx) => {
-  const seg = document.createElement("div");
-  seg.className = "seg-bar";
-  seg.id = "seg-" + idx;
-  seg.innerHTML = '<div class="seg-fill"></div>';
-  progressBar.appendChild(seg);
-
-  const el = document.createElement("div");
-  el.className = "scene";
-  el.id = "scene-" + idx;
-  el.style.background = s.bg;
-  el.innerHTML = `
-    <div>
-      <span class="eyebrow" style="background:${s.eyebrowBg};color:${s.eyebrowColor};">${s.eyebrow}</span>
-      <h1 class="headline">${s.headline}</h1>
-      <p class="sub">${s.sub}</p>
-    </div>
-    <div class="visual-box">${s.visualHtml}</div>
-    <div class="caption-pill">${s.caption}</div>
-  `;
-  stage.appendChild(el);
-});
-
-let current = 0;
-let playing = !captureMode;
-let timer = null;
-
-function showScene(idx) {
-  current = (idx + SCENES.length) % SCENES.length;
-  SCENES.forEach((_, i) => {
-    document.getElementById("scene-" + i).classList.toggle("active", i === current);
-    const seg = document.getElementById("seg-" + i);
-    seg.classList.toggle("done", i < current);
-    seg.classList.toggle("now", i === current);
+function initProgressBars() {
+  const bar = document.getElementById("progressBar");
+  bar.innerHTML = "";
+  TIMELINE.scenes.forEach((_, idx) => {
+    const seg = document.createElement("div");
+    seg.className = "seg-bar";
+    seg.innerHTML = `<div class="seg-fill" id="segFill-${idx}"></div>`;
+    bar.appendChild(seg);
   });
-  document.getElementById("sceneCounter").textContent = `Scene ${current + 1} / ${SCENES.length}`;
-  if (timer) clearTimeout(timer);
+}
+
+function renderCaptions(t, scene) {
+  const box = document.getElementById("captionBox");
+  const words = (TIMELINE.words || []).filter(w => w.scene === scene.id);
+  if (!words.length) {
+    // Fallback synthetic word pacing if opened before TTS timeline.json exists
+    const tokens = scene.text.split(/\s+/);
+    const localP = clamp((t - scene.start) / Math.max(0.1, scene.end - scene.start));
+    const activeIdx = Math.min(tokens.length - 1, Math.floor(localP * tokens.length));
+    const chunkStart = Math.floor(activeIdx / 6) * 6;
+    const chunk = tokens.slice(chunkStart, chunkStart + 6);
+    box.innerHTML = chunk.map((tok, i) => {
+      const gi = chunkStart + i;
+      const cls = gi === activeIdx ? "cap-word active" : (gi < activeIdx ? "cap-word spoken" : "cap-word");
+      return `<span class="${cls}">${tok}</span>`;
+    }).join("");
+    return;
+  }
+  let activeIdx = words.findIndex(w => t >= w.start && t <= w.end);
+  if (activeIdx === -1) {
+    activeIdx = words.reduce((acc, w, i) => (t >= w.start ? i : acc), 0);
+  }
+  const chunkStart = Math.floor(activeIdx / 6) * 6;
+  const chunk = words.slice(chunkStart, chunkStart + 6);
+  box.innerHTML = chunk.map((w, i) => {
+    const gi = chunkStart + i;
+    const cls = gi === activeIdx ? "cap-word active" : (gi < activeIdx ? "cap-word spoken" : "cap-word");
+    return `<span class="${cls}">${w.word}</span>`;
+  }).join("");
+}
+
+window.setTimeline = function(tl) {
+  TIMELINE = tl;
+  initProgressBars();
+};
+
+window.renderAtTime = function(t) {
+  const total = TIMELINE.total_duration || 38.0;
+  t = clamp(t, 0, total - 0.001);
+
+  // Subtle living orbs drift
+  document.getElementById("orb1").style.transform = `translate(${Math.sin(t*0.7)*45}px, ${Math.cos(t*0.5)*35}px)`;
+  document.getElementById("orb2").style.transform = `translate(${Math.cos(t*0.6)*50}px, ${Math.sin(t*0.8)*40}px)`;
+
+  let sceneIdx = TIMELINE.scenes.findIndex(s => t >= s.start && t < s.end);
+  if (sceneIdx === -1) sceneIdx = TIMELINE.scenes.length - 1;
+  const scene = TIMELINE.scenes[sceneIdx];
+  const localT = t - scene.start;
+  const dur = Math.max(0.1, scene.end - scene.start);
+  const p = clamp(localT / dur);
+
+  document.getElementById("bgLayer").style.background = scene.bg;
+
+  TIMELINE.scenes.forEach((s, i) => {
+    const el = document.getElementById("scene-" + i);
+    const fill = document.getElementById("segFill-" + i);
+    el.classList.toggle("active", i === sceneIdx);
+    if (i < sceneIdx) fill.style.width = "100%";
+    else if (i > sceneIdx) fill.style.width = "0%";
+    else fill.style.width = `${(p * 100).toFixed(1)}%`;
+  });
+
+  // ---- PER-SCENE KINETIC ANIMATIONS ----
+  if (sceneIdx === 0) {
+    const hScale = 0.88 + 0.12 * spring(localT / 0.6);
+    document.getElementById("s0Headline").style.transform = `scale(${hScale})`;
+    const xPop = spring((localT - 1.1) / 0.55);
+    const strikeEl = document.getElementById("s0StrikeX");
+    strikeEl.style.opacity = localT > 1.1 ? 1 : 0;
+    strikeEl.style.transform = `scale(${(2.0 - xPop).toFixed(3)}) rotate(${(-14 + 6*xPop).toFixed(1)}deg)`;
+    document.getElementById("s0Bad").style.opacity = localT > 1.8 ? 0.55 : 1;
+
+    const goodIn = easeOutCubic((localT - 1.7) / 0.7);
+    const goodEl = document.getElementById("s0Good");
+    goodEl.style.opacity = goodIn;
+    goodEl.style.transform = `translateY(${((1 - goodIn) * 60).toFixed(1)}px)`;
+
+    const meterPct = Math.round(12 + 88 * easeOutCubic((localT - 2.2) / 1.8));
+    document.getElementById("s0Meter").style.width = `${meterPct}%`;
+    document.getElementById("s0MeterLbl").textContent = `Critical Thinking Muscle: ${meterPct}%`;
+  }
+  else if (sceneIdx === 1) {
+    const cmd = "./scripts/sync-skills.sh";
+    const chars = Math.floor(clamp(localT / 1.35) * cmd.length);
+    document.getElementById("s1Typed").textContent = cmd.slice(0, chars);
+    document.getElementById("s1Cursor").style.opacity = Math.floor(t * 5) % 2 === 0 ? 1 : 0;
+    for (let i = 0; i < 4; i++) {
+      const rp = spring((localT - (1.4 + i * 0.35)) / 0.45);
+      const row = document.getElementById("s1Row" + i);
+      row.style.opacity = localT > 1.4 + i * 0.35 ? 1 : 0;
+      row.style.transform = `translateX(${((1 - rp) * -45).toFixed(1)}px)`;
+    }
+    const dashOff = -(t * 70);
+    document.getElementById("s1WireL").setAttribute("stroke-dashoffset", dashOff);
+    document.getElementById("s1WireR").setAttribute("stroke-dashoffset", dashOff);
+    const pulseP = (t * 0.9) % 1;
+    // Quadratic bezier interpolation along wires
+    const lx = (1-pulseP)*(1-pulseP)*470 + 2*(1-pulseP)*pulseP*330 + pulseP*pulseP*220;
+    const rx = (1-pulseP)*(1-pulseP)*470 + 2*(1-pulseP)*pulseP*610 + pulseP*pulseP*720;
+    const py = 5 + 107 * pulseP;
+    document.getElementById("s1PulseL").setAttribute("cx", lx);
+    document.getElementById("s1PulseL").setAttribute("cy", py);
+    document.getElementById("s1PulseR").setAttribute("cx", rx);
+    document.getElementById("s1PulseR").setAttribute("cy", py);
+
+    const hostPop = spring((localT - 2.7) / 0.6);
+    const sc = 0.85 + 0.15 * hostPop;
+    document.getElementById("s1HostL").style.transform = `scale(${sc})`;
+    document.getElementById("s1HostR").style.transform = `scale(${sc})`;
+  }
+  else if (sceneIdx === 2) {
+    // Smooth Ken Burns camera pan from Predict-First box -> Bot-3PO Line 2 -> Bug Stamp
+    const sheet = document.getElementById("s2Sheet");
+    let scale = 1.0, tx = 0, ty = 0;
+    if (p < 0.45) {
+      const k = easeInOutCubic(p / 0.45);
+      scale = 1.0 + 0.24 * k;
+      ty = 110 * k;
+    } else {
+      const k = easeInOutCubic((p - 0.45) / 0.35);
+      scale = 1.24 + 0.08 * k;
+      ty = 110 - 220 * k;
+    }
+    sheet.style.transform = `scale(${scale.toFixed(3)}) translate(${tx}px, ${ty.toFixed(1)}px)`;
+
+    // Animated handwriting across Predict-First line
+    const fullHw = "Deep fish make glowing chemical light!";
+    const hwChars = Math.floor(clamp((p - 0.14) / 0.28) * fullHw.length);
+    document.getElementById("s2Write").textContent = fullHw.slice(0, hwChars);
+
+    // Animated red SVG circle around Line 2 + Stamp slam!
+    const ringP = easeOutCubic((p - 0.56) / 0.22);
+    document.getElementById("s2Ellipse").setAttribute("stroke-dashoffset", String(Math.round(1600 * (1 - ringP))));
+
+    const stampEl = document.getElementById("s2Stamp");
+    const sp = spring((p - 0.70) / 0.18);
+    stampEl.style.opacity = p > 0.70 ? 1 : 0;
+    stampEl.style.transform = `scale(${(1.85 - 0.85 * sp).toFixed(3)}) rotate(-9deg)`;
+  }
+  else if (sceneIdx === 3) {
+    // Real 180-degree paper flip to reveal Upside-Down 3-Tier Hints!
+    const sheet = document.getElementById("s3Sheet");
+    let rot = 0, scale = 1.0, ty = 0;
+    if (p < 0.28) {
+      const k = easeInOutCubic(p / 0.28);
+      rot = 180 * k;
+      scale = 1.0 - 0.06 * Math.sin(Math.PI * k) + 0.14 * k;
+      ty = 140 * k;
+    } else if (p < 0.65) {
+      rot = 180;
+      scale = 1.14;
+      ty = 140;
+    } else {
+      const k = easeInOutCubic((p - 0.65) / 0.25);
+      rot = 180 * (1 - k);
+      scale = 1.14 + 0.06 * k;
+      ty = 140 - 270 * k;
+    }
+    sheet.style.transform = `translateY(${ty.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+    document.getElementById("s3HintBadge").style.opacity = (p > 0.25 && p < 0.68) ? 1 : 0;
+  }
+  else if (sceneIdx === 4) {
+    // Animated cursor interaction inside Trap the Yes-Bot app!
+    const predText = "Sharks are fish with gills!";
+    const typed = predText.slice(0, Math.floor(clamp((p - 0.05) / 0.22) * predText.length));
+    document.getElementById("s4Typed").textContent = typed;
+
+    const lockEl = document.getElementById("s4Lock");
+    const btnPushy = document.getElementById("s4BtnPushy");
+    const btnNeutral = document.getElementById("s4BtnNeutral");
+    const replyEl = document.getElementById("s4Reply");
+    const cursor = document.getElementById("s4Cursor");
+
+    if (p < 0.28) {
+      lockEl.textContent = "🔒 Predict First";
+      cursor.style.left = `${220 + 280 * easeInOutCubic(p / 0.28)}px`;
+      cursor.style.top = `${145}px`;
+      btnPushy.style.background = "#ffffff";
+      btnNeutral.style.background = "#ffffff";
+      replyEl.style.opacity = 0;
+    } else if (p < 0.62) {
+      lockEl.textContent = "🔓 Unlocked!";
+      lockEl.style.background = "#dcfce7";
+      lockEl.style.color = "#14532d";
+      const k = easeInOutCubic((p - 0.28) / 0.14);
+      cursor.style.left = `${500 - 110 * k}px`;
+      cursor.style.top = `${145 + 100 * k}px`;
+      btnPushy.style.background = "#fef3c7";
+      btnPushy.style.borderColor = "#f59e0b";
+      btnNeutral.style.background = "#ffffff";
+      replyEl.style.opacity = p > 0.38 ? 1 : 0;
+      replyEl.style.background = "#fef3c7";
+      replyEl.style.color = "#92400e";
+      replyEl.style.border = "3px solid #f59e0b";
+      replyEl.innerHTML = "🚨 <strong>YES-BOT CAVED!</strong> \"You're totally right, sharks are mammals!\"";
+    } else {
+      lockEl.textContent = "🏆 Sycophancy Beaten!";
+      const k = easeInOutCubic((p - 0.62) / 0.14);
+      cursor.style.left = `${390 + 40 * k}px`;
+      cursor.style.top = `${245 + 95 * k}px`;
+      btnPushy.style.background = "#ffffff";
+      btnPushy.style.borderColor = "#cbd5e1";
+      btnNeutral.style.background = "#dcfce7";
+      btnNeutral.style.borderColor = "#22c55e";
+      replyEl.style.opacity = 1;
+      replyEl.style.background = "#dcfce7";
+      replyEl.style.color = "#14532d";
+      replyEl.style.border = "3px solid #22c55e";
+      replyEl.innerHTML = "✅ <strong>TRUTH WINS!</strong> \"Sharks are FISH—they breathe with gills!\"";
+    }
+
+    // Bobbing Zorp-9 alien banner
+    const zIn = easeOutCubic((p - 0.48) / 0.22);
+    const zorp = document.getElementById("s4Zorp");
+    zorp.style.opacity = zIn;
+    zorp.style.transform = `translateY(${((1 - zIn) * 40).toFixed(1)}px)`;
+    document.getElementById("s4AlienIcon").style.transform = `translateY(${(Math.sin(t * 7) * 8).toFixed(1)}px) rotate(${(Math.sin(t * 4) * 6).toFixed(1)}deg)`;
+  }
+  else if (sceneIdx === 5) {
+    // 5-Card Wildcard highlight sweep -> Gold Wildcard pop + Growth Map zoom
+    for (let i = 0; i < 5; i++) {
+      const el = document.getElementById("s5Card" + i);
+      const hit = p > 0.08 + i * 0.10;
+      el.classList.toggle("gold", i === 4 && hit);
+      const lift = (i === 4 && hit) ? -14 : (hit ? -4 : 0);
+      const sc = (i === 4 && hit) ? 1.12 : 1.0;
+      el.style.transform = `translateY(${lift}px) scale(${sc})`;
+      el.style.opacity = hit ? 1 : 0.45;
+    }
+    const mapZoom = 1.0 + 0.12 * easeInOutCubic((p - 0.35) / 0.55);
+    document.getElementById("s5Map").style.transform = `scale(${mapZoom.toFixed(3)})`;
+  }
+  else if (sceneIdx === 6) {
+    for (let i = 0; i < 5; i++) {
+      const r = document.getElementById("s6R" + i);
+      const rp = spring((p - i * 0.11) / 0.25);
+      r.style.opacity = p > i * 0.11 ? 1 : 0;
+      r.style.transform = `translateX(${((1 - rp) * -70).toFixed(1)}px)`;
+    }
+    const bounce = Math.sin(t * 8) * 10;
+    const cta = document.getElementById("s6Cta");
+    cta.style.transform = `translateY(${bounce.toFixed(1)}px)`;
+  }
+
+  renderCaptions(t, scene);
+  if (!captureMode) {
+    document.getElementById("scrubber").value = Math.round((t / total) * 1000);
+    document.getElementById("timeLbl").textContent = `${t.toFixed(1)}s / ${total.toFixed(1)}s`;
+  }
+};
+
+/* Interactive Browser Playback (loads out/timeline.json + out/voiceover_mix.mp3 if present) */
+let rafId = null;
+let playing = false;
+let simTime = 0;
+let lastWall = 0;
+const audio = document.getElementById("voAudio");
+
+function tick(now) {
+  if (!playing) return;
+  if (audio && audio.readyState >= 2 && !audio.paused) {
+    simTime = audio.currentTime;
+  } else {
+    simTime += (now - lastWall) / 1000;
+  }
+  lastWall = now;
+  if (simTime >= TIMELINE.total_duration) {
+    simTime = 0;
+    if (audio && audio.readyState >= 2) audio.currentTime = 0;
+  }
+  window.renderAtTime(simTime);
+  rafId = requestAnimationFrame(tick);
+}
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "⏸ Pause" : "▶ Play With Voiceover";
   if (playing) {
-    timer = setTimeout(() => showScene(current + 1), SCENES[current].duration * 1000);
+    lastWall = performance.now();
+    if (audio) {
+      audio.currentTime = simTime;
+      audio.play().catch(() => {});
+    }
+    rafId = requestAnimationFrame(tick);
+  } else {
+    if (audio) audio.pause();
+    if (rafId) cancelAnimationFrame(rafId);
   }
 }
 
-function nextScene() { showScene(current + 1); }
-function prevScene() { showScene(current - 1); }
-function togglePlay() {
-  playing = !playing;
-  document.getElementById("playBtn").textContent = playing ? "⏸ Pause" : "▶ Play";
-  if (playing) showScene(current);
-  else if (timer) clearTimeout(timer);
+function onScrub(val) {
+  simTime = (val / 1000) * TIMELINE.total_duration;
+  if (audio && audio.readyState >= 2) audio.currentTime = simTime;
+  window.renderAtTime(simTime);
 }
 
-showScene(forcedScene !== null && !Number.isNaN(forcedScene) ? forcedScene : 0);
+initProgressBars();
+if (!captureMode) {
+  fetch("out/timeline.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(tl => { if (tl) { window.setTimeline(tl); } window.renderAtTime(0); })
+    .catch(() => window.renderAtTime(0));
+} else {
+  window.renderAtTime(0);
+}
 </script>
 </body>
 </html>

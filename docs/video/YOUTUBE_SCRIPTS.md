@@ -1,10 +1,13 @@
 # YouTube Short & Full Walkthrough Production Scripts
 
-Edit the visual slides directly in [short-9x16.html](./short-9x16.html) and render `1080×1920` assets with:
+Edit the visual animations & voiceover lines directly in [short-9x16.html](./short-9x16.html) and [render_short.py](./render_short.py), then render a **30fps 1080×1920 H.264 MP4 with neural voiceover, word-synced karaoke captions, and ambient synth/chime SFX**:
 
 ```bash
-python3 docs/video/render_short.py
+uv run --with edge-tts --with playwright --with pillow \
+  python3 docs/video/render_short.py --voice en-US-AriaNeural --fps 30
 ```
+
+Outputs `docs/video/out/kids_ai_skills_short.mp4` (ready to upload to YouTube Shorts / Reels / TikTok) plus `docs/video/out/voiceover_mix.mp3` and `docs/video/out/timeline.json` so opening `docs/video/short-9x16.html` in a browser plays the exact same voiced animation live!
 
 ---
 
