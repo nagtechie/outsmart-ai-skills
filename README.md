@@ -17,6 +17,7 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 | **`kids-outsmart-sidekick`** | Live Conversational Agent | 4 interactive AI personas (*Clueless Alien* protégé mode, *Overly Literal Robot*, *Socratic Detective*, *Friendly Devil's Advocate*) with strict Brain-First, 3-tier hint, and Zero-PII safety rules. |
 | **`kids-interactive-lab`** | Offline HTML5 Mini-Games + Reality Labs | Generates standalone single-file HTML mini-games (*Trap the Yes-Bot*, *Trick the Classifier*, *Spot the Bug Arena*, *Fermi Wild-Guess Duel*) plus printable 1-page **Screen-to-World Physical Experiment Cards**. |
 | **`kids-growth-coach`** | Stateful Tracker + Unplugged Play | Zero-PII local `kid-profile.json` engine with **spaced error re-injection**, every-4th-case 4-subject **interleaving**, ~1-in-5 **Zero-Error Wildcard** scheduling, printable 1-page **Growth Map & Trophy Wall** PDF, and unplugged games for ages 6–8. |
+| **`kinetic-short-video`** | 30fps Voiced MP4 + HTML5 Player | Generates animated 9:16 YouTube Shorts / Reels or 16:9 explainers from editable JSON storyboards with switchable **male, female, kid, and international neural voices** (318 Edge-TTS voices), exact word-synced karaoke captions, and synthesized music/chimes. |
 
 ![Prompt-to-Printable Walkthrough](./docs/assets/demo-walkthrough.svg)
 

@@ -176,6 +176,19 @@ class TestKidsAISkillSuite(unittest.TestCase):
         sync_script = REPO_ROOT / "scripts/sync-skills.sh"
         subprocess.run(["bash", "-n", str(sync_script)], check=True)
 
+    def test_kinetic_video_voice_presets(self) -> None:
+        script = REPO_ROOT / "skills/kinetic-short-video/scripts/generate_video.py"
+        proc = subprocess.run(
+            [sys.executable, str(script), "--list-voices", "--presets-only"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("en-US-AriaNeural", proc.stdout)
+        self.assertIn("en-US-GuyNeural", proc.stdout)
+        self.assertIn("en-US-AnaNeural", proc.stdout)
+        self.assertIn("en-GB-RyanNeural", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

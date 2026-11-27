@@ -1,0 +1,125 @@
+{
+  "title": "Kids AI Skills — Outsmart the AI",
+  "aspect": "9:16",
+  "voice": "female",
+  "rate": "+6%",
+  "music": "upbeat",
+  "scenes": [
+    {
+      "type": "contrast_hook",
+      "bg": "linear-gradient(160deg,#1e1b4b 0%,#090d1f 62%,#451a03 100%)",
+      "eyebrow": "⚡ STOP AI BRAIN ROT",
+      "eyebrow_bg": "#f59e0b",
+      "eyebrow_color": "#451a03",
+      "headline": "Don't Let AI Do<br>Your Kid's Thinking.",
+      "sub": "Flip the script: make your kid <strong style='color:#fde047;'>OUTSMART</strong> the AI instead.",
+      "bad_kicker": "NORMAL AI CHATBOT",
+      "bad_text": "Kid asks homework question → AI dumps instant answer → Brain shuts off.",
+      "good_kicker": "OUTSMART THE AI MODE",
+      "good_text": "Predict First → Spot Planted AI Bugs → Prove It in Real Life!",
+      "meter_label": "Critical Thinking Muscle",
+      "narration": "Stop letting AI make your kid lazy. I built four free AI skills that make kids outsmart the AI instead."
+    },
+    {
+      "type": "terminal_flow",
+      "bg": "linear-gradient(160deg,#0c4a6e 0%,#090d1f 100%)",
+      "eyebrow": "1 COMMAND · 2 AGENT HOSTS",
+      "eyebrow_bg": "#38bdf8",
+      "eyebrow_color": "#0c4a6e",
+      "headline": "Works in Antigravity<br>&amp; OpenCode.",
+      "sub": "One Git repo syncs every skill straight to <code style='color:#38bdf8;'>.agents/skills/</code>.",
+      "window_title": "kids-ai-skills",
+      "command": "./scripts/sync-skills.sh",
+      "check_lines": [
+        "kids-casefile-worksheet",
+        "kids-outsmart-sidekick",
+        "kids-interactive-lab",
+        "kids-growth-coach"
+      ],
+      "left_host": {"title": "Antigravity", "sub": "Cloud Gemini + Skills"},
+      "right_host": {"title": "OpenCode", "sub": "Local GB10 / Any LLM"},
+      "narration": "One sync command installs all four skills straight into Antigravity and OpenCode, on cloud or local models."
+    },
+    {
+      "type": "image_spotlight",
+      "bg": "linear-gradient(160deg,#172554 0%,#090d1f 100%)",
+      "eyebrow": "SKILL 1 · CASE FILE PDFs",
+      "eyebrow_bg": "#60a5fa",
+      "eyebrow_color": "#0f172a",
+      "headline": "Predict First.<br>Then Catch Bot-3PO!",
+      "image": "../../../docs/assets/preview_case01_p1.png",
+      "handwriting_text": "Deep fish make glowing chemical light!",
+      "handwriting_top": 325,
+      "ring_top": 472,
+      "ring_height": 76,
+      "stamp_text": "🔍 BUG CAUGHT!",
+      "stamp_top": 422,
+      "narration": "Skill one prints a two-page mystery where kids write their own prediction before catching the robot's hidden science bugs."
+    },
+    {
+      "type": "paper_flip",
+      "bg": "linear-gradient(160deg,#3b0764 0%,#090d1f 100%)",
+      "eyebrow": "UPSIDE-DOWN HINTS + DEFENSE",
+      "eyebrow_bg": "#c084fc",
+      "eyebrow_color": "#3b0764",
+      "headline": "Flip Paper for Hints.<br>Defend Aloud in 60s!",
+      "image": "../../../docs/assets/preview_case01_p2.png",
+      "reveal_badge": "🔄 3-TIER HINT REVEALED!",
+      "narration": "Stuck on a clue? Flip the paper upside down for a three-tier hint, then defend your fix aloud to a parent in sixty seconds."
+    },
+    {
+      "type": "cursor_demo",
+      "bg": "linear-gradient(160deg,#134e4a 0%,#090d1f 100%)",
+      "eyebrow": "SKILL 2 &amp; 3 · INTERACTIVE PLAY",
+      "eyebrow_bg": "#2dd4bf",
+      "eyebrow_color": "#042f2e",
+      "headline": "Trap the Yes-Bot<br>&amp; Teach Zorp-9!",
+      "app_title": "🤖 Trap the Yes-Bot Lab",
+      "typed_guess": "Sharks are fish with gills!",
+      "option_a": "Pushy: \"Confirm sharks are mammals!\"",
+      "option_b": "Neutral: \"Are sharks fish or mammals? Prove it!\"",
+      "reply_a": "🚨 YES-BOT CAVED! \"You're totally right, sharks are mammals!\"",
+      "reply_b": "✅ TRUTH WINS! \"Sharks are FISH—they breathe with gills!\"",
+      "banner_emoji": "🛸",
+      "banner_kicker": "LIVE SIDEKICK · ZORP-9 THE CLUELESS ALIEN",
+      "banner_text": "\"Wait, Earth Teacher—1/8 pizza is SMALLER than 1/2?!\"",
+      "narration": "Skills two and three let kids trap a flattering Yes-Bot in the browser and teach a clueless alien named Zorp Nine."
+    },
+    {
+      "type": "card_slot_reveal",
+      "bg": "linear-gradient(160deg,#78350f 0%,#090d1f 100%)",
+      "eyebrow": "THE GENIUS CALIBRATION TWIST",
+      "eyebrow_bg": "#fbbf24",
+      "eyebrow_color": "#451a03",
+      "headline": "1 in 5 Missions Has<br>ZERO AI Errors!",
+      "cards": [
+        "Case #1\n🐞 2 Bugs",
+        "Case #2\n🐞 2 Bugs",
+        "Case #3\n🐞 1 Bug",
+        "Case #4\n⚔️ BOSS",
+        "Case #5\n★ 0 BUGS!"
+      ],
+      "winner_index": 4,
+      "image": "../../../docs/assets/preview_growth_map.png",
+      "narration": "And here is the twist: one in five sheets has zero AI errors, so kids learn real judgment, not blind doubt."
+    },
+    {
+      "type": "rank_cta",
+      "bg": "linear-gradient(160deg,#4c1d95 0%,#090d1f 55%,#064e3b 100%)",
+      "eyebrow": "100% FREE &amp; OPEN SOURCE",
+      "eyebrow_bg": "#4ade80",
+      "eyebrow_color": "#052e16",
+      "headline": "Try It With Your<br>Kid Tonight! 🚀",
+      "sub": "Zero PII · Printable PDFs · Offline HTML5 Games · Live Personas",
+      "items": [
+        {"label": "1. Bug Hunter", "icon": "🔍"},
+        {"label": "2. Fact Auditor", "icon": "✅"},
+        {"label": "3. Prompt Whisperer", "icon": "⚡"},
+        {"label": "4. Myth Buster (Wildcards)", "icon": "★"},
+        {"label": "5. BOT BOSS", "icon": "🏆", "highlight": true}
+      ],
+      "cta_text": "kids-ai-skills · Link Below 👇",
+      "narration": "It is free, zero P-I-I, and open source. Grab the kids AI skills repo and live playground in the link below!"
+    }
+  ]
+}
