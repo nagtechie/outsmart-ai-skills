@@ -18,4 +18,5 @@ This repository hosts a portable, cross-agent suite of skills for authentic chil
 ## Specialist Review Agents
 - **Curriculum & Product Owner (`agents/kids-teacher-po.md`):** Owns skill roadmap, scope/simplification, K-8 standards (NGSS, CCSS-M, CCSS-ELA, CSTA, AI4K12), and developmental calibration across ages 6-14.
 - **Kids Learning UX Designer (`agents/kids-ux-designer.md`):** Owns visual hierarchy, color & grayscale contrast, dyslexia/ADHD accessibility, handwriting ergonomics, icons/badges, print margins, and interactive/video ergonomics.
-- Invoke either or both via `kids-review-council` (Antigravity & OpenCode) or natively as `@kids-teacher-po` / `@kids-ux-designer` in OpenCode.
+- **Social Media Video, Slide Deck & Infographic Specialist (`agents/social-media-producer.md`):** Owns YouTube Shorts/Long-Form, LinkedIn/IG PDF carousels, X.com infographics, video pacing/audio/captions, thumbnails, and platform safe zones.
+- Invoke any combination via `kids-review-council` (Antigravity & OpenCode) or natively as `@kids-teacher-po`, `@kids-ux-designer`, and `@social-media-producer` in OpenCode.

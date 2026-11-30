@@ -26,6 +26,7 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 | :--- | :--- | :--- |
 | **`kids-teacher-po`** | **Master K–8 Teacher & Product Owner:** Decides which skills to add/simplify, aligns with NGSS / CCSS / CSTA / AI4K12, calibrates age-band rigor (6–8, 9–11, 12–14), and cuts template bloat. | OpenCode: `@kids-teacher-po` · Antigravity: *"Have the Teacher agent review our skills"* |
 | **`kids-ux-designer`** | **Kids Learning UX & Visual Designer:** Owns colors, B&W print contrast, dyslexia/ADHD ergonomics, layouts, typography, SVG icons/badges, and HTML/video visual QA. | OpenCode: `@kids-ux-designer` · Antigravity: *"Have the UX agent review our templates"* |
+| **`social-media-producer`** | **Video, Slide Deck & Infographic Specialist:** Owns YouTube Shorts/Long-Form, LinkedIn/IG PDF carousels, X.com infographics, video pacing, captions, thumbnails, and social repurposing. | OpenCode: `@social-media-producer` · Antigravity: *"Have the Social Media agent review our Shorts & infographics"* |
 
 ![Prompt-to-Printable Walkthrough](./docs/assets/demo-walkthrough.svg)
 
