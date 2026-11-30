@@ -189,6 +189,22 @@ class TestKidsAISkillSuite(unittest.TestCase):
         self.assertIn("en-US-AnaNeural", proc.stdout)
         self.assertIn("en-GB-RyanNeural", proc.stdout)
 
+    def test_specialist_agents_and_council_valid(self) -> None:
+        teacher = (REPO_ROOT / "agents/kids-teacher-po.md").read_text(encoding="utf-8")
+        ux = (REPO_ROOT / "agents/kids-ux-designer.md").read_text(encoding="utf-8")
+        council = (REPO_ROOT / "skills/kids-review-council/SKILL.md").read_text(encoding="utf-8")
+
+        for doc, name in [(teacher, "kids-teacher-po"), (ux, "kids-ux-designer")]:
+            self.assertTrue(doc.startswith("---\n"), f"{name} missing YAML frontmatter")
+            self.assertIn("description:", doc)
+            self.assertIn("mode: all", doc)
+
+        self.assertIn("NGSS", teacher)
+        self.assertIn("AI4K12", teacher)
+        self.assertIn("WCAG", ux)
+        self.assertIn("Dyslexia", ux)
+        self.assertIn("name: kids-review-council", council)
+
 
 if __name__ == "__main__":
     unittest.main()

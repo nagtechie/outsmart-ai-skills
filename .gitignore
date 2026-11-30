@@ -9,6 +9,7 @@ tmp/
 *.tmp
 output/
 .agents/skills/
+.agents/agents/
 kid-profiles/
 *.png
 !docs/assets/*.png

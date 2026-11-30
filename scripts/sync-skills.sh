@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sync all skills in ./skills/ to .agents/skills (project + home) and global
-# Antigravity (~/.gemini/config/skills) + OpenCode (~/.config/opencode/skills)
-# directories so every skill is immediately discoverable in both tools.
+# Sync all skills in ./skills/ AND specialist agents in ./agents/ to .agents/
+# (project + home) and global Antigravity (~/.gemini/config/) + OpenCode
+# (~/.config/opencode/) directories so everything is discoverable in both tools.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SOURCE_DIR="$REPO_ROOT/skills"
+SKILLS_SOURCE_DIR="$REPO_ROOT/skills"
+AGENTS_SOURCE_DIR="$REPO_ROOT/agents"
 
-PROJECT_AGENTS_DIR="$REPO_ROOT/.agents/skills"
-HOME_AGENTS_DIR="${HOME}/.agents/skills"
-ANTIGRAVITY_DIR="${HOME}/.gemini/config/skills"
-OPENCODE_DIR="${HOME}/.config/opencode/skills"
+PROJECT_AGENTS_ROOT="$REPO_ROOT/.agents"
+HOME_AGENTS_ROOT="${HOME}/.agents"
+ANTIGRAVITY_ROOT="${HOME}/.gemini/config"
+OPENCODE_ROOT="${HOME}/.config/opencode"
 
 MODE="symlink"
 SCOPE="all"
@@ -22,11 +23,13 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/sync-skills.sh [options]
 
+Syncs both skills/ and agents/ to .agents, Antigravity, and OpenCode.
+
 Options:
-  --all        Sync to repo .agents/skills, ~/.agents/skills, Antigravity, and OpenCode (default)
-  --project    Sync only to repo .agents/skills
-  --global     Sync only to ~/.agents/skills, ~/.gemini/config/skills, and ~/.config/opencode/skills
-  --copy       Copy directories instead of creating symlinks
+  --all        Sync to repo .agents/, ~/.agents/, Antigravity, and OpenCode (default)
+  --project    Sync only to repo .agents/
+  --global     Sync only to ~/.agents/, ~/.gemini/config/, and ~/.config/opencode/
+  --copy       Copy files/directories instead of creating symlinks
   --status     Show sync status across all target directories
   --unlink     Remove symlinks/copies managed by this repo from selected targets
   -h, --help   Show this help message
@@ -47,39 +50,44 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-TARGETS=()
+ROOTS=()
 case "$SCOPE" in
   all)
-    TARGETS=("$PROJECT_AGENTS_DIR" "$HOME_AGENTS_DIR" "$ANTIGRAVITY_DIR" "$OPENCODE_DIR")
+    ROOTS=("$PROJECT_AGENTS_ROOT" "$HOME_AGENTS_ROOT" "$ANTIGRAVITY_ROOT" "$OPENCODE_ROOT")
     ;;
   project)
-    TARGETS=("$PROJECT_AGENTS_DIR")
+    ROOTS=("$PROJECT_AGENTS_ROOT")
     ;;
   global)
-    TARGETS=("$HOME_AGENTS_DIR" "$ANTIGRAVITY_DIR" "$OPENCODE_DIR")
+    ROOTS=("$HOME_AGENTS_ROOT" "$ANTIGRAVITY_ROOT" "$OPENCODE_ROOT")
     ;;
 esac
 
-if [[ ! -d "$SOURCE_DIR" ]]; then
-  echo "Error: source skills directory not found at $SOURCE_DIR" >&2
+if [[ ! -d "$SKILLS_SOURCE_DIR" ]]; then
+  echo "Error: source skills directory not found at $SKILLS_SOURCE_DIR" >&2
   exit 1
 fi
 
-mapfile -t SKILLS < <(find "$SOURCE_DIR" -mindepth 1 -maxdepth 1 -type d -exec test -f "{}/SKILL.md" \; -print | sort)
-
-if [[ ${#SKILLS[@]} -eq 0 ]]; then
-  echo "No skills (directories containing SKILL.md) found in $SOURCE_DIR"
-  exit 0
+mapfile -t SKILLS < <(find "$SKILLS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type d -exec test -f "{}/SKILL.md" \; -print | sort)
+AGENTS=()
+if [[ -d "$AGENTS_SOURCE_DIR" ]]; then
+  mapfile -t AGENTS < <(find "$AGENTS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type f -name "*.md" | sort)
 fi
 
 if [[ "$ACTION" == "status" ]]; then
-  echo "Repository skills ($SOURCE_DIR):"
+  echo "Repository skills ($SKILLS_SOURCE_DIR):"
   for s in "${SKILLS[@]}"; do
     echo "  - $(basename "$s")"
   done
+  echo "Repository agents ($AGENTS_SOURCE_DIR):"
+  for a in "${AGENTS[@]}"; do
+    echo "  - $(basename "$a")"
+  done
   echo ""
-  for target in "${TARGETS[@]}"; do
-    echo "Target: $target"
+
+  for root in "${ROOTS[@]}"; do
+    target="$root/skills"
+    echo "Target skills: $target"
     for s in "${SKILLS[@]}"; do
       name="$(basename "$s")"
       dest="$target/$name"
@@ -96,11 +104,34 @@ if [[ "$ACTION" == "status" ]]; then
         echo "  [MISSING  ]  $name"
       fi
     done
+
+    if [[ ${#AGENTS[@]} -gt 0 ]]; then
+      atarget="$root/agents"
+      echo "Target agents: $atarget"
+      for a in "${AGENTS[@]}"; do
+        name="$(basename "$a")"
+        dest="$atarget/$name"
+        if [[ -L "$dest" ]]; then
+          link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+          if [[ "$link_target" == "$a" ]]; then
+            echo "  [OK symlink] $name -> $link_target"
+          else
+            echo "  [OTHER link] $name -> $link_target"
+          fi
+        elif [[ -f "$dest" ]]; then
+          echo "  [FILE copy]  $name"
+        else
+          echo "  [MISSING  ]  $name"
+        fi
+      done
+    fi
   done
   exit 0
 fi
 
-for target in "${TARGETS[@]}"; do
+for root in "${ROOTS[@]}"; do
+  # ---- Sync Skills (directories) ----
+  target="$root/skills"
   if [[ "$ACTION" == "sync" ]]; then
     mkdir -p "$target"
   fi
@@ -113,18 +144,17 @@ for target in "${TARGETS[@]}"; do
         link_target="$(readlink -f "$dest" 2>/dev/null || true)"
         if [[ "$link_target" == "$s" ]]; then
           rm "$dest"
-          echo "Removed symlink: $dest"
+          echo "Removed skill symlink: $dest"
         else
           echo "Skipped (points elsewhere): $dest -> $link_target"
         fi
       elif [[ -f "$dest/.kids-ai-skills-managed" ]]; then
         rm -rf "$dest"
-        echo "Removed managed copy: $dest"
+        echo "Removed managed skill copy: $dest"
       fi
       continue
     fi
 
-    # Safety: do not overwrite an unmanaged non-symlink directory
     if [[ -e "$dest" && ! -L "$dest" && ! -f "$dest/.kids-ai-skills-managed" ]]; then
       echo "WARNING: $dest exists and is not managed by kids-ai-skills; skipping." >&2
       continue
@@ -133,14 +163,53 @@ for target in "${TARGETS[@]}"; do
     rm -rf "$dest"
     if [[ "$MODE" == "symlink" ]]; then
       ln -s "$s" "$dest"
-      echo "Linked: $dest -> $s"
+      echo "Linked skill: $dest -> $s"
     else
       cp -R "$s" "$dest"
       touch "$dest/.kids-ai-skills-managed"
-      echo "Copied: $s -> $dest"
+      echo "Copied skill: $s -> $dest"
     fi
   done
+
+  # ---- Sync Agents (markdown files) ----
+  if [[ ${#AGENTS[@]} -gt 0 ]]; then
+    atarget="$root/agents"
+    if [[ "$ACTION" == "sync" ]]; then
+      mkdir -p "$atarget"
+    fi
+    for a in "${AGENTS[@]}"; do
+      name="$(basename "$a")"
+      dest="$atarget/$name"
+
+      if [[ "$ACTION" == "unlink" ]]; then
+        if [[ -L "$dest" ]]; then
+          link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+          if [[ "$link_target" == "$a" ]]; then
+            rm "$dest"
+            echo "Removed agent symlink: $dest"
+          else
+            echo "Skipped (points elsewhere): $dest -> $link_target"
+          fi
+        fi
+        continue
+      fi
+
+      if [[ -e "$dest" && ! -L "$dest" ]]; then
+        echo "WARNING: $dest exists as a non-symlink file; skipping to avoid overwriting user agent." >&2
+        continue
+      fi
+
+      rm -f "$dest"
+      if [[ "$MODE" == "symlink" ]]; then
+        ln -s "$a" "$dest"
+        echo "Linked agent: $dest -> $a"
+      else
+        cp "$a" "$dest"
+        echo "Copied agent: $a -> $dest"
+      fi
+    done
+  fi
 done
 
 echo ""
-echo "Sync complete (${#SKILLS[@]} skills across ${#TARGETS[@]} targets)."
+echo "Sync complete (${#SKILLS[@]} skills, ${#AGENTS[@]} agents across ${#ROOTS[@]} roots)."

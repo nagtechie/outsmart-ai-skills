@@ -13,4 +13,9 @@ This repository hosts a portable, cross-agent suite of skills for authentic chil
 - Keep all Python scripts dependency-free (Python 3 stdlib + `google-chrome`/`chromium` + `pdftoppm` for PDF rendering and QA).
 - Skill scripts must resolve `shared/` via `Path(__file__).resolve().parents[3] / "shared"` so symlinks into `.agents/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/` work seamlessly.
 - Visually inspect every generated PDF via `pdftoppm` to verify exact page counts and clean print margins.
-- Run `./scripts/sync-skills.sh` after adding or renaming a skill under `skills/`.
+- Run `./scripts/sync-skills.sh` after adding or renaming a skill under `skills/` or an agent under `agents/`.
+
+## Specialist Review Agents
+- **Curriculum & Product Owner (`agents/kids-teacher-po.md`):** Owns skill roadmap, scope/simplification, K-8 standards (NGSS, CCSS-M, CCSS-ELA, CSTA, AI4K12), and developmental calibration across ages 6-14.
+- **Kids Learning UX Designer (`agents/kids-ux-designer.md`):** Owns visual hierarchy, color & grayscale contrast, dyslexia/ADHD accessibility, handwriting ergonomics, icons/badges, print margins, and interactive/video ergonomics.
+- Invoke either or both via `kids-review-council` (Antigravity & OpenCode) or natively as `@kids-teacher-po` / `@kids-ux-designer` in OpenCode.
