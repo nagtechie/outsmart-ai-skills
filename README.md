@@ -90,6 +90,7 @@ python3 -m unittest discover -s tests -v
 2. **Calibration Over Cynicism:** Roughly 1 in 5 missions is a **Zero-Error Wildcard** so kids verify honestly instead of assuming AI is always broken.
 3. **Human-Edge Intelligence:** Pairs analytical error-hunting with Fermi estimation, physical living-room experiments, sycophancy traps, and divergent creativity.
 4. **Zero-PII & Transparent AI:** Local-only profiles use nicknames and age bands; AI characters never claim human friendship.
+5. **Approachable Topics by Design:** Outsmart AI is not a replacement for subject-level textbooks. Keeping core facts familiar frees up working memory so kids can focus on **AI judgment** (spotting subtle errors, resisting flattery, checking sources, and calibrating trust).
 
 ## Contributing (Teachers, Parents & Developers)
 

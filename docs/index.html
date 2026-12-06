@@ -641,6 +641,19 @@
   .bullet-list { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 0.88rem; }
   .bullet-list li { margin-bottom: 5px; }
 
+  .design-note {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sky);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 0.86rem;
+    line-height: 1.48;
+  }
+  .design-note strong { color: var(--text); }
+
   /* Trust Footer */
   .trust-footer {
     margin-top: 28px;
@@ -1118,10 +1131,14 @@
         </div>
         <div class="filter-group" role="group" aria-label="Filter printables by age band">
           <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterStarterAge('all', this)">All (8)</button>
-          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('6-8', this)">Ages 6–8 (4)</button>
-          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('9-11', this)">Ages 9–11 (4)</button>
-          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('12-14', this)">Ages 12–14 (4)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('6-8', this)">Ages 6–8</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('9-11', this)">Ages 9–11</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('12-14', this)">Ages 12–14</button>
         </div>
+      </div>
+
+      <div class="design-note">
+        <strong>Why the topics are intentionally approachable:</strong> Outsmart AI is not a replacement for subject-level math or science textbooks. Keeping the core facts familiar frees up your child's brainpower to practice <strong>AI judgment</strong>: spotting subtle errors, resisting flattery, checking sources, and knowing when to trust or question an AI.
       </div>
 
       <div class="section-kicker">6 Case File Worksheets (2-Page US Letter + 1-Page Parent Key)</div>
@@ -1818,7 +1835,7 @@ function syncThemeUI(theme) {
   if (dBtn) {
     dBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
     dBtn.setAttribute("aria-label", nextLabel);
-    dBtn.innerHTML = `<span class="theme-btn-left">${isLight ? MOON_SVG : SUN_SVG}<span>${isLight ? "Dark Mode" : "Light Mode"}</span></span><span aria-hidden="true">${isLight ? "☾" : "☀"}</span>`;
+    dBtn.innerHTML = `<span class="theme-btn-left">${isLight ? MOON_SVG : SUN_SVG}<span>${isLight ? "Dark Mode" : "Light Mode"}</span></span>`;
   }
   if (mBtn) {
     mBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
