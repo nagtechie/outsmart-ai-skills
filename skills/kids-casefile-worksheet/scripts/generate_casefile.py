@@ -1130,7 +1130,7 @@ def build_parent_key_html(cfg: dict, readability_report: dict) -> str:
     </div>
   </div>
 
-  <div class="footer">Parent / Coach Key (Keep Separate From Kid Sheet) &bull; {escape(case_code)} &bull; Kids AI Skill Suite</div>
+  <div class="footer">Parent / Coach Key (Keep Separate From Kid Sheet) &bull; {escape(case_code)} &bull; Outsmart AI Skills</div>
 </div>
 </body>
 </html>

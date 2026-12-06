@@ -1,4 +1,4 @@
-# Contributing to Kids AI Skill Suite
+# Contributing to Outsmart AI Skills
 
 Thank you for helping kids build real curiosity, scientific skepticism, and critical AI literacy!
 

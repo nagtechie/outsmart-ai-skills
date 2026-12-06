@@ -1379,7 +1379,7 @@ def build_reality_lab_pdf_html(cfg: dict) -> str:
     </div>
   </div>
   {takeaway_html}
-  <div class="footer">1-Page Screen-to-World Reality Lab &bull; Kids AI Skill Suite</div>
+  <div class="footer">1-Page Screen-to-World Reality Lab &bull; Outsmart AI Skills</div>
 </div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Shared visual design system for Kids AI Skill Suite printables & HTML5 labs.
+"""Shared visual design system for Outsmart AI Skills printables & HTML5 labs.
 
 Centralizes color palettes, B&W-proof print tokens, dyslexia-friendly typography,
 age-band ergonomics (6-8 primary, 9-11 standard, 12-14 upper Lab Journal),
@@ -8,8 +8,10 @@ vector iconography, detective rank medallions, and headless-Chrome PDF rendering
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 GRADE_PRESETS: Dict[str, Dict[str, object]] = {
@@ -324,6 +326,54 @@ def lines_html(count: int, primary_midline: bool = False, compact: bool = False)
     return "".join(f'<div class="{cls}"></div>' for _ in range(max(0, count)))
 
 
+def find_chrome_binary() -> str:
+    """Locate a Chrome/Chromium/Edge/Brave binary across Linux, macOS, and Windows."""
+    env_bin = os.environ.get("CHROME_BIN", "").strip()
+    if env_bin:
+        resolved = shutil.which(env_bin) or (env_bin if os.path.isfile(env_bin) else None)
+        if resolved:
+            return resolved
+
+    for candidate in (
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+        "chrome",
+        "brave-browser",
+        "microsoft-edge",
+        "msedge",
+    ):
+        found = shutil.which(candidate)
+        if found:
+            return found
+
+    platform_paths = [
+        # macOS standard application bundles
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        # Windows standard install paths
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ]
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
+    if local_app_data:
+        platform_paths.append(os.path.join(local_app_data, "Google", "Chrome", "Application", "chrome.exe"))
+
+    for path in platform_paths:
+        if os.path.isfile(path):
+            return path
+
+    raise RuntimeError(
+        "No Chrome/Chromium binary found for PDF rendering. "
+        "Install Google Chrome or Chromium, or set CHROME_BIN=/path/to/chrome."
+    )
+
+
 def render_html_to_pdf(html_content: str, pdf_path: str) -> None:
     """Render an HTML document to a print-ready US Letter PDF using headless Chrome."""
     os.makedirs(os.path.dirname(os.path.abspath(pdf_path)), exist_ok=True)
@@ -331,13 +381,7 @@ def render_html_to_pdf(html_content: str, pdf_path: str) -> None:
         tmp.write(html_content)
         tmp_html = tmp.name
     try:
-        chrome_bin = None
-        for candidate in ("google-chrome", "chromium", "chromium-browser"):
-            if subprocess.run(["which", candidate], capture_output=True).returncode == 0:
-                chrome_bin = candidate
-                break
-        if not chrome_bin:
-            raise RuntimeError("No headless Chrome/Chromium binary found in PATH.")
+        chrome_bin = find_chrome_binary()
         subprocess.run(
             [
                 chrome_bin,
@@ -346,7 +390,7 @@ def render_html_to_pdf(html_content: str, pdf_path: str) -> None:
                 "--no-sandbox",
                 "--no-pdf-header-footer",
                 f"--print-to-pdf={pdf_path}",
-                f"file://{tmp_html}",
+                Path(tmp_html).resolve().as_uri(),
             ],
             check=True,
             capture_output=True,

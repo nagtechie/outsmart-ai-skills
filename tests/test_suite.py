@@ -1,4 +1,4 @@
-"""End-to-end automated tests for the Kids AI Skill Suite."""
+"""End-to-end automated tests for Outsmart AI Skills."""
 
 from __future__ import annotations
 

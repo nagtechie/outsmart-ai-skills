@@ -1,12 +1,16 @@
 # Outsmart AI Skills (`outsmart-ai-skills`)
 
+[![CI](https://github.com/nagtechie/outsmart-ai-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/nagtechie/outsmart-ai-skills/actions/workflows/ci.yml)
+[![Live Showcase](https://img.shields.io/badge/Live_Playground-GitHub_Pages-2563eb)](https://nagtechie.github.io/outsmart-ai-skills/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
+
 An open, cross-agent **AI Skills suite** following the open `SKILL.md` standard - works natively with **Claude Code**, **Antigravity**, **OpenCode**, **OpenAI Codex CLI**, **Cursor**, and any `SKILL.md`-compatible agent. Designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
 
 Instead of using AI as an answer machine, every skill flips the dynamic so children **predict first, catch flaws, teach confused bots, run real-world experiments, and outsmart statistical clichés**.
 
 ![Outsmart AI Skills Architecture](./docs/assets/hero-workflow.svg)
 
-> **Live Interactive Playground:** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to switch between **Claude Code, Antigravity, OpenCode & Codex**, flip through real Case File previews, watch the voiced overview, and play a live *Trap the Yes-Bot* demo.
+> **Live Interactive Playground (No Install Required):** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to download a free printable **Case File #1 PDF + Parent Key**, play the live *Trap the Yes-Bot* game, and copy setup prompts for **Claude Code, Antigravity, OpenCode & Codex**.
 
 ## Included Skills
 
@@ -28,6 +32,11 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 ![Prompt-to-Printable Walkthrough](./docs/assets/demo-walkthrough.svg)
 
 ## Quick Start
+
+**Prerequisites (Zero `pip install` required):**
+- **Python 3.9+** (100% Python standard library - no virtualenvs or third-party packages needed).
+- **Google Chrome, Chromium, Edge, or Brave** (only required if you render printable PDFs; works out of the box on macOS, Linux, and Windows, or set `CHROME_BIN=/path/to/chrome`).
+- Any `SKILL.md`-compatible coding agent (**Claude Code**, **Antigravity**, **OpenCode**, **Codex**, or **Cursor**).
 
 ### 1. Sync Skills & Agents (Claude Code, Antigravity, OpenCode, Codex & Cursor)
 

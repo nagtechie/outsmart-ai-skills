@@ -111,10 +111,27 @@ if [[ ! -d "$SKILLS_SOURCE_DIR" ]]; then
   exit 1
 fi
 
-mapfile -t SKILLS < <(find "$SKILLS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type d -exec test -f "{}/SKILL.md" \; -print | sort)
+resolve_link() {
+  local p="$1"
+  if readlink -f "$p" 2>/dev/null; then
+    return 0
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$p" 2>/dev/null && return 0
+  fi
+  readlink "$p" 2>/dev/null || true
+}
+
+SKILLS=()
+while IFS= read -r item; do
+  [[ -n "$item" ]] && SKILLS+=("$item")
+done < <(find "$SKILLS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type d -exec test -f "{}/SKILL.md" \; -print | sort)
+
 AGENTS=()
 if [[ -d "$AGENTS_SOURCE_DIR" ]]; then
-  mapfile -t AGENTS < <(find "$AGENTS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type f -name "*.md" | sort)
+  while IFS= read -r item; do
+    [[ -n "$item" ]] && AGENTS+=("$item")
+  done < <(find "$AGENTS_SOURCE_DIR" -mindepth 1 -maxdepth 1 -type f -name "*.md" | sort)
 fi
 
 if [[ "$ACTION" == "status" ]]; then
@@ -135,7 +152,7 @@ if [[ "$ACTION" == "status" ]]; then
       name="$(basename "$s")"
       dest="$target/$name"
       if [[ -L "$dest" ]]; then
-        link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+        link_target="$(resolve_link "$dest")"
         if [[ "$link_target" == "$s" ]]; then
           echo "  [OK symlink] $name -> $link_target"
         else
@@ -155,7 +172,7 @@ if [[ "$ACTION" == "status" ]]; then
         name="$(basename "$a")"
         dest="$atarget/$name"
         if [[ -L "$dest" ]]; then
-          link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+          link_target="$(resolve_link "$dest")"
           if [[ "$link_target" == "$a" ]]; then
             echo "  [OK symlink] $name -> $link_target"
           else
@@ -184,7 +201,7 @@ for root in "${ROOTS[@]}"; do
 
     if [[ "$ACTION" == "unlink" ]]; then
       if [[ -L "$dest" ]]; then
-        link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+        link_target="$(resolve_link "$dest")"
         if [[ "$link_target" == "$s" ]]; then
           rm "$dest"
           echo "Removed skill symlink: $dest"
@@ -226,7 +243,7 @@ for root in "${ROOTS[@]}"; do
 
       if [[ "$ACTION" == "unlink" ]]; then
         if [[ -L "$dest" ]]; then
-          link_target="$(readlink -f "$dest" 2>/dev/null || true)"
+          link_target="$(resolve_link "$dest")"
           if [[ "$link_target" == "$a" ]]; then
             rm "$dest"
             echo "Removed agent symlink: $dest"

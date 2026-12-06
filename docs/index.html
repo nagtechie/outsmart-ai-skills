@@ -6,14 +6,19 @@
 <title>Outsmart AI Skills - Open-Source STEM &amp; AI Literacy for Ages 6–14</title>
 <meta name="description" content="Open-source, Zero-PII AI skills (Claude Code, Antigravity, OpenCode, Codex) that turn any coding agent into a kids STEM &amp; AI-literacy studio: printable Predict-First Case Files, offline HTML5 mini-games, and spaced error re-injection." />
 <meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://nagtechie.github.io/outsmart-ai-skills/" />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://nagtechie.github.io/outsmart-ai-skills/" />
 <meta property="og:title" content="Outsmart AI Skills - Let Kids Outsmart the AI" />
 <meta property="og:description" content="Zero-PII printable STEM &amp; AI-literacy Case Files, offline HTML5 mini-games, and confused alien sidekicks for ages 6–14. Open-source MIT skills." />
-<meta property="og:image" content="assets/preview_case01_p1.png" />
+<meta property="og:image" content="https://nagtechie.github.io/outsmart-ai-skills/assets/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Outsmart AI Skills: Don't Let AI Think For Kids. Let Kids Outsmart the AI." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Outsmart AI Skills - Let Kids Outsmart the AI" />
 <meta name="twitter:description" content="Open-source, Zero-PII AI literacy &amp; STEM Case Files, offline mini-games, and growth coaching for ages 6–14." />
-<meta name="twitter:image" content="assets/preview_case01_p1.png" />
+<meta name="twitter:image" content="https://nagtechie.github.io/outsmart-ai-skills/assets/og-card.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='38' y1='38' x2='52' y2='52' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -166,9 +171,9 @@
         printable <em>Predict-First</em> Case Files, confused alien sidekicks, offline HTML5 mini-games, and spaced error re-injection.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#explorer">Try Interactive Demos ↓</a>
+        <a class="btn btn-primary" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener">Download Free Sample PDF</a>
         <a class="btn btn-amber" href="demo-yes-bot.html">Play Trap-the-Yes-Bot Game</a>
-        <a class="btn btn-ghost" href="#quickstart">2-Minute Setup Guide</a>
+        <a class="btn btn-ghost" href="#quickstart">2-Minute Setup Guide ↓</a>
       </div>
     </div>
     <div style="background:#0f172a;border:1.5px solid #334155;border-radius:14px;padding:16px;">
@@ -207,7 +212,7 @@ cd outsmart-ai-skills
 
   <!-- ARCHITECTURE SVG -->
   <div class="svg-card">
-    <img src="assets/hero-workflow.svg" alt="Kids AI Skill Suite Architecture Diagram"/>
+    <img src="assets/hero-workflow.svg" alt="Outsmart AI Skills Architecture Diagram"/>
   </div>
 
   <!-- INTERACTIVE 4-SKILL EXPLORER -->
@@ -240,6 +245,10 @@ cd outsmart-ai-skills
             <li>Numbered lines let kids circle exact bugs (e.g., <em>Line 2</em>)</li>
             <li><strong>60-Second Parent Defense</strong> + <em>"What would fool me next time?"</em></li>
           </ul>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-primary" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.83rem;">Download Case File #1 (2-Page PDF)</a>
+            <a class="btn btn-ghost" href="samples/Case01_Ocean_Mystery_ParentKey.pdf" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.83rem;">Parent Answer Key (1-Page PDF)</a>
+          </div>
         </div>
         <div>
           <div class="mini-tabs">
@@ -293,6 +302,7 @@ cd outsmart-ai-skills
             <div class="tag-warn">Step 1: Predict First!</div>
             <div style="font-size:0.88rem;margin-top:4px;">Are sharks fish or mammals? Type a 3-word guess to unlock the bots:</div>
             <input type="text" id="miniPred" placeholder="e.g., Sharks are fish with gills"/>
+            <div id="miniPredNudge" role="status" aria-live="polite" style="display:none;margin-top:6px;font-size:0.82rem;font-weight:700;color:#fde68a;"></div>
             <button class="btn btn-amber" style="margin-top:8px;padding:7px 13px;font-size:0.82rem;" onclick="unlockMiniYesBot()">Unlock Bots</button>
             <div id="miniYesArea" style="display:none;margin-top:12px;">
               <div style="font-size:0.84rem;color:#cbd5e1;margin-bottom:6px;">Click a prompt to test how <strong>Yes-Bot</strong> reacts:</div>
@@ -352,7 +362,7 @@ cd outsmart-ai-skills
 
   <!-- COPY-PASTE PARENT PROMPT LIBRARY -->
   <h2 style="margin:8px 0 6px;font-size:1.4rem;">Ready-to-Paste Prompts (Ages 6–14)</h2>
-  <p class="muted" style="margin-top:0;">Paste any of these straight into <strong id="hostNameInline">Antigravity</strong> after running <code>./scripts/sync-skills.sh</code>:</p>
+  <p class="muted" style="margin-top:0;">Paste any of these straight into <strong id="hostNameInline">Claude Code</strong> after running <code>./scripts/sync-skills.sh</code>:</p>
   <div class="prompt-grid">
     <div class="prompt-card">
       <h4>Ages 6–8 · Unplugged + Primary Lines</h4>
@@ -532,10 +542,16 @@ function nextZorpTurn() {
 
 /* Mini Yes-Bot Simulator */
 function unlockMiniYesBot() {
+  const nudge = document.getElementById("miniPredNudge");
   if (document.getElementById("miniPred").value.trim().length < 3) {
-    alert("Type a quick guess first - Predict-First is the #1 rule!");
+    if (nudge) {
+      nudge.textContent = "Type a quick guess first (3+ characters): Predict-First is the #1 rule!";
+      nudge.style.display = "block";
+    }
+    document.getElementById("miniPred").focus();
     return;
   }
+  if (nudge) nudge.style.display = "none";
   document.getElementById("miniYesArea").style.display = "block";
 }
 

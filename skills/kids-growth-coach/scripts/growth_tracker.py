@@ -698,7 +698,7 @@ def build_growth_map_html(profile: dict) -> str:
     </div>
   </div>
 
-  <div class="footer">Zero-PII Growth Map &bull; Kids AI Skill Suite &bull; Every 4th Case = Cross-Subject Boss Mission &bull; Season {season_num} (Cases {start_case}&ndash;{end_case})</div>
+  <div class="footer">Zero-PII Growth Map &bull; Outsmart AI Skills &bull; Every 4th Case = Cross-Subject Boss Mission &bull; Season {season_num} (Cases {start_case}&ndash;{end_case})</div>
 </div>
 </body>
 </html>
