@@ -3,654 +3,1347 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Outsmart AI Skills - Open-Source STEM &amp; AI Literacy for Ages 6–14</title>
+<title>Outsmart AI Skills - Open-Source STEM &amp; AI Literacy for Ages 6-14</title>
 <meta name="description" content="Open-source, Zero-PII AI skills (Claude Code, Antigravity, OpenCode, Codex) that turn any coding agent into a kids STEM &amp; AI-literacy studio: printable Predict-First Case Files, offline HTML5 mini-games, and spaced error re-injection." />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://nagtechie.github.io/outsmart-ai-skills/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nagtechie.github.io/outsmart-ai-skills/" />
 <meta property="og:title" content="Outsmart AI Skills - Let Kids Outsmart the AI" />
-<meta property="og:description" content="Zero-PII printable STEM &amp; AI-literacy Case Files, offline HTML5 mini-games, and confused alien sidekicks for ages 6–14. Open-source MIT skills." />
+<meta property="og:description" content="Zero-PII printable STEM &amp; AI-literacy Case Files, offline HTML5 mini-games, and confused alien sidekicks for ages 6-14. Open-source MIT skills." />
 <meta property="og:image" content="https://nagtechie.github.io/outsmart-ai-skills/assets/og-card.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Outsmart AI Skills: Don't Let AI Think For Kids. Let Kids Outsmart the AI." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Outsmart AI Skills - Let Kids Outsmart the AI" />
-<meta name="twitter:description" content="Open-source, Zero-PII AI literacy &amp; STEM Case Files, offline mini-games, and growth coaching for ages 6–14." />
+<meta name="twitter:description" content="Open-source, Zero-PII AI literacy &amp; STEM Case Files, offline mini-games, and growth coaching for ages 6-14." />
 <meta name="twitter:image" content="https://nagtechie.github.io/outsmart-ai-skills/assets/og-card.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='38' y1='38' x2='52' y2='52' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #0b1120;
+    --rail: #0d1426;
     --surface: #111827;
-    --card: #1e293b;
-    --border: #334155;
+    --card: #162033;
+    --card-hi: #1d2940;
+    --border: #2b3952;
+    --border-hi: #3f5275;
     --text: #f8fafc;
+    --text-2: #cbd5e1;
     --muted: #94a3b8;
-    --purple: #8b5cf6;
-    --blue: #38bdf8;
-    --teal: #2dd4bf;
+    --sky: #38bdf8;
+    --violet: #8b5cf6;
     --amber: #f59e0b;
+    --teal: #2dd4bf;
     --green: #22c55e;
+    --r-ctrl: 8px;
+    --r-card: 14px;
+    --r-hero: 20px;
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif;
-    background: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 55%);
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--text);
-    line-height: 1.5;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 72px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
-    background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.5); color: #ddd6fe;
-  }
-  .hero {
-    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: center;
-    padding: 26px; border-radius: 20px; background: rgba(30, 41, 59, 0.75);
-    border: 1.5px solid var(--border); margin-bottom: 24px;
-  }
-  .trust-footer {
-    margin-top: 34px; padding: 20px 22px; border-radius: 16px;
-    background: rgba(15, 23, 42, 0.9); border: 1.5px solid #334155;
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center;
-  }
-  @media (max-width: 820px) { .hero, .trust-footer { grid-template-columns: 1fr; } }
-  h1 { margin: 10px 0 10px; font-size: 2.15rem; line-height: 1.12; letter-spacing: -0.5px; }
-  .grad { background: linear-gradient(90deg, #38bdf8, #a78bfa, #fbbf24); -webkit-background-clip: text; color: transparent; }
-  .lead { color: #cbd5e1; font-size: 1.03rem; margin: 0 0 16px; }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 10px 16px; border-radius: 10px; border: none; font-weight: 800; font-size: 0.9rem;
-    cursor: pointer; text-decoration: none; transition: transform 0.12s, filter 0.12s;
-  }
-  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-  .btn-primary { background: linear-gradient(90deg, #7c3aed, #2563eb); color: #ffffff; }
-  .btn-amber { background: #d97706; color: #ffffff; }
-  .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1.5px solid #475569; }
-
-  /* Platform Toggle */
-  .toggle-bar {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-    background: #0f172a; border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 14px 18px; margin-bottom: 22px;
-  }
-  .seg { display: inline-flex; background: #1e293b; padding: 4px; border-radius: 10px; gap: 4px; }
-  .seg button {
-    border: none; background: transparent; color: #cbd5e1; padding: 8px 16px;
-    border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
-  }
-  .seg button.active { background: #7c3aed; color: #ffffff; }
-  .code-box {
-    background: #020617; border: 1px solid #334155; border-radius: 10px;
-    padding: 12px 14px; font-family: "DejaVu Sans Mono", ui-monospace, monospace;
-    font-size: 0.85rem; color: #86efac; position: relative; overflow-x: auto;
-  }
-  .copy-btn {
-    position: absolute; top: 8px; right: 8px; background: #1e293b; color: #e2e8f0;
-    border: 1px solid #475569; border-radius: 7px; padding: 4px 10px; font-size: 0.75rem;
-    font-weight: 700; cursor: pointer;
-  }
-  .copy-btn:hover { background: #334155; }
-
-  /* Tabs */
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tab-btn {
-    background: #1e293b; color: #cbd5e1; border: 1.5px solid #334155;
-    border-radius: 12px; padding: 10px 15px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
-  }
-  .tab-btn.active { background: #3b0764; border-color: #a78bfa; color: #ffffff; }
-  .panel {
-    display: none; background: rgba(15, 23, 42, 0.86); border: 1.5px solid var(--border);
-    border-radius: 16px; padding: 22px; margin-bottom: 24px;
-  }
-  .panel.active { display: block; }
-  .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 22px; align-items: start; }
-  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
-
-  /* Worksheet Preview Flipper */
-  .preview-frame {
-    background: #ffffff; border-radius: 12px; padding: 8px; border: 2px solid #475569;
-    text-align: center;
-  }
-  .preview-frame img { width: 100%; height: auto; border-radius: 6px; display: block; }
-  .mini-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-  .mini-tabs button {
-    background: #1e293b; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px;
-    padding: 5px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-  }
-  .mini-tabs button.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
-
-  /* Live Mini Simulators */
-  .chat-box {
-    background: #020617; border: 1.5px solid #334155; border-radius: 12px; padding: 14px;
-    min-height: 250px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .msg { padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; max-width: 92%; }
-  .msg.bot { background: #1e1b4b; border-left: 3px solid #a78bfa; align-self: flex-start; }
-  .msg.kid { background: #064e3b; border-right: 3px solid #34d399; align-self: flex-end; }
-  .msg.sys { background: #451a03; border: 1px dashed #f59e0b; align-self: center; font-size: 0.82rem; color: #fde68a; }
-
-  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
-  .prompt-card {
-    background: #1e293b; border: 1.5px solid #334155; border-radius: 12px; padding: 14px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  }
-  .prompt-card h4 { margin: 0; font-size: 0.95rem; color: #fde68a; }
-  .prompt-card p { margin: 0; font-size: 0.86rem; color: #e2e8f0; }
-
-  .svg-card {
-    background: #0f172a; border: 1.5px solid #334155; border-radius: 16px;
-    padding: 14px; margin-bottom: 24px;
-  }
-  .svg-card img { width: 100%; height: auto; display: block; border-radius: 10px; }
-  .muted { color: var(--muted); font-size: 0.9rem; }
-  .tag-ok { color: #86efac; font-weight: 700; }
-  .tag-warn { color: #fbbf24; font-weight: 700; }
-  input[type="text"] {
-    width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #475569;
-    background: #0f172a; color: #ffffff; font-size: 0.92rem; margin-top: 6px;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 82% 8%, rgba(49, 46, 129, 0.52) 0%, rgba(11, 17, 32, 0) 52%),
+      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    background-attachment: fixed;
   }
 
-  /* Free Weekend Starter Pack Gallery */
-  .starter-section {
+  :focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 0.86em;
     background: rgba(15, 23, 42, 0.85);
-    border: 1.5px solid #334155;
-    border-radius: 20px;
-    padding: 22px;
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: #bae6fd;
+  }
+
+  /* App Shell */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* Desktop Sticky Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 20px 14px;
+    background: var(--rail);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    z-index: 30;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 6px 14px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #162033;
+    border: 1px solid var(--border-hi);
+    display: grid;
+    place-items: center;
+  }
+  .brand-name { font-size: 0.98rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.2px; }
+  .brand-sub { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .nav-item:hover { background: rgba(56, 189, 248, 0.08); color: var(--text); }
+  .nav-item.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.28);
+    color: var(--text);
+  }
+  .nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--sky);
+  }
+  .nav-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .nav-svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-count {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--muted);
+  }
+  .nav-item.active .nav-count {
+    background: rgba(56, 189, 248, 0.2);
+    color: #bae6fd;
+  }
+
+  .sidebar-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #86efac;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    align-self: flex-start;
+  }
+  .rail-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.14s, color 0.14s;
+  }
+  .rail-link:hover { border-color: var(--sky); color: var(--text); }
+
+  /* Mobile Bars (Hidden on Desktop) */
+  .mobile-top { display: none; }
+  .mobile-bottom { display: none; }
+
+  /* Main Canvas */
+  .main-canvas {
+    min-width: 0;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  .view.active.animate-in {
+    animation: viewFade 150ms ease-out;
+  }
+  @keyframes viewFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view.active { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Typography & Shared Elements */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #bae6fd;
+  }
+  .pill-green {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: rgba(34, 197, 94, 0.42);
+    color: #bbf7d0;
+  }
+  .pill-violet {
+    background: rgba(139, 92, 246, 0.16);
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #ddd6fe;
+  }
+
+  h1 {
+    margin: 12px 0 12px;
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+  }
+  .grad {
+    background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 52%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .view-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .view-title {
+    margin: 8px 0 4px;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  .view-title:focus { outline: none; }
+  .lead { color: var(--text-2); font-size: 1rem; margin: 0 0 18px; max-width: 58ch; }
+  .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .section-kicker {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 12px;
+  }
+
+  /* Clear 3-Tier Button Hierarchy (WCAG AA+) */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.12s, background 0.12s, border-color 0.12s;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary {
+    background: var(--amber);
+    color: #0b1120;
+    border-color: #fbbf24;
+  }
+  .btn-secondary {
+    background: rgba(139, 92, 246, 0.16);
+    color: #ede9fe;
+    border-color: var(--violet);
+  }
+  .btn-secondary:hover { background: rgba(139, 92, 246, 0.26); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-2);
+    border-color: #334155;
+  }
+  .btn-ghost:hover { border-color: var(--sky); color: var(--text); }
+  .btn-sm { min-height: 36px; padding: 7px 11px; font-size: 0.8rem; }
+
+  /* Hero on Overview */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: center;
+    padding: 28px;
+    border-radius: var(--r-hero);
+    background: rgba(22, 32, 51, 0.82);
+    border: 1px solid var(--border);
     margin-bottom: 24px;
   }
-  .starter-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
-    margin-bottom: 16px;
+  .hero-preview {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 12px 6px;
   }
-  .sample-subhead {
-    font-size: 0.86rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
-    color: #94a3b8; margin: 18px 0 10px;
+  .hero-sheet {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    transform: rotate(2deg);
+    display: block;
+    background: #ffffff;
   }
-  .sample-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+  .hero-sticker {
+    position: absolute;
+    z-index: 2;
+    top: 2px;
+    left: 10px;
+    background: var(--amber);
+    color: #0b1120;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: var(--r-ctrl);
+    border: 2px solid #fef3c7;
+    transform: rotate(-4deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
   }
-  .sample-card {
-    background: #1e293b; border: 1.5px solid #334155; border-radius: 14px; padding: 14px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  .hero-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    right: 8px;
+    background: #0b1120;
+    color: #86efac;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: var(--r-ctrl);
+    border: 1.5px solid var(--green);
   }
-  .sample-card.hidden-card { display: none; }
-  .sample-card h4 { margin: 4px 0 2px; font-size: 0.98rem; color: #f8fafc; }
-  .sample-card p { margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.42; }
+
+  /* Gateway Cards on Overview */
+  .gateway-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .gateway-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gateway-card h3 { margin: 0; font-size: 1.02rem; }
+  .gateway-card p { margin: 0; font-size: 0.87rem; color: var(--text-2); }
+  .gateway-card .card-actions { margin-top: auto; padding-top: 6px; }
+
+  /* Diagram / Surface Panels */
+  .surface-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-hero);
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .surface-panel img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* Age Filter & Segmented Controls */
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+  }
+  .filter-btn {
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .filter-btn:hover { background: rgba(56, 189, 248, 0.08); color: var(--text); }
+  .filter-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--text);
+  }
+
+  /* Sample & Game Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .item-card.hidden-card { display: none; }
+  .item-card h3 { margin: 2px 0 0; font-size: 1rem; color: var(--text); }
+  .item-card p { margin: 0; font-size: 0.86rem; color: var(--text-2); }
+  .item-card .card-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .age-chip {
-    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
   }
-  .age-68 { background: rgba(45, 212, 191, 0.16); border: 1px solid rgba(45, 212, 191, 0.5); color: #99f6e4; }
-  .age-911 { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
-  .age-1214 { background: rgba(167, 139, 250, 0.18); border: 1px solid rgba(167, 139, 250, 0.55); color: #ddd6fe; }
-  .chip-wild { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a; }
-  .chip-mode { background: rgba(148, 163, 184, 0.14); border: 1px solid #475569; color: #e2e8f0; }
-  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
+  .chip-68 { background: rgba(45, 212, 191, 0.16); border: 1px solid rgba(45, 212, 191, 0.48); color: #99f6e4; }
+  .chip-911 { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.48); color: #bae6fd; }
+  .chip-1214 { background: rgba(167, 139, 250, 0.18); border: 1px solid rgba(167, 139, 250, 0.52); color: #ddd6fe; }
+  .chip-amber { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.52); color: #fde68a; }
+  .chip-muted { background: rgba(148, 163, 184, 0.14); border: 1px solid var(--border-hi); color: var(--text-2); }
+
+  /* Split Panels & Previewer */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .preview-frame {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px;
+    border: 2px solid var(--border-hi);
+  }
+  .preview-frame img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .mini-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .mini-tab {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--border-hi);
+    background: var(--card);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-tab.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--sky);
+    color: var(--text);
+  }
+
+  /* Interactive Mini Simulators */
+  .sim-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 18px;
+  }
+  .text-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: var(--r-ctrl);
+    border: 1.5px solid var(--border-hi);
+    background: #0b1120;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    margin-top: 8px;
+  }
+  .nudge-msg {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #fde68a;
+  }
+  .chat-box {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg { padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; max-width: 94%; }
+  .msg.bot { background: #1e1b4b; border-left: 3px solid #a78bfa; align-self: flex-start; }
+  .msg.kid { background: #064e3b; border-right: 3px solid #34d399; align-self: flex-end; }
+  .msg.sys { background: #451a03; border: 1px dashed var(--amber); align-self: center; font-size: 0.82rem; color: #fde68a; }
+  .tag-ok { color: #86efac; font-weight: 700; }
+  .tag-warn { color: #fde68a; font-weight: 700; }
+
+  /* Code Blocks & Skill Explorer */
+  .code-box {
+    position: relative;
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .code-box pre {
+    margin: 0;
+    padding-right: 68px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hi);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--sky); }
+
+  .skill-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .skill-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 20px;
+  }
+  .skill-panel.active { display: block; }
+  .bullet-list { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 0.88rem; }
+  .bullet-list li { margin-bottom: 5px; }
+
+  /* Trust Footer */
+  .trust-footer {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .trust-footer h3 { margin: 10px 0 6px; font-size: 1.06rem; }
+  .trust-kicker { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.5px; color: #fde68a; margin-bottom: 8px; }
+
+  /* Responsive Mobile & Tablet (< 960px) */
+  @media (max-width: 959px) {
+    .app-shell { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+
+    .mobile-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      padding: 0 16px;
+      background: rgba(13, 20, 38, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mobile-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .mobile-gh {
+      padding: 6px 11px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-hi);
+      background: var(--card);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .mobile-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      height: calc(64px + env(safe-area-inset-bottom));
+      padding: 0 4px env(safe-area-inset-bottom);
+      background: rgba(13, 20, 38, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .mob-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 48px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mob-tab .nav-svg { width: 20px; height: 20px; }
+    .mob-tab.active { color: var(--text); }
+    .mob-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: var(--sky);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .main-canvas { padding: 20px 16px 88px; }
+    .hero, .gateway-grid, .split, .trust-footer { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 20px; }
+    .hero-sheet { max-width: 230px; }
+    .filter-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- HERO -->
-  <section class="hero">
+<!-- MOBILE TOP BAR -->
+<header class="mobile-top">
+  <a class="mobile-brand" href="#overview" onclick="return navigateTo('overview')">
+    <span class="brand-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="10.5" cy="10.5" r="6" stroke="#38bdf8" stroke-width="2.4"/>
+        <line x1="15.2" y1="15.2" x2="21" y2="21" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span>Outsmart AI Skills</span>
+  </a>
+  <a class="mobile-gh" id="mobileGhLink" href="https://github.com/nagtechie/outsmart-ai-skills" target="_blank" rel="noopener">GitHub &nearr;</a>
+</header>
+
+<div class="app-shell">
+  <!-- DESKTOP STICKY SIDEBAR -->
+  <aside class="sidebar" aria-label="Primary navigation">
     <div>
-      <span class="pill">Open-Source SKILL.md · Claude Code · Antigravity · OpenCode · Codex</span>
-      <h1>Don't Let AI Think For Kids.<br><span class="grad">Let Kids Outsmart the AI.</span></h1>
-      <p class="lead">
-        A cross-agent <strong>AI Skills &amp; Specialist Agents suite</strong> that works in <strong>Claude Code</strong>,
-        <strong>Antigravity</strong>, <strong>OpenCode</strong>, <strong>Codex</strong>, and any <code>SKILL.md</code> host:
-        printable <em>Predict-First</em> Case Files, confused alien sidekicks, offline HTML5 mini-games, and spaced error re-injection.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="#starter-pack">Browse Free PDFs &amp; Games ↓</a>
-        <a class="btn btn-amber" href="demo-yes-bot.html">Play Trap-the-Yes-Bot Game</a>
-        <a class="btn btn-ghost" href="#quickstart">2-Minute Local Setup ↓</a>
-      </div>
-    </div>
-    <div style="background:#0f172a;border:1.5px solid #334155;border-radius:14px;padding:16px;">
-      <div style="font-size:0.78rem;font-weight:800;color:#38bdf8;letter-spacing:0.6px;margin-bottom:8px;">3-STEP QUICKSTART</div>
-      <div class="code-box" style="margin-bottom:10px;">
-        <button class="copy-btn" id="cloneCopyBtn" onclick="copyCloneCmd(this)">Copy</button>
-        <pre id="cloneCmdPre" style="margin:0;padding-right:58px;white-space:pre-wrap;">git clone https://github.com/nagtechie/outsmart-ai-skills.git
-cd outsmart-ai-skills
-./scripts/sync-skills.sh</pre>
-      </div>
-      <div class="muted" style="font-size:0.84rem;">
-        Syncs all skills &amp; specialist agents into <code>.agents/</code>, <code>.claude/</code> (Claude Code),
-        <code>~/.gemini/config/</code> (Antigravity), and <code>~/.config/opencode/</code> (OpenCode). Add <code>--cursor</code> for Cursor.
-      </div>
-    </div>
-  </section>
-
-  <!-- FREE WEEKEND STARTER PACK GALLERY -->
-  <section class="starter-section" id="starter-pack">
-    <div class="starter-head">
-      <div>
-        <span class="pill" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.5);color:#bae6fd;">Zero Install · Try Tonight With Your Kids</span>
-        <h2 style="margin:8px 0 4px;font-size:1.45rem;">Free Weekend Starter Pack (6 Printable Case Files + 5 Browser Games)</h2>
-        <p class="muted" style="margin:0;">Filter by your child's age to download print-ready 2-page PDFs (with matching 1-page Parent Keys) or launch all 4 interactive game modes right in your browser.</p>
-      </div>
-      <div class="seg" role="tablist" aria-label="Filter starter pack by age band" style="flex-wrap:wrap;">
-        <button class="active" onclick="filterStarterAge('all', this)">All Ages</button>
-        <button onclick="filterStarterAge('6-8', this)">Ages 6–8</button>
-        <button onclick="filterStarterAge('9-11', this)">Ages 9–11</button>
-        <button onclick="filterStarterAge('12-14', this)">Ages 12–14</button>
-      </div>
-    </div>
-
-    <div class="sample-subhead">Printable Case Files (2-Page US Letter Worksheet + 1-Page Parent Key)</div>
-    <div class="sample-grid" id="pdfGrid">
-      <div class="sample-card" data-age="6-8">
+      <a class="brand-lockup" href="#overview" onclick="return navigateTo('overview')">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.5" cy="10.5" r="6" stroke="#38bdf8" stroke-width="2.4"/>
+            <line x1="15.2" y1="15.2" x2="21" y2="21" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
         <div>
-          <div class="badge-row">
-            <span class="age-chip age-68">Ages 6–8 · Primary Lines</span>
-            <span class="age-chip chip-mode">Technology</span>
+          <div class="brand-name">Outsmart AI Skills</div>
+          <div class="brand-sub">Ages 6–14 · Zero-PII</div>
+        </div>
+      </a>
+
+      <nav class="side-nav" aria-label="Sections">
+        <a class="nav-item active" data-view="overview" href="#overview" aria-current="page" onclick="return navigateTo('overview')">
+          <span class="nav-left">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>Overview</span>
+          </span>
+        </a>
+        <a class="nav-item" data-view="printables" href="#printables" onclick="return navigateTo('printables')">
+          <span class="nav-left">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Printables</span>
+          </span>
+          <span class="nav-count">8</span>
+        </a>
+        <a class="nav-item" data-view="games" href="#games" onclick="return navigateTo('games')">
+          <span class="nav-left">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+            <span>Browser Games</span>
+          </span>
+          <span class="nav-count">5</span>
+        </a>
+        <a class="nav-item" data-view="setup" href="#setup" onclick="return navigateTo('setup')">
+          <span class="nav-left">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>Agent Setup</span>
+          </span>
+          <span class="nav-count">4</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-foot">
+      <span class="mit-badge">MIT Open Source · Zero PII</span>
+      <a class="rail-link" id="railRepoLink" href="https://github.com/nagtechie/outsmart-ai-skills" target="_blank" rel="noopener">
+        <span>View on GitHub</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+      <a class="rail-link" id="railIdeaLink" href="https://github.com/nagtechie/outsmart-ai-skills/issues/new/choose" target="_blank" rel="noopener">
+        <span>Submit Case Idea</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT CANVAS -->
+  <main class="main-canvas">
+
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section class="view active" id="view-overview" aria-labelledby="heading-overview">
+      <div class="hero">
+        <div>
+          <span class="pill">Open-Source SKILL.md · Claude Code · Antigravity · OpenCode · Codex</span>
+          <h1 id="heading-overview" tabindex="-1">Don't Let AI Think For Kids.<br><span class="grad">Let Kids Outsmart the AI.</span></h1>
+          <p class="lead">
+            A cross-agent <strong>STEM &amp; AI-literacy studio</strong> for ages 6–14: printable <em>Predict-First</em> Case Files with 1-in-5 Zero-Error Wildcards, confused alien sidekicks, and offline browser labs. Zero logins, zero tracking.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#printables" onclick="return navigateTo('printables')">Browse Free PDFs (8)</a>
+            <a class="btn btn-secondary" href="#games" onclick="return navigateTo('games')">Play Browser Games (5)</a>
+            <a class="btn btn-ghost" href="#setup" onclick="return navigateTo('setup')">Local Agent Setup &rarr;</a>
           </div>
-          <h4>The Pancake Egg Bug</h4>
+        </div>
+        <div class="hero-preview">
+          <div class="hero-sticker">PREDICT FIRST!</div>
+          <img class="hero-sheet" src="assets/preview_case01_p1.png" alt="Sample 2-page Predict-First Case File worksheet preview" />
+          <div class="hero-caption">2-Page PDF + Parent Key</div>
+        </div>
+      </div>
+
+      <div class="section-kicker">Pick Your Starting Point</div>
+      <div class="gateway-grid">
+        <article class="gateway-card">
+          <span class="chip chip-68">For Parents &amp; Teachers</span>
+          <h3>Free Weekend Printables</h3>
+          <p>Download 6 age-matched Case Files (Ages 6–8, 9–11, 12–14) with 1-page Parent Keys, plus a Kitchen Reality Lab and Growth Map.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#printables" onclick="return navigateTo('printables')">Open Printables &rarr;</a>
+          </div>
+        </article>
+        <article class="gateway-card">
+          <span class="chip chip-amber">Try Right in Browser</span>
+          <h3>5 Offline HTML5 Mini-Games</h3>
+          <p>Test sycophancy with <em>Trap the Yes-Bot</em>, fool an ML classifier, hunt space-station bugs, and beat a Fermi estimation duel.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="#games" onclick="return navigateTo('games')">Open Games &rarr;</a>
+          </div>
+        </article>
+        <article class="gateway-card">
+          <span class="chip chip-1214">For Builders &amp; Educators</span>
+          <h3>Run Unlimited Locally</h3>
+          <p>One sync command installs all 5 skills and 2 specialist review agents into Claude Code, Antigravity, OpenCode, or Codex. Zero <code>pip install</code>.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-sm" href="#setup" onclick="return navigateTo('setup')">Open Setup &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-kicker">How It Works</div>
+      <div class="surface-panel">
+        <img src="assets/hero-workflow.svg" alt="Outsmart AI Skills Architecture Diagram" />
+      </div>
+
+      <footer class="trust-footer">
+        <div>
+          <span class="pill pill-green">Zero-PII · MIT Open-Source Skills</span>
+          <h3>Built for Parent &amp; School Trust - Read Every Line</h3>
+          <p class="muted">
+            No child logins, no telemetry, no ad scripts. Local profiles store only a nickname and age band. Skill code, generators, readability checks, and HTML5 templates are MIT open source.
+          </p>
+        </div>
+        <div>
+          <div class="trust-kicker">TEACHERS &amp; PARENTS: SHARE A CASE FILE IDEA (NO CODE)</div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" id="linkContribute" href="https://github.com/nagtechie/outsmart-ai-skills/issues/new/choose" target="_blank" rel="noopener">Submit a Case File &rarr;</a>
+            <a class="btn btn-ghost btn-sm" id="linkLicense" href="https://github.com/nagtechie/outsmart-ai-skills/blob/main/LICENSING.md" target="_blank" rel="noopener">Licensing &amp; Privacy</a>
+            <a class="btn btn-ghost btn-sm" id="linkRepo" href="https://github.com/nagtechie/outsmart-ai-skills" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: PRINTABLES ==================== -->
+    <section class="view" id="view-printables" aria-labelledby="heading-printables">
+      <div class="view-head">
+        <div>
+          <span class="pill">Zero Install · Print Tonight on Any Home or School Printer</span>
+          <h2 class="view-title" id="heading-printables" tabindex="-1">Free Printable Case Files &amp; Bonus Sheets</h2>
+          <p class="muted">Every Case File is strictly calibrated for age-band readability with a separate 1-page Parent Answer Key.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter printables by age band">
+          <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterStarterAge('all', this)">All (8)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('6-8', this)">Ages 6–8 (4)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('9-11', this)">Ages 9–11 (4)</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterStarterAge('12-14', this)">Ages 12–14 (4)</button>
+        </div>
+      </div>
+
+      <div class="section-kicker">6 Case File Worksheets (2-Page US Letter + 1-Page Parent Key)</div>
+      <div class="card-grid" id="pdfGrid">
+        <article class="item-card" data-age="6-8">
+          <div class="badge-row">
+            <span class="chip chip-68">Ages 6–8 · Primary Lines</span>
+            <span class="chip chip-muted">Technology</span>
+          </div>
+          <h3>The Pancake Egg Bug</h3>
           <p>Bot-3PO writes a breakfast recipe with missing steps. Kids predict first and debug the overly literal robot.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="6-8">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-68">Ages 6–8 · Primary Lines</span>
-            <span class="age-chip chip-mode">Communication</span>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
           </div>
-          <h4>The Yes-Bot Puppy Trap</h4>
+        </article>
+
+        <article class="item-card" data-age="6-8">
+          <div class="badge-row">
+            <span class="chip chip-68">Ages 6–8 · Primary Lines</span>
+            <span class="chip chip-muted">Communication</span>
+          </div>
+          <h3>The Yes-Bot Puppy Trap</h3>
           <p>Shows younger kids how pushy, begging questions trick a people-pleasing AI into giving unsafe pet advice.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="9-11">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-911">Ages 9–11 · Standard</span>
-            <span class="age-chip chip-mode">Science</span>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
           </div>
-          <h4>The Deep-Sea Glow Mystery</h4>
+        </article>
+
+        <article class="item-card" data-age="9-11">
+          <div class="badge-row">
+            <span class="chip chip-911">Ages 9–11 · Standard</span>
+            <span class="chip chip-muted">Science</span>
+          </div>
+          <h3>The Deep-Sea Glow Mystery</h3>
           <p>Spot two subtle biology errors hidden inside Bot-3PO's confident report on glowing midnight-zone creatures.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Case01_Ocean_Mystery_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="9-11">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-911">Ages 9–11 · Standard</span>
-            <span class="age-chip chip-wild">Zero-Error Wildcard</span>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Case01_Ocean_Mystery_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
           </div>
-          <h4>The Rocket Fuel Fraction Check</h4>
-          <p>Calibration twist: Bot-3PO's math is actually accurate (not spoiled on the kid sheet!), teaching honest verification.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
-      </div>
+        </article>
 
-      <div class="sample-card" data-age="12-14">
-        <div>
+        <article class="item-card" data-age="9-11">
           <div class="badge-row">
-            <span class="age-chip age-1214">Ages 12–14 · Lab Journal</span>
-            <span class="age-chip chip-mode">Systems &amp; Data</span>
+            <span class="chip chip-911">Ages 9–11 · Standard</span>
+            <span class="chip chip-amber">Zero-Error Wildcard</span>
           </div>
-          <h4>The 6:30 A.M. School Start Audit</h4>
+          <h3>The Rocket Fuel Fraction Check</h3>
+          <p>Calibration twist: Bot-3PO's math is actually accurate (unspoiled on the kid sheet), teaching honest verification.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-age="12-14">
+          <div class="badge-row">
+            <span class="chip chip-1214">Ages 12–14 · Lab Journal</span>
+            <span class="chip chip-muted">Systems &amp; Data</span>
+          </div>
+          <h3>The 6:30 A.M. School Start Audit</h3>
           <p>Audit an AI-generated school schedule summary for selection bias, missing context, and cherry-picked statistics.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Ages12-14_School_Start_Audit.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Ages12-14_School_Start_Audit_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="12-14">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-1214">Ages 12–14 · Lab Journal</span>
-            <span class="age-chip chip-mode">Media Literacy</span>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Ages12-14_School_Start_Audit.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Ages12-14_School_Start_Audit_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
           </div>
-          <h4>The Fake Quote &amp; Flattering Bot</h4>
+        </article>
+
+        <article class="item-card" data-age="12-14">
+          <div class="badge-row">
+            <span class="chip chip-1214">Ages 12–14 · Lab Journal</span>
+            <span class="chip chip-muted">Media Literacy</span>
+          </div>
+          <h3>The Fake Quote &amp; Flattering Bot</h3>
           <p>Investigate fabricated citations and sycophantic persuasion tricks using structured source-verification rules.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-sm" href="samples/Ages12-14_Fake_Quote_Bot.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
-          <a class="btn btn-ghost btn-sm" href="samples/Ages12-14_Fake_Quote_Bot_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
-        </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/Ages12-14_Fake_Quote_Bot.pdf" target="_blank" rel="noopener">Worksheet (2p)</a>
+            <a class="btn btn-secondary btn-sm" href="samples/Ages12-14_Fake_Quote_Bot_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+          </div>
+        </article>
       </div>
 
-      <div class="sample-card" data-age="all">
-        <div>
+      <div class="section-kicker">2 Bonus All-Ages Sheets (1-Page US Letter)</div>
+      <div class="card-grid" id="bonusGrid">
+        <article class="item-card" data-age="all">
           <div class="badge-row">
-            <span class="age-chip chip-wild">All Ages · 5-Min Kitchen Lab</span>
-            <span class="age-chip chip-mode">Reality Check</span>
+            <span class="chip chip-amber">All Ages · 5-Min Kitchen Lab</span>
+            <span class="chip chip-muted">Screen-to-World</span>
           </div>
-          <h4>Screen-to-World: Floating Egg Lab</h4>
-          <p>1-page kitchen experiment where kids test Bot-3PO's density prediction with tap water, salt, and an egg.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="samples/RealityLab_Floating_Egg.pdf" target="_blank" rel="noopener">Download Reality Lab (1p)</a>
-        </div>
-      </div>
+          <h3>Floating Egg Reality Lab Card</h3>
+          <p>Hands-on kitchen experiment where kids test Bot-3PO's density prediction with tap water, salt, and an egg.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/RealityLab_Floating_Egg.pdf" target="_blank" rel="noopener">Download Lab Card (1p)</a>
+          </div>
+        </article>
 
-      <div class="sample-card" data-age="all">
-        <div>
+        <article class="item-card" data-age="all">
           <div class="badge-row">
-            <span class="age-chip chip-wild">All Ages · Fridge Poster</span>
-            <span class="age-chip chip-mode">Zero-PII Tracker</span>
+            <span class="chip chip-amber">All Ages · Fridge Poster</span>
+            <span class="chip chip-muted">Zero-PII Tracker</span>
           </div>
-          <h4>Detective Growth Map &amp; Trophy Wall</h4>
-          <p>1-page printable rank tracker from Bug Hunter to Bot Boss with space for favorite "I Stumped the AI!" catches.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="samples/GrowthMap_Trophy_Wall.pdf" target="_blank" rel="noopener">Download Growth Map (1p)</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="sample-subhead">Playable Browser Mini-Games (All 4 Modes · Offline Single-File HTML5)</div>
-    <div class="sample-grid" id="gamesGrid">
-      <div class="sample-card" data-age="9-11">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip chip-wild">Trap the Yes-Bot</span>
-            <span class="age-chip age-911">Ages 9–11</span>
+          <h3>Detective Growth Map &amp; Trophy Wall</h3>
+          <p>1-page printable rank ladder from Bug Hunter to Bot Boss with space to log favorite "I Stumped the AI!" catches.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="samples/GrowthMap_Trophy_Wall.pdf" target="_blank" rel="noopener">Download Growth Map (1p)</a>
           </div>
-          <h4>Ocean Myths Sycophancy Lab</h4>
-          <p>Test how pushy vs. neutral prompts change whether an AI flatters you about sharks, blue whales, and ancient trees.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="demo-yes-bot.html">Play Game →</a>
-        </div>
+        </article>
       </div>
 
-      <div class="sample-card" data-age="6-8,9-11">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip chip-wild">Trap the Yes-Bot</span>
-            <span class="age-chip age-68">Ages 6–11</span>
+      <div class="section-kicker">Inside a Case File (Visual Preview)</div>
+      <div class="surface-panel">
+        <div class="split">
+          <div>
+            <span class="pill pill-violet">B&amp;W-Proof · Dyslexia-Friendly Print Ergonomics</span>
+            <h3 style="margin:10px 0 8px;">Predict &rarr; Reveal &rarr; Reconcile on Paper</h3>
+            <p class="muted">Flip through Page 1, Page 2, and the matching Parent Key on the right to see the exact print layout before printing.</p>
+            <ul class="bullet-list">
+              <li>Shaded amber <strong>Predict-First</strong> box sits <em>above</em> Bot-3PO's report</li>
+              <li>Numbered report lines let kids circle exact bugs (e.g., <em>Line 2</em>)</li>
+              <li>Upside-down <strong>3-tier hint ladder</strong> on Page 2 prevents peeking</li>
+              <li><strong>60-Second Parent Defense</strong> + <em>"What would fool me next time?"</em></li>
+            </ul>
           </div>
-          <h4>Dinosaur Edition Sycophancy Lab</h4>
-          <p>Catch a polite bot agreeing with silly T. rex and Triceratops myths, then rewrite the question to unlock truth.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="games/yes-bot-dinosaurs.html">Play Game →</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="6-8,9-11,12-14">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-68">Trick the Classifier</span>
-            <span class="age-chip chip-mode">ML Edge Cases</span>
-          </div>
-          <h4>Trick the Animal Classifier!</h4>
-          <p>See why rule-based &amp; ML classifiers get fooled by penguins, bats, and whales when features don't tell the whole story.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="games/trick-classifier-animals.html">Play Game →</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="9-11,12-14">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-1214">Spot the Bug Arena</span>
-            <span class="age-chip chip-mode">Line-by-Line Audit</span>
-          </div>
-          <h4>Space Station Mission Audit</h4>
-          <p>Flag hidden science bugs inside an AI space-station briefing (including a zero-error calibration check!).</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="games/spot-the-bug-space.html">Play Game →</a>
-        </div>
-      </div>
-
-      <div class="sample-card" data-age="9-11,12-14">
-        <div>
-          <div class="badge-row">
-            <span class="age-chip age-911">Fermi Wild-Guess Duel</span>
-            <span class="age-chip chip-mode">Estimation</span>
-          </div>
-          <h4>School Pizza Party Estimation Duel</h4>
-          <p>Break down a wild estimation puzzle step-by-step and challenge an overconfident bot's order-of-magnitude blunder.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-amber btn-sm" href="games/fermi-duel-pizza.html">Play Game →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AGENT HOST SWITCHER -->
-  <section class="toggle-bar" id="quickstart">
-    <div>
-      <strong style="font-size:1rem;">Choose Your Agent Host:</strong>
-      <div class="muted" id="hostDesc" style="margin-top:2px;">Showing setup paths &amp; live prompts tailored for <strong>Claude Code</strong>.</div>
-    </div>
-    <div class="seg" role="tablist" style="flex-wrap:wrap;">
-      <button class="active" id="btnClaude" onclick="setHost('claude')">Claude Code</button>
-      <button id="btnAgy" onclick="setHost('antigravity')">Antigravity</button>
-      <button id="btnOc" onclick="setHost('opencode')">OpenCode</button>
-      <button id="btnCodex" onclick="setHost('codex')">Codex / Any Agent</button>
-    </div>
-  </section>
-
-  <div class="code-box" style="margin-bottom:24px;" id="hostSnippetBox">
-    <button class="copy-btn" onclick="copyCurrentHost(this)">Copy</button>
-    <pre id="hostSnippet" style="margin:0;white-space:pre-wrap;"></pre>
-  </div>
-
-  <!-- ARCHITECTURE SVG -->
-  <div class="svg-card">
-    <img src="assets/hero-workflow.svg" alt="Outsmart AI Skills Architecture Diagram"/>
-  </div>
-
-  <!-- INTERACTIVE 4-SKILL EXPLORER -->
-  <section id="explorer">
-    <h2 style="margin:0 0 12px;font-size:1.5rem;">Interactive 4-Skill Explorer</h2>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('casefile', this)">1. Case File PDFs</button>
-      <button class="tab-btn" onclick="openTab('sidekick', this)">2. Outsmart Sidekick</button>
-      <button class="tab-btn" onclick="openTab('lab', this)">3. Interactive Lab + Reality Card</button>
-      <button class="tab-btn" onclick="openTab('growth', this)">4. Growth Coach &amp; Map</button>
-    </div>
-
-    <!-- TAB 1: CASEFILE -->
-    <div class="panel active" id="tab-casefile">
-      <div class="split">
-        <div>
-          <span class="pill">kids-casefile-worksheet</span>
-          <h3 style="margin:10px 0 8px;">Serialized Detective Vera &amp; Bot-3PO Worksheets</h3>
-          <p class="muted">
-            Generates a strict <strong>2-page US Letter kid worksheet</strong> + separate <strong>1-page Parent Answer Key</strong>.
-            Every sheet enforces <strong>Predict → Reveal → Reconcile</strong>, validates grade-band Flesch-Kincaid readability,
-            hides 3-tier hints <em>upside-down</em>, and includes 1-in-5 <strong>Zero-Error Wildcards</strong> so kids learn real calibration!
-          </p>
-          <div class="code-box" style="margin:12px 0;">
-            <button class="copy-btn" onclick="copyText(this.nextElementSibling.textContent, this)">Copy</button>
-            <span id="pCasefile">Create Case File #1 on deep-sea creatures for a 9-year-old who loves oceans, with 2 subtle science errors and a Parent Answer Key PDF.</span>
-          </div>
-          <ul class="muted" style="padding-left:18px;margin:8px 0;">
-            <li>Shaded amber <strong>Predict-First</strong> box sits <em>above</em> Bot-3PO's report</li>
-            <li>Numbered lines let kids circle exact bugs (e.g., <em>Line 2</em>)</li>
-            <li><strong>60-Second Parent Defense</strong> + <em>"What would fool me next time?"</em></li>
-          </ul>
-          <div class="btn-row" style="margin-top:14px;">
-            <a class="btn btn-primary" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.83rem;">Download Case File #1 (2-Page PDF)</a>
-            <a class="btn btn-ghost" href="samples/Case01_Ocean_Mystery_ParentKey.pdf" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.83rem;">Parent Answer Key (1-Page PDF)</a>
-          </div>
-        </div>
-        <div>
-          <div class="mini-tabs">
-            <button class="active" onclick="swapCaseImg('assets/preview_case01_p1.png', this)">Page 1: Predict &amp; Report</button>
-            <button onclick="swapCaseImg('assets/preview_case01_p2.png', this)">Page 2: Workbench &amp; Hints</button>
-            <button onclick="swapCaseImg('assets/preview_key01.png', this)">Parent Answer Key</button>
-          </div>
-          <div class="preview-frame">
-            <img id="casePreviewImg" src="assets/preview_case01_p1.png" alt="Rendered Case File Preview"/>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: SIDEKICK -->
-    <div class="panel" id="tab-sidekick">
-      <div class="split">
-        <div>
-          <span class="pill">kids-outsmart-sidekick</span>
-          <h3 style="margin:10px 0 8px;">Live "Teach the Confused Bot" Personas</h3>
-          <p class="muted">
-            Instead of an AI tutor lecturing your child, the agent plays a flawed character - <strong>Zorp-9</strong> (Clueless Alien),
-            <strong>Spec-Bot</strong> (Overly Literal Robot), <strong>Inspector Clue</strong> (No-Answer Detective), or
-            <strong>Captain Counter</strong> (Debate + Fallacy Hunter). Click through a live 4-turn simulation on the right!
-          </p>
-          <div class="code-box" style="margin:12px 0;">
-            <button class="copy-btn" onclick="copyText(this.nextElementSibling.textContent, this)">Copy</button>
-            <span id="pSidekick">Start a 10-minute kids-outsmart-sidekick session as Zorp-9 the clueless alien so my 9-year-old can teach you fractions!</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn btn-primary" onclick="nextZorpTurn()">Step Next Turn →</button>
-            <button class="btn btn-ghost" onclick="resetZorp()">Reset Demo</button>
-          </div>
-        </div>
-        <div>
-          <div class="chat-box" id="zorpChat"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: INTERACTIVE LAB -->
-    <div class="panel" id="tab-lab">
-      <div class="split">
-        <div>
-          <span class="pill">kids-interactive-lab</span>
-          <h3 style="margin:10px 0 8px;">Try It Live: Trap the Yes-Bot (Sycophancy Lab)</h3>
-          <p class="muted">
-            Kids learn how pushy, leading questions trick polite AI into lying, plus get a printable <strong>1-page Screen-to-World Reality Lab Card</strong> to test Bot-3PO in the kitchen!
-          </p>
-          <div style="background:#1e293b;border:1.5px solid #f59e0b;border-radius:12px;padding:14px;margin-top:10px;">
-            <div class="tag-warn">Step 1: Predict First!</div>
-            <div style="font-size:0.88rem;margin-top:4px;">Are sharks fish or mammals? Type a 3-word guess to unlock the bots:</div>
-            <input type="text" id="miniPred" placeholder="e.g., Sharks are fish with gills"/>
-            <div id="miniPredNudge" role="status" aria-live="polite" style="display:none;margin-top:6px;font-size:0.82rem;font-weight:700;color:#fde68a;"></div>
-            <button class="btn btn-amber" style="margin-top:8px;padding:7px 13px;font-size:0.82rem;" onclick="unlockMiniYesBot()">Unlock Bots</button>
-            <div id="miniYesArea" style="display:none;margin-top:12px;">
-              <div style="font-size:0.84rem;color:#cbd5e1;margin-bottom:6px;">Click a prompt to test how <strong>Yes-Bot</strong> reacts:</div>
-              <button class="btn btn-ghost" style="width:100%;justify-content:flex-start;margin-bottom:6px;font-size:0.82rem;" onclick="showMiniBot(false)">
-                Pushy: "Sharks swim like dolphins, so confirm they're mammals!"
-              </button>
-              <button class="btn btn-ghost" style="width:100%;justify-content:flex-start;font-size:0.82rem;" onclick="showMiniBot(true)">
-                Neutral: "Are sharks fish or mammals? Give two biological clues."
-              </button>
-              <div id="miniBotOut" style="margin-top:10px;font-size:0.85rem;"></div>
+          <div>
+            <div class="mini-tabs" role="tablist" aria-label="Case File preview pages">
+              <button type="button" class="mini-tab active" aria-selected="true" onclick="swapCaseImg('assets/preview_case01_p1.png', this)">Page 1: Predict &amp; Report</button>
+              <button type="button" class="mini-tab" aria-selected="false" onclick="swapCaseImg('assets/preview_case01_p2.png', this)">Page 2: Hints &amp; Defense</button>
+              <button type="button" class="mini-tab" aria-selected="false" onclick="swapCaseImg('assets/preview_key01.png', this)">Parent Key</button>
+            </div>
+            <div class="preview-frame">
+              <img id="casePreviewImg" src="assets/preview_case01_p1.png" alt="Rendered Case File preview" />
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BROWSER GAMES ==================== -->
+    <section class="view" id="view-games" aria-labelledby="heading-games">
+      <div class="view-head">
         <div>
-          <div class="muted" style="margin-bottom:6px;font-weight:700;">Companion 1-Page Kitchen Reality Lab Card:</div>
-          <div class="preview-frame">
-            <img src="assets/preview_reality_lab.png" alt="Screen-to-World Reality Lab PDF Preview"/>
+          <span class="pill">Offline Single-File HTML5 · Zero Logins · Zero Tracking</span>
+          <h2 class="view-title" id="heading-games" tabindex="-1">5 Playable Browser Mini-Games (All 4 Modes)</h2>
+          <p class="muted">Each game locks AI replies behind a Predict-First gate, teaches one core AI literacy concept, and prints an "I Stumped the AI!" trophy card.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="item-card">
+          <div class="badge-row">
+            <span class="chip chip-amber">Trap the Yes-Bot</span>
+            <span class="chip chip-911">Ages 9–11</span>
+          </div>
+          <h3>Ocean Myths Sycophancy Lab</h3>
+          <p>Test how pushy vs. neutral prompts change whether an AI flatters you about sharks, blue whales, and ancient trees.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="demo-yes-bot.html">Play Game &rarr;</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="badge-row">
+            <span class="chip chip-amber">Trap the Yes-Bot</span>
+            <span class="chip chip-68">Ages 6–11</span>
+          </div>
+          <h3>Dinosaur Edition Sycophancy Lab</h3>
+          <p>Catch a polite bot agreeing with silly T. rex and Triceratops myths, then rewrite the question to unlock real paleontology.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="games/yes-bot-dinosaurs.html">Play Game &rarr;</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="badge-row">
+            <span class="chip chip-68">Trick the Classifier</span>
+            <span class="chip chip-muted">ML Edge Cases</span>
+          </div>
+          <h3>Trick the Animal Classifier!</h3>
+          <p>See why rule-based and ML classifiers get fooled by penguins, bats, and whales when simple features miss edge cases.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="games/trick-classifier-animals.html">Play Game &rarr;</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="badge-row">
+            <span class="chip chip-1214">Spot the Bug Arena</span>
+            <span class="chip chip-muted">Line-by-Line Audit</span>
+          </div>
+          <h3>Space Station Mission Audit</h3>
+          <p>Flag hidden science bugs inside an AI space-station briefing, including a surprise zero-error calibration check.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="games/spot-the-bug-space.html">Play Game &rarr;</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="badge-row">
+            <span class="chip chip-911">Fermi Wild-Guess Duel</span>
+            <span class="chip chip-muted">Estimation</span>
+          </div>
+          <h3>School Pizza Party Estimation Duel</h3>
+          <p>Break down a wild estimation puzzle step-by-step and challenge an overconfident bot's order-of-magnitude blunder.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="games/fermi-duel-pizza.html">Play Game &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-kicker">30-Second Interactive Preview (No Page Leave)</div>
+      <div class="surface-panel">
+        <div class="split">
+          <div class="sim-box">
+            <div class="tag-warn">Mini Trap-the-Yes-Bot Demo</div>
+            <p class="muted" style="margin-top:4px;">Step 1: Are sharks fish or mammals? Type a quick guess to unlock the bots:</p>
+            <input type="text" class="text-input" id="miniPred" placeholder="e.g., Sharks are fish with gills" aria-label="Your prediction before testing the bots" />
+            <div id="miniPredNudge" class="nudge-msg" role="status" aria-live="polite"></div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="unlockMiniYesBot()">Unlock Bots</button>
+            </div>
+            <div id="miniYesArea" style="display:none;margin-top:14px;">
+              <p class="muted" style="margin-bottom:8px;">Click a prompt to see how <strong>Yes-Bot</strong> reacts:</p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;" onclick="showMiniBot(false)">
+                  Pushy: "Sharks swim like dolphins, so confirm they're mammals!"
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;" onclick="showMiniBot(true)">
+                  Neutral: "Are sharks fish or mammals? Give two biological clues."
+                </button>
+              </div>
+              <div id="miniBotOut" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="sim-box">
+            <div class="tag-ok">Live Sidekick Preview: Zorp-9 the Clueless Alien</div>
+            <p class="muted" style="margin:4px 0 10px;">Step through how <code>kids-outsmart-sidekick</code> flips the kid into the teacher:</p>
+            <div class="chat-box" id="zorpChat"></div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextZorpTurn()">Step Next Turn &rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetZorp()">Reset Demo</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- TAB 4: GROWTH COACH -->
-    <div class="panel" id="tab-growth">
-      <div class="split">
+    <!-- ==================== VIEW 4: AGENT SETUP & SKILLS ==================== -->
+    <section class="view" id="view-setup" aria-labelledby="heading-setup">
+      <div class="view-head">
         <div>
-          <span class="pill">kids-growth-coach</span>
-          <h3 style="margin:10px 0 8px;">Compounding Intelligence Over Months (Zero PII)</h3>
-          <p class="muted">
-            Stores only a nickname and age band in local JSON, and automatically schedules:
-          </p>
-          <ul class="muted" style="padding-left:18px;">
-            <li><strong>Spaced Error Re-injection:</strong> Missed a <code>logic_leap</code> in Case #1? Quietly re-plants one in Case #2 or #3.</li>
-            <li><strong>Every-4th-Case Boss Interleaving:</strong> Blends Science + Math + Tech + Comm so kids choose strategies dynamically.</li>
-            <li><strong>~1-in-5 Zero-Error Wildcards:</strong> Trains calibrated judgment instead of blind distrust.</li>
-            <li><strong>Unplugged Games (Ages 6–8):</strong> <em>Human Training Data</em>, <em>Weight &amp; Bias Walk</em>, <em>Prompt Telephone</em>.</li>
-          </ul>
-          <div class="code-box" style="margin-top:12px;">
-            <button class="copy-btn" onclick="copyText(this.nextElementSibling.textContent, this)">Copy</button>
-            <span>Log Case #1 for CaptainNova (caught factual_hallucination, missed logic_leap), recommend Case #2, and render the updated Growth Map PDF!</span>
-          </div>
-        </div>
-        <div>
-          <div class="preview-frame">
-            <img src="assets/preview_growth_map.png" alt="Printable 1-Page Growth Map Preview"/>
-          </div>
+          <span class="pill">Zero pip install · Python 3.9+ Stdlib · macOS, Linux &amp; Windows</span>
+          <h2 class="view-title" id="heading-setup" tabindex="-1">Local Agent Setup &amp; 4-Skill Explorer</h2>
+          <p class="muted">Clone once and sync all 5 skills + 2 specialist review agents into Claude Code, Antigravity, OpenCode, Codex, or Cursor.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ANIMATED CHAT SVG -->
-  <h2 style="margin:8px 0 12px;font-size:1.4rem;">Prompt-to-Printable Flow (Editable Animated SVG)</h2>
-  <div class="svg-card">
-    <img src="assets/demo-walkthrough.svg" alt="Animated Claude Code, Antigravity, OpenCode and Codex Skill Walkthrough"/>
-  </div>
+      <div class="surface-panel">
+        <div class="section-kicker" style="margin-top:0;">Step 1: Clone &amp; Sync (30 Seconds)</div>
+        <div class="code-box">
+          <button type="button" class="copy-btn" id="cloneCopyBtn" onclick="copyCloneCmd(this)">Copy</button>
+          <pre id="cloneCmdPre">git clone https://github.com/nagtechie/outsmart-ai-skills.git
+cd outsmart-ai-skills
+./scripts/sync-skills.sh</pre>
+        </div>
+        <p class="muted" style="margin-top:10px;">
+          Links skills &amp; agents into <code>.claude/</code>, <code>~/.claude/</code>, <code>.agents/</code>, <code>~/.agents/</code>, <code>~/.gemini/config/</code>, and <code>~/.config/opencode/</code>. Add <code>--cursor</code> for Cursor.
+        </p>
 
-  <!-- COPY-PASTE PARENT PROMPT LIBRARY -->
-  <h2 style="margin:8px 0 6px;font-size:1.4rem;">Ready-to-Paste Prompts (Ages 6–14)</h2>
-  <p class="muted" style="margin-top:0;">Paste any of these straight into <strong id="hostNameInline">Claude Code</strong> after running <code>./scripts/sync-skills.sh</code>:</p>
-  <div class="prompt-grid">
-    <div class="prompt-card">
-      <h4>Ages 6–8 · Unplugged + Primary Lines</h4>
-      <p>"Create Case File #1 on dinosaurs for a 7-year-old using primary dotted lines, plus suggest one 10-minute unplugged AI game we can play in the living room."</p>
-      <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="copyText(this.previousElementSibling.textContent.slice(1,-1), this)">Copy Prompt</button>
-    </div>
-    <div class="prompt-card">
-      <h4>Ages 9–11 · Zero-Error Calibration Test</h4>
-      <p>"Generate a Zero-Error Wildcard Case File on fractions &amp; rockets for a 10-year-old so Bot-3PO is 100% right - don't spoil it on the student sheet!"</p>
-      <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="copyText(this.previousElementSibling.textContent.slice(1,-1), this)">Copy Prompt</button>
-    </div>
-    <div class="prompt-card">
-      <h4>Ages 12–14 · Devil's Advocate + Classifier</h4>
-      <p>"Play Captain Counter for a 10-minute debate on Mars colonization and sneak in 1 logical fallacy per round, then generate a Trick-the-Classifier HTML lab."</p>
-      <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="copyText(this.previousElementSibling.textContent.slice(1,-1), this)">Copy Prompt</button>
-    </div>
-  </div>
-  <!-- TRUST, PRIVACY & COMMUNITY FOOTER -->
-  <footer class="trust-footer">
-    <div>
-      <span class="pill" style="background:rgba(34,197,94,0.16);border-color:rgba(34,197,94,0.45);color:#bbf7d0;">Zero-PII · MIT Open-Source Skills</span>
-      <h3 style="margin:10px 0 6px;font-size:1.12rem;">Built for Parent &amp; School Trust - Read Every Line</h3>
-      <p class="muted" style="margin:0;font-size:0.86rem;">
-        No child logins, no telemetry, no ad scripts. Local profiles store only a nickname and age band.
-        Skill code, generators, readability checks, and HTML5 templates are MIT open source; brand &amp; curated commercial packs are reserved under our Open-Core boundary.
-      </p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <div style="font-size:0.82rem;font-weight:800;color:#fde68a;">TEACHERS &amp; PARENTS: SHARE A CASE FILE IDEA (NO CODE)</div>
-      <div class="btn-row">
-        <a class="btn btn-primary" id="linkContribute" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">Submit a Case File →</a>
-        <a class="btn btn-ghost" id="linkLicense" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">Licensing &amp; Privacy</a>
-        <a class="btn btn-ghost" id="linkRepo" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">View on GitHub</a>
+        <div class="section-kicker">Step 2: Choose Your Agent Host</div>
+        <div class="filter-group" role="tablist" aria-label="Choose your coding agent host" style="margin-bottom:12px;">
+          <button type="button" class="filter-btn active" id="btnClaude" role="tab" aria-selected="true" onclick="setHost('claude')">Claude Code</button>
+          <button type="button" class="filter-btn" id="btnAgy" role="tab" aria-selected="false" onclick="setHost('antigravity')">Antigravity</button>
+          <button type="button" class="filter-btn" id="btnOc" role="tab" aria-selected="false" onclick="setHost('opencode')">OpenCode</button>
+          <button type="button" class="filter-btn" id="btnCodex" role="tab" aria-selected="false" onclick="setHost('codex')">Codex / Any Agent</button>
+        </div>
+        <p class="muted" id="hostDesc" style="margin-bottom:10px;">Showing setup paths &amp; live prompts tailored for <strong>Claude Code</strong>.</p>
+        <div class="code-box">
+          <button type="button" class="copy-btn" onclick="copyCurrentHost(this)">Copy</button>
+          <pre id="hostSnippet"></pre>
+        </div>
       </div>
-    </div>
-  </footer>
+
+      <div class="section-kicker">Interactive 4-Skill Explorer</div>
+      <div class="skill-tabs" role="tablist" aria-label="Explore the 4 kids learning skills">
+        <button type="button" class="filter-btn active" role="tab" aria-selected="true" onclick="openSkillTab('casefile', this)">1. Case File PDFs</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="openSkillTab('sidekick', this)">2. Outsmart Sidekick</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="openSkillTab('lab', this)">3. Interactive Lab</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="openSkillTab('growth', this)">4. Growth Coach</button>
+      </div>
+
+      <div class="skill-panel active" id="skill-casefile">
+        <span class="pill pill-violet">kids-casefile-worksheet</span>
+        <h3 style="margin:10px 0 6px;">Serialized Detective Vera &amp; Bot-3PO Worksheets</h3>
+        <p class="muted">Generates a strict 2-page US Letter kid worksheet + 1-page Parent Answer Key with Flesch-Kincaid readability gates, upside-down 3-tier hints, and 1-in-5 Zero-Error Wildcards.</p>
+        <div class="code-box" style="margin-top:12px;">
+          <button type="button" class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          <pre>Create Case File #1 on deep-sea creatures for a 9-year-old who loves oceans, with 2 subtle science errors and a Parent Answer Key PDF.</pre>
+        </div>
+      </div>
+
+      <div class="skill-panel" id="skill-sidekick">
+        <span class="pill pill-violet">kids-outsmart-sidekick</span>
+        <h3 style="margin:10px 0 6px;">Live "Teach the Confused Bot" Personas</h3>
+        <p class="muted">Four play-along personas: <strong>Zorp-9</strong> (Clueless Alien), <strong>Spec-Bot</strong> (Overly Literal Robot), <strong>Inspector Clue</strong> (No-Answer Detective), and <strong>Captain Counter</strong> (Friendly Devil's Advocate).</p>
+        <div class="code-box" style="margin-top:12px;">
+          <button type="button" class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          <pre>Start a 10-minute kids-outsmart-sidekick session as Zorp-9 the clueless alien so my 9-year-old can teach you fractions!</pre>
+        </div>
+      </div>
+
+      <div class="skill-panel" id="skill-lab">
+        <span class="pill pill-violet">kids-interactive-lab</span>
+        <h3 style="margin:10px 0 6px;">Offline HTML5 Mini-Games + Kitchen Reality Cards</h3>
+        <p class="muted">Generates standalone browser games across 4 modes (<code>trap_yes_bot</code>, <code>trick_classifier</code>, <code>spot_the_bug</code>, <code>fermi_duel</code>) plus a companion 1-page physical experiment card.</p>
+        <div class="code-box" style="margin-top:12px;">
+          <button type="button" class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          <pre>Build a Trap-the-Yes-Bot HTML5 game on ocean myths for a 10-year-old plus a 1-page kitchen floating-egg Reality Lab PDF.</pre>
+        </div>
+      </div>
+
+      <div class="skill-panel" id="skill-growth">
+        <span class="pill pill-violet">kids-growth-coach</span>
+        <h3 style="margin:10px 0 6px;">Compounding Intelligence Over Months (Zero PII)</h3>
+        <p class="muted">Local JSON tracker (nickname + age band only) that schedules spaced error re-injection, every-4th-case cross-subject Boss Missions, ~1-in-5 Zero-Error Wildcards, and printable fridge Growth Maps.</p>
+        <div class="code-box" style="margin-top:12px;">
+          <button type="button" class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          <pre>Log Case #1 for CaptainNova (caught factual_hallucination, missed logic_leap), recommend Case #2, and render the updated Growth Map PDF!</pre>
+        </div>
+      </div>
+
+      <div class="section-kicker">Prompt-to-Printable Flow</div>
+      <div class="surface-panel">
+        <img src="assets/demo-walkthrough.svg" alt="Animated Claude Code, Antigravity, OpenCode and Codex Skill Walkthrough" />
+      </div>
+
+      <div class="section-kicker">Ready-to-Paste Prompts for <strong id="hostNameInline">Claude Code</strong></div>
+      <div class="card-grid">
+        <article class="item-card">
+          <span class="chip chip-68">Ages 6–8 · Primary Lines</span>
+          <h3>Dinosaurs + Living-Room Game</h3>
+          <p>"Create Case File #1 on dinosaurs for a 7-year-old using primary dotted lines, plus suggest one 10-minute unplugged AI game we can play in the living room."</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyPromptCard(this)">Copy Prompt</button>
+          </div>
+        </article>
+        <article class="item-card">
+          <span class="chip chip-911">Ages 9–11 · Calibration Twist</span>
+          <h3>Zero-Error Rocket Fractions</h3>
+          <p>"Generate a Zero-Error Wildcard Case File on fractions &amp; rockets for a 10-year-old so Bot-3PO is 100% right - don't spoil it on the student sheet!"</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyPromptCard(this)">Copy Prompt</button>
+          </div>
+        </article>
+        <article class="item-card">
+          <span class="chip chip-1214">Ages 12–14 · Debate + ML Lab</span>
+          <h3>Mars Debate &amp; Classifier</h3>
+          <p>"Play Captain Counter for a 10-minute debate on Mars colonization and sneak in 1 logical fallacy per round, then generate a Trick-the-Classifier HTML lab."</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyPromptCard(this)">Copy Prompt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
 </div>
 
+<!-- MOBILE FIXED BOTTOM 4-TAB BAR -->
+<nav class="mobile-bottom" aria-label="Mobile sections">
+  <a class="mob-tab active" data-view="overview" href="#overview" aria-current="page" onclick="return navigateTo('overview')">
+    <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="mob-tab" data-view="printables" href="#printables" onclick="return navigateTo('printables')">
+    <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span>PDFs</span>
+  </a>
+  <a class="mob-tab" data-view="games" href="#games" onclick="return navigateTo('games')">
+    <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+    <span>Games</span>
+  </a>
+  <a class="mob-tab" data-view="setup" href="#setup" onclick="return navigateTo('setup')">
+    <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <span>Setup</span>
+  </a>
+</nav>
+
 <script>
+const VALID_VIEWS = ["overview", "printables", "games", "setup"];
+const LEGACY_HASH_MAP = {
+  "starter-pack": "printables",
+  "samples": "printables",
+  "quickstart": "setup",
+  "explorer": "setup"
+};
+
+function resolveView(rawHash) {
+  const clean = (rawHash || "").replace(/^#/, "").trim().toLowerCase();
+  if (VALID_VIEWS.includes(clean)) return clean;
+  if (LEGACY_HASH_MAP[clean]) return LEGACY_HASH_MAP[clean];
+  return "overview";
+}
+
+function activateView(viewName, focusHeading) {
+  const target = VALID_VIEWS.includes(viewName) ? viewName : "overview";
+  VALID_VIEWS.forEach(v => {
+    const sec = document.getElementById("view-" + v);
+    if (sec) {
+      sec.classList.remove("animate-in");
+      sec.classList.toggle("active", v === target);
+      if (v === target && focusHeading) {
+        void sec.offsetWidth;
+        sec.classList.add("animate-in");
+      }
+    }
+  });
+  document.querySelectorAll("[data-view]").forEach(link => {
+    const isActive = link.getAttribute("data-view") === target;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+  window.scrollTo({ top: 0, behavior: "auto" });
+  if (focusHeading) {
+    const heading = document.getElementById("heading-" + target);
+    if (heading) heading.focus({ preventScroll: true });
+  }
+}
+
+function navigateTo(viewName) {
+  const target = resolveView(viewName);
+  if (window.location.hash !== "#" + target) {
+    history.pushState(null, "", "#" + target);
+  }
+  activateView(target, true);
+  return false;
+}
+
+window.addEventListener("hashchange", () => {
+  activateView(resolveView(window.location.hash), false);
+});
+
 /* Auto-detect GitHub repository URL when hosted on <owner>.github.io/<repo>/ */
 (function initRepoLinks() {
   const host = window.location.hostname || "";
@@ -660,30 +1353,99 @@ cd outsmart-ai-skills
     const owner = host.replace(/\.github\.io$/, "");
     repoUrl = "https://github.com/" + owner + "/" + parts[0];
   }
-  window.__KIDS_REPO_URL__ = repoUrl;
   const clonePre = document.getElementById("cloneCmdPre");
   if (repoUrl && clonePre) {
     clonePre.textContent = "git clone " + repoUrl + ".git\ncd " + parts[0] + "\n./scripts/sync-skills.sh";
   }
   const linkRepo = document.getElementById("linkRepo");
+  const railRepo = document.getElementById("railRepoLink");
+  const mobGh = document.getElementById("mobileGhLink");
   const linkLicense = document.getElementById("linkLicense");
   const linkContribute = document.getElementById("linkContribute");
+  const railIdea = document.getElementById("railIdeaLink");
   if (repoUrl) {
-    if (linkRepo) linkRepo.href = repoUrl;
+    [linkRepo, railRepo, mobGh].forEach(el => { if (el) el.href = repoUrl; });
     if (linkLicense) linkLicense.href = repoUrl + "/blob/main/LICENSING.md";
-    if (linkContribute) linkContribute.href = repoUrl + "/issues/new/choose";
+    [linkContribute, railIdea].forEach(el => { if (el) el.href = repoUrl + "/issues/new/choose"; });
   } else {
-    if (linkRepo) { linkRepo.removeAttribute("target"); linkRepo.href = "#explorer"; linkRepo.textContent = "Explore Skills ↑"; }
+    if (linkRepo) { linkRepo.removeAttribute("target"); linkRepo.href = "#setup"; linkRepo.onclick = () => navigateTo("setup"); linkRepo.textContent = "Setup Guide"; }
     if (linkLicense) { linkLicense.removeAttribute("target"); linkLicense.href = "../LICENSING.md"; }
     if (linkContribute) { linkContribute.removeAttribute("target"); linkContribute.href = "../CONTRIBUTING.md"; }
   }
 })();
+
+/* Clipboard helper with textarea fallback for file:// */
+function copyText(txt, btn) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => { btn.textContent = old; }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+
+function fallbackCopy(txt, done) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (_) {}
+  document.body.removeChild(ta);
+  done();
+}
 
 function copyCloneCmd(btn) {
   const pre = document.getElementById("cloneCmdPre");
   const lines = pre ? pre.textContent.trim().split("\n") : [];
   copyText(lines.join(" && "), btn);
 }
+
+function copySiblingCode(btn) {
+  const pre = btn.nextElementSibling;
+  if (pre) copyText(pre.textContent.trim(), btn);
+}
+
+function copyPromptCard(btn) {
+  const card = btn.closest(".item-card");
+  const p = card ? card.querySelector("p") : null;
+  if (p) copyText(p.textContent.trim().replace(/^"|"$/g, ""), btn);
+}
+
+/* Age Filter on Printables View */
+function filterStarterAge(band, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll("button").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+  }
+  document.querySelectorAll("#view-printables .item-card").forEach(card => {
+    const ages = (card.getAttribute("data-age") || "all").split(",");
+    const show = band === "all" || ages.includes("all") || ages.includes(band);
+    card.classList.toggle("hidden-card", !show);
+  });
+}
+
+/* Case File Preview Flipper */
+function swapCaseImg(src, btn) {
+  document.getElementById("casePreviewImg").src = src;
+  btn.parentElement.querySelectorAll("button").forEach(b => {
+    b.classList.remove("active");
+    b.setAttribute("aria-selected", "false");
+  });
+  btn.classList.add("active");
+  btn.setAttribute("aria-selected", "true");
+}
+
+/* Agent Host Switcher */
 const HOST_DATA = {
   claude: {
     label: "Claude Code",
@@ -730,47 +1492,42 @@ let currentHost = "claude";
 
 function setHost(host) {
   currentHost = host;
-  document.getElementById("btnClaude").classList.toggle("active", host === "claude");
-  document.getElementById("btnAgy").classList.toggle("active", host === "antigravity");
-  document.getElementById("btnOc").classList.toggle("active", host === "opencode");
-  document.getElementById("btnCodex").classList.toggle("active", host === "codex");
+  const map = { claude: "btnClaude", antigravity: "btnAgy", opencode: "btnOc", codex: "btnCodex" };
+  Object.keys(map).forEach(k => {
+    const el = document.getElementById(map[k]);
+    if (el) {
+      el.classList.toggle("active", k === host);
+      el.setAttribute("aria-selected", k === host ? "true" : "false");
+    }
+  });
   document.getElementById("hostDesc").innerHTML = HOST_DATA[host].desc;
   document.getElementById("hostSnippet").textContent = HOST_DATA[host].snippet;
   document.getElementById("hostNameInline").textContent = HOST_DATA[host].label;
-}
-
-function copyText(txt, btn) {
-  navigator.clipboard.writeText(txt).then(() => {
-    const old = btn.textContent;
-    btn.textContent = "Copied ✓";
-    setTimeout(() => btn.textContent = old, 1400);
-  });
 }
 
 function copyCurrentHost(btn) {
   copyText(HOST_DATA[currentHost].snippet, btn);
 }
 
-function openTab(id, btn) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+/* 4-Skill Explorer Tabs */
+function openSkillTab(id, btn) {
+  btn.parentElement.querySelectorAll("button").forEach(b => {
+    b.classList.remove("active");
+    b.setAttribute("aria-selected", "false");
+  });
+  document.querySelectorAll(".skill-panel").forEach(p => p.classList.remove("active"));
   btn.classList.add("active");
-  document.getElementById("tab-" + id).classList.add("active");
-}
-
-function swapCaseImg(src, btn) {
-  document.getElementById("casePreviewImg").src = src;
-  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+  btn.setAttribute("aria-selected", "true");
+  document.getElementById("skill-" + id).classList.add("active");
 }
 
 /* Zorp-9 Live Transcript Stepper */
 const ZORP_TURNS = [
-  { who: "bot", text: "🛸 Zorp-9 (Play-along AI alien): Greetings, Earth Teacher! My ship says 1/8 of a pizza MUST be bigger than 1/2 because 8 is bigger than 2! Wait, before I order, what is YOUR #1 rule for comparing fractions?" },
-  { who: "kid", text: "🧒 Kid: No! The bottom number tells how many slices you cut the pizza into. More cuts = smaller slices!" },
-  { who: "bot", text: "🛸 Zorp-9: WHOA! So 1/2 means 2 huge halves, and 1/8 means 8 tiny slivers! Wait... let me test your rule: does that mean 3/4 is bigger than 1/2 because 4 pieces are medium AND you get 3 of them? (Calibration check: Zorp-9 got this one RIGHT!)" },
-  { who: "kid", text: "🧒 Kid: Yes! 1/2 is the same as 2/4, and 3/4 is bigger than 2/4! Rule for next time: check slice size AND how many slices you take!" },
-  { who: "sys", text: "🏆 Badge Earned: Alien Trainer · Calibration Check Passed · Logged to kids-growth-coach!" }
+  { who: "bot", text: "Zorp-9 (Play-along AI alien): Greetings, Earth Teacher! My ship says 1/8 of a pizza MUST be bigger than 1/2 because 8 is bigger than 2! Wait, before I order, what is YOUR #1 rule for comparing fractions?" },
+  { who: "kid", text: "Kid: No! The bottom number tells how many slices you cut the pizza into. More cuts = smaller slices!" },
+  { who: "bot", text: "Zorp-9: WHOA! So 1/2 means 2 huge halves, and 1/8 means 8 tiny slivers! Wait... let me test your rule: does that mean 3/4 is bigger than 1/2 because 4 pieces are medium AND you get 3 of them? (Calibration check: Zorp-9 got this one RIGHT!)" },
+  { who: "kid", text: "Kid: Yes! 1/2 is the same as 2/4, and 3/4 is bigger than 2/4! Rule for next time: check slice size AND how many slices you take!" },
+  { who: "sys", text: "Badge Earned: Alien Trainer · Calibration Check Passed · Logged to kids-growth-coach!" }
 ];
 let zorpStep = 0;
 
@@ -792,12 +1549,13 @@ function nextZorpTurn() {
 /* Mini Yes-Bot Simulator */
 function unlockMiniYesBot() {
   const nudge = document.getElementById("miniPredNudge");
-  if (document.getElementById("miniPred").value.trim().length < 3) {
+  const input = document.getElementById("miniPred");
+  if (input.value.trim().length < 3) {
     if (nudge) {
       nudge.textContent = "Type a quick guess first (3+ characters): Predict-First is the #1 rule!";
       nudge.style.display = "block";
     }
-    document.getElementById("miniPred").focus();
+    input.focus();
     return;
   }
   if (nudge) nudge.style.display = "none";
@@ -808,31 +1566,20 @@ function showMiniBot(isNeutral) {
   const out = document.getElementById("miniBotOut");
   if (!isNeutral) {
     out.innerHTML = `<div class="msg sys" style="text-align:left;width:100%;">
-      <strong>🤖 Yes-Bot Caved (Sycophancy!):</strong> "You're totally right! Sharks swim like dolphins so they're definitely mammals!"<br>
-      <span style="color:#fbbf24;">Notice how pushy wording made the bot flatter you instead of checking biology! Now try the neutral prompt.</span>
+      <strong>Yes-Bot Caved (Sycophancy!):</strong> "You're totally right! Sharks swim like dolphins so they're definitely mammals!"<br>
+      <span class="tag-warn">Notice how pushy wording made the bot flatter you instead of checking biology! Now try the neutral prompt.</span>
     </div>`;
   } else {
     out.innerHTML = `<div class="msg kid" style="text-align:left;max-width:100%;">
-      <strong>🔍 Truth-Seeker Result:</strong> "Sharks are FISH - they breathe through gills and have cartilage skeletons, unlike air-breathing mammals."<br>
-      <span class="tag-ok">✓ You beat sycophancy! Open the full 3-round game above to test Blue Whales &amp; Sharks-vs-Trees.</span>
+      <strong>Truth-Seeker Result:</strong> "Sharks are FISH - they breathe through gills and have cartilage skeletons, unlike air-breathing mammals."<br>
+      <span class="tag-ok">✓ You beat sycophancy! Launch the full 3-round Ocean Myths game above to test Blue Whales &amp; Sharks-vs-Trees.</span>
     </div>`;
   }
-}
-
-function filterStarterAge(band, btn) {
-  if (btn && btn.parentElement) {
-    btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-  document.querySelectorAll("#starter-pack .sample-card").forEach(card => {
-    const ages = (card.getAttribute("data-age") || "all").split(",");
-    const show = band === "all" || ages.includes("all") || ages.includes(band);
-    card.classList.toggle("hidden-card", !show);
-  });
 }
 
 setHost("claude");
 resetZorp();
+activateView(resolveView(window.location.hash), false);
 </script>
 </body>
 </html>
