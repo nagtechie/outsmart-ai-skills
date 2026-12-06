@@ -12,7 +12,7 @@ body:
         - kids-outsmart-sidekick (Conversational personas)
         - kids-interactive-lab (HTML5 mini-game / Reality Lab)
         - kids-growth-coach (Profile / Growth Map / Unplugged)
-        - kinetic-short-video (Video / TTS)
+        - kids-review-council (Teacher & UX Review Agents)
         - docs/ GitHub Pages showcase
         - Other
     validations:

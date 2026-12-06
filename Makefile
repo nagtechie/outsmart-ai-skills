@@ -1,21 +1,7 @@
 .DEFAULT_GOAL := help
 
-# ---- Configurable Defaults (override on CLI, e.g. `make video VOICE=male`) ----
+# ---- Configurable Defaults (override on CLI, e.g. `make casefile CASE_OUT=output/my_case.pdf`) ----
 PYTHON       ?= python3
-UV           ?= uv
-UV_VIDEO     := $(UV) run --with edge-tts --with playwright --with pillow
-UV_TTS       := $(UV) run --with edge-tts
-
-VOICE        ?= female
-RATE         ?= +6%
-PITCH        ?= +0Hz
-FPS          ?= 30
-ASPECT       ?= 9:16
-LOCALE       ?= en-
-GENDER       ?=
-
-VIDEO_CONFIG ?= skills/kinetic-short-video/examples/kids_ai_skills_short.json
-VIDEO_OUT    ?= output/kids_ai_skills_short_$(VOICE).mp4
 
 CASE_CONFIG  ?= skills/kids-casefile-worksheet/examples/case01_science_oceans.json
 CASE_OUT     ?= output/Case01_Ocean_Mystery.pdf
@@ -35,10 +21,9 @@ HOST         ?= 0.0.0.0
 SERVE_PID    := /tmp/outsmart-ai-skills-http.pid
 SERVE_LOG    := /tmp/outsmart-ai-skills-http.log
 
-.PHONY: help sync sync-status sync-project sync-global unlink test \
-        voices voices-presets video video-male video-female video-kid video-short \
-        audition casefile casefile-wildcard lab growth-init growth-next growth-map \
-        demo-all serve serve-bg serve-stop serve-status clean
+.PHONY: help sync sync-claude sync-codex sync-status sync-project sync-global unlink \
+        casefile casefile-wildcard lab growth-init growth-next growth-map \
+        demo-all serve serve-bg serve-stop serve-status test clean
 
 help: ## Show all available commands and configurable variables
 	@printf "\n"
@@ -49,13 +34,7 @@ help: ## Show all available commands and configurable variables
 	@printf "\n"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
-	@echo ""
-	@echo "Common overrides:"
-	@echo "  make video VOICE=male              # female | male | kid | male-warm | male-deep | female-uk | male-in ..."
-	@echo "  make video VOICE=kid FPS=30 ASPECT=16:9 VIDEO_OUT=output/explainer.mp4"
-	@echo "  make audition VOICE=male-uk        # Fast ~3s voiceover preview without encoding MP4"
-	@echo "  make voices LOCALE=en-US GENDER=Male"
-	@echo ""
+	@printf "\n"
 
 # ---- Skill & Agent Sync (Claude Code, Antigravity, OpenCode, Codex) ----
 
@@ -71,48 +50,14 @@ sync-codex: ## Sync skills & agents to Codex / universal standard (.agents/ and 
 sync-status: ## Show symlink sync status across all agent targets
 	./scripts/sync-skills.sh --status
 
-sync-project: ## Sync skills only to repo-local .agents/skills/
+sync-project: ## Sync skills only to repo-local .agents/ and .claude/
 	./scripts/sync-skills.sh --project
 
-sync-global: ## Sync skills only to global ~/.agents, Antigravity & OpenCode
+sync-global: ## Sync skills only to global ~/.agents, ~/.claude, Antigravity & OpenCode
 	./scripts/sync-skills.sh --global
 
 unlink: ## Remove symlinks managed by this repo
 	./scripts/sync-skills.sh --unlink
-
-# ---- Kinetic Video & Multi-Voice TTS (uv-managed) ----
-
-voices: ## List curated voice presets + live Edge-TTS voices (LOCALE=en- GENDER=)
-	$(UV_TTS) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
-		--list-voices $(if $(LOCALE),--locale $(LOCALE),) $(if $(GENDER),--gender $(GENDER),)
-
-voices-presets: ## Print curated male/female/kid/accent voice presets offline
-	$(UV_TTS) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
-		--list-voices --presets-only
-
-audition: ## Fast ~3s voiceover audition (no MP4 encode) - e.g. `make audition VOICE=male`
-	$(UV_VIDEO) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
-		--config $(VIDEO_CONFIG) \
-		--voice $(VOICE) --rate "$(RATE)" --pitch "$(PITCH)" \
-		--audio-only --output $(VIDEO_OUT)
-
-video: ## Render 30fps kinetic MP4 + interactive player - override VOICE, RATE, ASPECT, VIDEO_CONFIG, VIDEO_OUT
-	$(UV_VIDEO) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
-		--config $(VIDEO_CONFIG) \
-		--voice $(VOICE) --rate "$(RATE)" --pitch "$(PITCH)" \
-		--aspect $(ASPECT) --fps $(FPS) --output $(VIDEO_OUT)
-
-video-female: ## Shortcut: render Short with female creator voice (en-US-AriaNeural)
-	$(MAKE) video VOICE=female VIDEO_OUT=output/kids_ai_skills_short_female.mp4
-
-video-male: ## Shortcut: render Short with male explainer voice (en-US-GuyNeural)
-	$(MAKE) video VOICE=male VIDEO_OUT=output/kids_ai_skills_short_male.mp4
-
-video-kid: ## Shortcut: render Short with kid narrator voice (en-US-AnaNeural)
-	$(MAKE) video VOICE=kid VIDEO_OUT=output/kids_ai_skills_short_kid.mp4
-
-video-short: ## Re-render the docs/video/out/kids_ai_skills_short.mp4 showcase video
-	$(UV_VIDEO) $(PYTHON) docs/video/render_short.py --voice $(if $(filter female,$(VOICE)),en-US-AriaNeural,$(if $(filter male,$(VOICE)),en-US-GuyNeural,$(if $(filter kid,$(VOICE)),en-US-AnaNeural,$(VOICE)))) --rate "$(RATE)" --fps $(FPS)
 
 # ---- Printable Worksheets, Interactive Labs & Growth Coach ----
 

@@ -247,29 +247,14 @@ class TestKidsAISkillSuite(unittest.TestCase):
         sync_script = REPO_ROOT / "scripts/sync-skills.sh"
         subprocess.run(["bash", "-n", str(sync_script)], check=True)
 
-    def test_kinetic_video_voice_presets(self) -> None:
-        script = REPO_ROOT / "skills/kinetic-short-video/scripts/generate_video.py"
-        proc = subprocess.run(
-            [sys.executable, str(script), "--list-voices", "--presets-only"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        self.assertIn("en-US-AriaNeural", proc.stdout)
-        self.assertIn("en-US-GuyNeural", proc.stdout)
-        self.assertIn("en-US-AnaNeural", proc.stdout)
-        self.assertIn("en-GB-RyanNeural", proc.stdout)
-
     def test_specialist_agents_and_council_valid(self) -> None:
         teacher = (REPO_ROOT / "agents/kids-teacher-po.md").read_text(encoding="utf-8")
         ux = (REPO_ROOT / "agents/kids-ux-designer.md").read_text(encoding="utf-8")
-        social = (REPO_ROOT / "agents/social-media-producer.md").read_text(encoding="utf-8")
         council = (REPO_ROOT / "skills/kids-review-council/SKILL.md").read_text(encoding="utf-8")
 
         for doc, name in [
             (teacher, "kids-teacher-po"),
             (ux, "kids-ux-designer"),
-            (social, "social-media-producer"),
         ]:
             self.assertTrue(doc.startswith("---\n"), f"{name} missing YAML frontmatter")
             self.assertIn(f"name: {name}", doc)
@@ -280,10 +265,7 @@ class TestKidsAISkillSuite(unittest.TestCase):
         self.assertIn("AI4K12", teacher)
         self.assertIn("WCAG", ux)
         self.assertIn("Dyslexia", ux)
-        self.assertIn("LinkedIn", social)
-        self.assertIn("YouTube Shorts", social)
         self.assertIn("name: kids-review-council", council)
-        self.assertIn("social-media-producer", council)
 
     def test_no_em_dashes_or_workstation_hardware_mentions(self) -> None:
         skip = {".git", ".agents", ".claude", ".cursor", "out", "output", "__pycache__"}
