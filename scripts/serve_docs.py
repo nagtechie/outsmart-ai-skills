@@ -130,8 +130,6 @@ def main() -> int:
     print(f"Serving outsmart-ai-skills on http://{args.host}:{args.port}", flush=True)
     print(f"  Showcase Guide : http://{local_host}:{args.port}/", flush=True)
     print(f"  Yes-Bot Game   : http://{local_host}:{args.port}/demo-yes-bot.html", flush=True)
-    print(f"  Voiced Short   : http://{local_host}:{args.port}/video/short-9x16.html", flush=True)
-    print(f"  Short MP4      : http://{local_host}:{args.port}/video/out/kids_ai_skills_short.mp4", flush=True)
     print(f"  Generated Out  : http://{local_host}:{args.port}/output/", flush=True)
     try:
         server.serve_forever()

@@ -93,7 +93,7 @@ python3 -m unittest discover -s tests -v
 
 1. Push `main` to GitHub.
 2. In your repository **Settings → Pages**, set **Source** to **GitHub Actions** (or **Deploy from a branch** → `main` / `/docs`).
-3. Your live interactive guide, *Trap the Yes-Bot* game, and voiced 9:16 Short will auto-deploy and auto-populate your repository's `git clone` URL.
+3. Your live interactive guide and *Trap the Yes-Bot* game will auto-deploy and auto-populate your repository's `git clone` URL.
 
 ## License & Open-Core Split
 

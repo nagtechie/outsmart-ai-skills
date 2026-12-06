@@ -18,6 +18,3 @@ packs/
 kid-profiles/
 *.png
 !docs/assets/*.png
-docs/video/out/audio/
-docs/video/out/keyframes/
-docs/video/out/*.mp4
