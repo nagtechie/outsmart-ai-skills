@@ -8,6 +8,7 @@ build/
 tmp/
 *.tmp
 output/
+packs/
 .agents/skills/
 .agents/agents/
 .claude/skills/
