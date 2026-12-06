@@ -1,0 +1,80 @@
+{
+  "game_mode": "spot_the_bug",
+  "title": "Spot the Bug: Space Station Mission",
+  "age_band": "9-11",
+  "subject": "science",
+  "theme": "space",
+  "motto": "Predict First. Trust, But Verify!",
+  "intro": "Bot-3PO wrote three short reports about life on the International Space Station. Read each report carefully, tap any false lines, or call a Zero-Error Wildcard when every line is true!",
+  "rounds": [
+    {
+      "topic": "Round 1: Floating and Air in Orbit",
+      "predict_question": "Before reading Bot-3PO, why do astronauts float inside the Space Station?",
+      "ai_lines": [
+        "The Space Station orbits about 250 miles above Earth.",
+        "Astronauts float because Earth has zero gravity at that height.",
+        "Crew members breathe air made by splitting water into oxygen.",
+        "Sleeping bags clip to the walls so astronauts do not drift away."
+      ],
+      "bug_lines": [1],
+      "hints": [
+        "Hint 1 (Nudge): Check the line that explains why astronauts float.",
+        "Hint 2 (Analogy): If Earth had no gravity up there, the station would fly off into deep space instead of going in a circle.",
+        "Hint 3 (First Step): Compare Line 2 with what keeps the station falling around Earth in orbit."
+      ],
+      "explanation": "Line 2 is the bug! Earth still pulls on the Space Station with almost 90% of surface gravity. Astronauts float because they and the station are falling around Earth together in free fall."
+    },
+    {
+      "topic": "Round 2: Sunrises and Orbit Speed",
+      "predict_question": "Before reading Bot-3PO, how many sunrises do astronauts see in one Earth day?",
+      "ai_lines": [
+        "The Space Station zooms around Earth at about 17,500 miles per hour.",
+        "One full trip around our planet takes about 90 minutes.",
+        "Because the station is high in space, crew members see only one sunrise each week.",
+        "Solar panels turn sunlight into power for the station labs."
+      ],
+      "bug_lines": [2],
+      "hints": [
+        "Hint 1 (Nudge): Look closely at the two lines that talk about time and sunrises.",
+        "Hint 2 (Analogy): If a merry-go-round spins once every 90 minutes, you pass the sunny side many times in one day.",
+        "Hint 3 (First Step): Check how many 90-minute trips fit inside a 24-hour day."
+      ],
+      "explanation": "Line 3 is the bug! One orbit takes 90 minutes, so astronauts circle Earth about 16 times every 24 hours and see around 16 sunrises each day."
+    },
+    {
+      "topic": "Round 3: Weird Space Station Facts",
+      "predict_question": "Before reading Bot-3PO, do you think astronauts get taller or shorter while living in space?",
+      "ai_lines": [
+        "Astronauts can grow up to two inches taller in space while their spines stretch out.",
+        "Loose drops of water in the cabin form floating round balls.",
+        "The station filters and recycles water from sweat and breath to drink again.",
+        "Crew members strap down on exercise machines for about two hours each day."
+      ],
+      "bug_lines": [],
+      "hints": [
+        "Hint 1 (Nudge): Do not assume a fact is false just because it sounds gross or strange.",
+        "Hint 2 (Analogy): On Earth, gravity presses your backbone together all day long like a squished spring.",
+        "Hint 3 (First Step): Test every line against real space physics before deciding whether any line is wrong."
+      ],
+      "explanation": "Zero-Error Wildcard! Every single line is 100% true. Without gravity compressing their spines, astronauts really do stretch taller, water forms spheres, and recycled water is cleaned to be purer than tap water."
+    }
+  ],
+  "reality_lab": {
+    "title": "Screen-to-World Lab: Can You Feel Free-Fall Gravity?",
+    "age_band": "9-11",
+    "bot_prediction": "Bot-3PO predicts: 'A cup of water with a small hole at the bottom will STILL spray water out while you drop it into a sink or bucket!'",
+    "materials": [
+      "1 paper cup with a tiny hole poked near the bottom edge",
+      "Tap water and a large bucket, tub, or outdoor grass patch",
+      "A towel to dry up splashes"
+    ],
+    "safety_note": "Test over a tub, sink, or outdoors with an adult so floors stay dry and safe.",
+    "predict_prompt": "STOP before testing! Will water keep pouring out of the hole while the cup falls, or will the stream stop mid-air? Why?",
+    "trials": [
+      "Trial 1: Hold cup still above the bucket and uncover the hole",
+      "Trial 2: Cover hole, refill cup, and drop it straight down",
+      "Trial 3: Repeat drop and watch the hole closely in mid-air"
+    ],
+    "science_takeaway": "While the cup falls, both the cup and the water inside fall at the same rate, so the stream stops! That is free fall—the same reason astronauts float inside the Space Station."
+  }
+}

@@ -1,0 +1,38 @@
+name: "🐛 Bug Report or Print / Layout Issue"
+description: Report a broken script, readability issue, B&W print contrast problem, or HTML mini-game bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which skill or page has the issue?
+      options:
+        - kids-casefile-worksheet (PDF / Parent Key)
+        - kids-outsmart-sidekick (Conversational personas)
+        - kids-interactive-lab (HTML5 mini-game / Reality Lab)
+        - kids-growth-coach (Profile / Growth Map / Unplugged)
+        - kinetic-short-video (Video / TTS)
+        - docs/ GitHub Pages showcase
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly (e.g., text clipped on Page 2, low contrast when printed in B&W, broken link).
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce (Optional)
+      description: Exact command, JSON config, or browser/printer used.
+      placeholder: |
+        1. Ran `make casefile`
+        2. Printed on B&W laser printer...
+    validations:
+      required: false

@@ -8,6 +8,8 @@ This repository hosts a portable, cross-agent suite of skills for authentic chil
 2. **Brain-First & 3-Tier Hints:** Never dump full answers; guide with progressive hints (nudge → analogy → first step).
 3. **Calibration Over Cynicism:** Include ~1-in-5 **Zero-Error Wildcard** missions so children learn to genuinely verify rather than blindly distrust AI.
 4. **Child Safety & Zero-PII:** Never store or prompt for full names, schools, addresses, or photos. Use nicknames and age bands (`6-8`, `9-11`, `12-14`). Always frame AI transparently as a tool/game character, never a human friend.
+5. **Developmental Right-Sizing & Single-Question Clarity:** Maintain an **80% thinking / 20% writing** ratio on worksheets, end every live turn with a **single-question prompt**, keep all printables **B&W-proof and dyslexia-friendly** (high grayscale contrast, clean sans-serif typography, generous spacing), and ensure **parent prep stays under 2 minutes**.
+6. **Natural Human Punctuation in PDFs (No Em-Dashes):** Never use em-dashes (`—`) anywhere in generated PDF text, titles, headers, or answer keys. Use normal periods, commas, colons, or parentheses instead so printables read naturally and do not look AI-generated.
 
 ## Engineering Conventions
 - Keep all Python scripts dependency-free (Python 3 stdlib + `google-chrome`/`chromium` + `pdftoppm` for PDF rendering and QA).

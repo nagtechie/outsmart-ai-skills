@@ -3,10 +3,15 @@
   "title": "The Rocket Fuel Fraction Check",
   "subject": "math",
   "age_band": "9-11",
-  "theme": "wildcard",
+  "theme": "space",
   "series_characters": "Detective Vera & Bot-3PO",
   "motto": "Predict First. Trust, But Verify!",
   "learning_objective": "Check every step of an AI math solution by solving it yourself first—and decide if Bot-3PO slipped up OR nailed it!",
+  "standards": [
+    "CCSS 4.NF.A.1",
+    "CCSS 4.NF.B.4",
+    "AI4K12 BI-3"
+  ],
   "warmup_concept": "Smart math detectives never guess whether a robot is right or wrong. First make your own plan, then check every single number step by step.",
   "zero_error_wildcard": true,
   "difficulty": {
@@ -23,7 +28,7 @@
     "Add the fuel used in both stages together: 8 liters + 6 liters = 14 liters used in total.",
     "Subtract the used fuel from the full tank: 24 liters - 14 liters = 10 liters left in the tank."
   ],
-  "investigation_prompt": "Test every single math step on paper! Did Bot-3PO hide a mistake, OR did Bot-3PO pass this check 100%? Show your own math proof below!",
+  "investigation_prompt": "Test every math step on Page 1! Did Bot-3PO hide a mistake, OR did Bot-3PO pass this check 100%? Show your own math proof below!",
   "verify_prompt": "How I Checked This (my own math steps, drawing a bar model, or working backward):",
   "fool_me_next_prompt": "What math trick could fool me next time, and how will I double-check it?",
   "parent_defense_prompt": "60-Second Parent Defense: Walk an adult through Step 3 (why 2/8 = 1/4) and prove whether 10 liters is right!",
@@ -33,6 +38,10 @@
     "Hint 3 (First Step): Compute 2/8 of 24 the long way too: 24 divided by 8 is 3, and 3 times 2 is 6. Does that match Line 3?"
   ],
   "badge_label": "Myth Buster",
+  "parent_coaching_tip": [
+    "Keep a neutral poker face! Kids often assume Bot-3PO MUST have a bug—let them prove for themselves that all 5 steps check out.",
+    "Ask them to draw a 24-unit bar model in the Step 1 dot-grid box before unfolding Page 1."
+  ],
   "answer_key": {
     "is_zero_error": true,
     "planted_flaws": [],
@@ -47,6 +56,6 @@
       "Were you tempted to hunt for a fake mistake just because Bot-3PO usually makes errors? How did solving it yourself protect you?",
       "Why is checking 2/8 = 1/4 two different ways (simplifying AND computing 24 ÷ 8 × 2) such a strong detective habit?"
     ],
-    "screen_to_world_bonus": "Grab 24 small coins, Legos, or beans! Split them into 3 equal piles to pull out Stage 1 (8), put them back into 8 equal piles to pull out 2 piles for Stage 2 (6), and count the leftover pile (10)!"
+    "screen_to_world_bonus": "Grab 24 coins, Legos, or beans! Split all 24 into 3 equal piles of 8 and slide 8 aside for Stage 1 (leaving 16). Since 2/8 of the full 24 is 6, slide 6 aside from the remaining 16—count what is left: 10!"
   }
 }

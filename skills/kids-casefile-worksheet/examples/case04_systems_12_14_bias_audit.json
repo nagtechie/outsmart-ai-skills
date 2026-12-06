@@ -1,0 +1,72 @@
+{
+  "case_number": 4,
+  "title": "The 6:30 A.M. School Start Audit",
+  "subject": "systems",
+  "age_band": "12-14",
+  "grade_style": "upper",
+  "theme": "science",
+  "series_characters": "Detective Vera & Bot-3PO",
+  "motto": "Predict First. Audit Every Claim!",
+  "learning_objective": "Detect sampling bias and correlation-vs-causation leaps inside a persuasive AI policy memo.",
+  "standards": [
+    "CCSS 7.SP.A.1",
+    "NGSS MS-ETS1-2",
+    "AI4K12 BI-3",
+    "AI4K12 BI-5"
+  ],
+  "warmup_concept": "A school board asked an AI assistant to analyze whether starting middle school at 6:30 a.m. improves academic performance. Before reviewing the memo, consider what makes survey data representative and what actually proves cause and effect.",
+  "zero_error_wildcard": false,
+  "difficulty": {
+    "error_count": 2,
+    "subtlety": "cross-check"
+  },
+  "predict_first_prompt": "Before viewing the AI policy memo, list two evidence flaws you would watch for whenever a report claims an early school schedule boosts grades.",
+  "ai_prompt_shown": "Analyze student survey and grade data to recommend whether our district should adopt a 6:30 a.m. athletic-first school start.",
+  "ai_output_title": "Bot-3PO District Policy Analysis",
+  "ai_output_paragraphs": [
+    "A district committee reviewed attendance logs from 420 middle school students across six neighboring campuses during the fall semester.",
+    "To measure student demand, Bot-3PO surveyed 40 varsity track runners at the gym at 6:15 a.m.; 90% supported an earlier start, proving nearly all district students want a 6:30 a.m. bell.",
+    "Sleep research notes that adolescent circadian rhythms shift later during middle school, which often reduces total weekday sleep when classes begin before 8:00 a.m.",
+    "District records also show that students who own expensive GPS running watches earn honor-roll grades at higher rates, proving that buying running watches directly causes stronger test scores.",
+    "Based on these findings, the memo recommends piloting a mandatory 6:30 a.m. start while tracking attendance, bus routes, and quarterly grades."
+  ],
+  "investigation_prompt": "Audit every numbered line on Page 1. Mark your verdict below, cite each flawed line number, name the reasoning error, and write a rigorous fix.",
+  "verify_prompt": "Select every verification method you used and note one concrete check below:",
+  "fool_me_next_prompt": "Which statistical red flag will you audit first whenever an AI cites a survey or correlation?",
+  "stretch_challenge": "Draft a two-sentence follow-up prompt that forces the AI to report sample selection criteria and check confounding variables before making any policy recommendation.",
+  "parent_defense_prompt": "Present a 60-second verbal audit to a parent or coach: explain both flaws and propose one fair way to test the policy.",
+  "hints": [
+    "Hint 1 (Nudge): Ask two classic systems-audit questions: WHO was actually included in the poll, and does two things happening together prove one caused the other?",
+    "Hint 2 (Analogy): If you only survey people standing inside an ice-cream shop, does that represent the whole town? And do umbrellas cause rain just because both appear together?",
+    "Hint 3 (First Step): Compare the 420-student district in Line 1 with the exact group polled in Line 2, then test whether a hidden third factor (like family income or study habits) could explain Line 4."
+  ],
+  "badge_label": "Fact Auditor",
+  "parent_coaching_tip": [
+    "Ask your student to rate their 1–10 confidence in Step 1 before folding open Page 1, then discuss whether their prediction caught both sampling bias and confounding variables.",
+    "Push them in the 60-second defense to name a plausible third variable (e.g., family resources, structured routines) behind the GPS-watch correlation."
+  ],
+  "answer_key": {
+    "is_zero_error": false,
+    "planted_flaws": [
+      {
+        "location": "Line 2",
+        "flaw_type": "hidden_bias",
+        "what_ai_said": "Surveyed 40 varsity track runners at the gym at 6:15 a.m. and concluded nearly all district students want a 6:30 a.m. bell.",
+        "correction": "Severe selection/sampling bias! Athletes already voluntarily at a 6:15 a.m. practice do not represent the 420-student district. A valid survey requires a random, stratified sample across all students.",
+        "why_it_fools_kids": "The memo cites a crisp percentage (90%) and a specific sample size (40), making the conclusion sound quantitative and authoritative unless you check WHO was sampled."
+      },
+      {
+        "location": "Line 4",
+        "flaw_type": "logic_leap",
+        "what_ai_said": "Students owning expensive GPS running watches have higher honor-roll rates, proving watches directly cause stronger test scores.",
+        "correction": "Correlation does not prove causation! Confounding factors—such as household income, tutoring access, or structured family schedules—likely correlate with both expensive watches and higher grades.",
+        "why_it_fools_kids": "The premise (correlation in district records) can be genuinely true, which makes the leap to 'directly causes' easy to miss when reading quickly."
+      }
+    ],
+    "discussion_questions": [
+      "Notice Line 3 actually mentions adolescent sleep science that undermines the 6:30 a.m. recommendation—why do AI summaries often include true counter-evidence yet still ignore it in their conclusion?",
+      "If you were designing a fair district study on school start times, how would you choose your survey sample and what confounding variables would you control?"
+    ],
+    "screen_to_world_bonus": "Pick one headline or social-media poll from this week and run a 2-minute bias check together: Who was asked, who was left out, and what hidden third variable could explain the link?"
+  }
+}

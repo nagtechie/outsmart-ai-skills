@@ -1,12 +1,12 @@
-# Kids AI Skill Suite (`kids-ai-skills`)
+# Outsmart AI Skills (`outsmart-ai-skills`)
 
 An open, cross-agent **AI Skills suite** (compatible with **Antigravity** and **OpenCode**) designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
 
 Instead of using AI as an answer machine, every skill flips the dynamic so children **predict first, catch flaws, teach confused bots, run real-world experiments, and outsmart statistical clichés**.
 
-![Kids AI Skill Suite Architecture](./docs/assets/hero-workflow.svg)
+![Outsmart AI Skills Architecture](./docs/assets/hero-workflow.svg)
 
-> **Interactive Showcase & Playground:** Open [`docs/index.html`](./docs/index.html) in any browser (or publish `docs/` via GitHub Pages) to toggle **Antigravity ↔ OpenCode**, flip through real Case File previews, and play a live *Trap the Yes-Bot* demo.
+> **Live Interactive Playground:** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to toggle **Antigravity ↔ OpenCode**, flip through real Case File previews, and play a live *Trap the Yes-Bot* demo.
 > **Creator Video Pack:** Editable 9:16 YouTube Short storyboard at [`docs/video/short-9x16.html`](./docs/video/short-9x16.html) + full scripts in [`docs/video/YOUTUBE_SCRIPTS.md`](./docs/video/YOUTUBE_SCRIPTS.md).
 
 ## Included Skills
@@ -56,7 +56,7 @@ Useful flags:
 Run `make` (or `make help`) to see every command in one place:
 
 ```bash
-make sync                        # Link all 5 skills into .agents, Antigravity & OpenCode
+make sync                        # Link all 6 skills into .agents, Antigravity & OpenCode
 make sync-status                 # Check symlink status
 make test                        # Run automated test suite
 
@@ -89,3 +89,21 @@ python3 -m unittest discover -s tests -v
 2. **Calibration Over Cynicism:** Roughly 1 in 5 missions is a **Zero-Error Wildcard** so kids verify honestly instead of assuming AI is always broken.
 3. **Human-Edge Intelligence:** Pairs analytical error-hunting with Fermi estimation, physical living-room experiments, sycophancy traps, and divergent creativity.
 4. **Zero-PII & Transparent AI:** Local-only profiles use nicknames and age bands; AI characters never claim human friendship.
+
+## Contributing (Teachers, Parents & Developers)
+
+- **Teachers & Parents (No Coding Needed):** Share a classroom- or home-tested STEM/AI mystery using the **Submit a Case File Idea** form in the GitHub **Issues** tab — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+- **Developers:** Add Case File JSON examples, interactive HTML5 labs, or readability/print improvements and validate locally with `python3 -m unittest discover -s tests -v`.
+
+## Publishing the Interactive Showcase (GitHub Pages)
+
+`docs/` is pre-configured for GitHub Pages (`docs/.nojekyll` + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)):
+
+1. Push `main` to GitHub.
+2. In your repository **Settings → Pages**, set **Source** to **GitHub Actions** (or **Deploy from a branch** → `main` / `/docs`).
+3. Your live interactive guide, *Trap the Yes-Bot* game, and voiced 9:16 Short will auto-deploy and auto-populate your repository's `git clone` URL.
+
+## License & Open-Core Split
+
+- **Code, Skills & Templates:** Licensed under the **[MIT License](./LICENSE)**.
+- **Brand, Curated Story Canon & Child-Privacy Boundaries:** See **[LICENSING.md](./LICENSING.md)** for the full open-core split and Zero-PII / COPPA-ready commitment.

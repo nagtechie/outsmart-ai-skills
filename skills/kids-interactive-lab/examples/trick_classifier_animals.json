@@ -5,13 +5,13 @@
   "subject": "technology",
   "theme": "robot",
   "motto": "Predict First. Trust, But Verify!",
-  "intro": "You are training Bot-3PO to recognize BIRDS! Pick the rules you think define a bird, lock in which sneaky edge-case creature will break your rule, then unleash the test lab!",
+  "intro": "You are training Bot-3PO to spot BIRDS! Pick the rules that define a bird. First, predict which sneaky animal will break your rule, then run the test lab!",
   "target_category": "BIRD",
-  "predict_question": "Before running the test: if your only rule is 'Has Wings + Can Fly = Bird', which real animal will break your classifier?",
+  "predict_question": "If your only rule is 'Has Wings + Can Fly = Bird', which real animal will break your rule?",
   "hints": [
     "Hint 1 (Nudge): Think about a bird that wears a tuxedo and swims—and a mammal that flies at night!",
     "Hint 2 (Analogy): A rule that works for robins and eagles can still get tricked by unusual cousins.",
-    "Hint 3 (First Step): Ask: what single feature do ALL birds share that bats, bees, and drones do NOT have? (Hint: feathers!)"
+    "Hint 3 (First Step): Ask what single feature ALL birds share that bats, bees, and drones do NOT have."
   ],
   "rules": [
     {"id": "has_wings", "label": "Has Wings"},

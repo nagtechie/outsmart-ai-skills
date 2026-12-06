@@ -1,0 +1,120 @@
+name: "🕵️ Submit a Case File Idea (Teachers & Parents — No Code Needed)"
+description: Share a classroom- or home-tested STEM / AI-literacy mystery, math check, or Zero-Error Wildcard!
+title: "[Case File]: "
+labels: ["case-file-submission", "community-curriculum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a kid-tested mystery! **No coding or JSON required.**
+        Fill out what you can — maintainers will format it, run readability checks, and credit you.
+        > **Zero-PII Rule:** Please do NOT include any real student names, photos, or school emails.
+
+  - type: input
+    id: title
+    attributes:
+      label: Case File Title
+      description: Catchy, detective-style title kids will be excited to investigate.
+      placeholder: "e.g., The Volcano Baking-Soda Mix-Up"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: age_band
+    attributes:
+      label: Target Age Band
+      options:
+        - "6-8 (Grades 1-3 · Primary dotted lines)"
+        - "9-11 (Grades 4-6 · Standard workbench)"
+        - "12-14 (Grades 7-9 · Analytical workbench)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Primary Subject
+      options:
+        - science
+        - math
+        - technology
+        - communication
+        - logic
+        - systems
+    validations:
+      required: true
+
+  - type: dropdown
+    id: wildcard
+    attributes:
+      label: Mission Type (Bug Hunt vs. Zero-Error Wildcard)
+      description: Roughly 1 in 5 cases should have ZERO mistakes so kids practice honest verification!
+      options:
+        - "Bug Hunt (1-2 plausible planted errors)"
+        - "Zero-Error Wildcard (Bot-3PO is 100% correct!)"
+    validations:
+      required: true
+
+  - type: input
+    id: standards
+    attributes:
+      label: Curriculum Standards (Optional)
+      description: Any relevant NGSS, CCSS, CSTA, or AI4K12 tags.
+      placeholder: "e.g., NGSS 4-PS3-2, AI4K12 BI-3"
+    validations:
+      required: false
+
+  - type: textarea
+    id: predict_first
+    attributes:
+      label: Step 1 — Predict-First Prompt (Before Reading Bot-3PO)
+      description: What should the child guess, estimate, or sketch BEFORE seeing Bot-3PO's answer?
+      placeholder: "STOP before reading Bot-3PO! Why do you think...?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_report
+    attributes:
+      label: Step 2 — Bot-3PO's Field Report (4–5 short lines)
+      description: Write 4–5 numbered sentences in Bot-3PO's confident voice. Include 1–2 subtle, plausible errors (or 0 errors if Wildcard).
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: answer_key
+    attributes:
+      label: Step 3 — Parent/Teacher Answer Key (Planted Bugs & Why They Fool Kids)
+      description: List which line(s) are wrong, the accurate correction, and why kids often fall for it (or verification notes for a Zero-Error Wildcard).
+      placeholder: |
+        - Line 2: ...
+        - Real fact: ...
+        - Why it fools kids: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: hints_and_bonus
+    attributes:
+      label: Hints & Off-Screen Reality Bonus (Optional)
+      description: Share 1–3 gentle hints (without spoiling the answer) and/or a 5-minute kitchen/classroom hands-on test!
+      placeholder: |
+        Hint 1 (Nudge): ...
+        Screen-to-World Bonus: Grab a cup of water and...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Privacy & Open-Source Confirmation
+      options:
+        - label: This submission contains ZERO personal student information (no real child names, emails, or photos).
+          required: true
+        - label: I agree to share this Case File submission under the repository's MIT License.
+          required: true

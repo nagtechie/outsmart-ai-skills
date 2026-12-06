@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "📖 Licensing & Child-Privacy Guide"
+    url: https://github.com/nagtechie/outsmart-ai-skills/blob/main/LICENSING.md
+    about: "What is MIT open source, what is reserved, and how we enforce Zero-PII."
+  - name: "🎮 Live Interactive Playground"
+    url: https://nagtechie.github.io/outsmart-ai-skills/
+    about: "Try Trap the Yes-Bot, preview real Case File PDFs, and toggle Antigravity/OpenCode setup."

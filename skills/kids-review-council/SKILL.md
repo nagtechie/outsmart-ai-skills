@@ -9,7 +9,7 @@ description: >-
   Specialist for YouTube, LinkedIn, X.com, and Instagram). Use whenever the
   user asks the Teacher agent, UX agent, Social Media/Video/Slide agent, or
   multiple agents to review, audit, simplify, redesign, or plan skills and
-  templates in kids-ai-skills.
+  templates in outsmart-ai-skills.
 ---
 
 # Kids Review Council (`kids-teacher-po` + `kids-ux-designer` + `social-media-producer`)

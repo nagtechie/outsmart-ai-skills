@@ -148,15 +148,15 @@ for root in "${ROOTS[@]}"; do
         else
           echo "Skipped (points elsewhere): $dest -> $link_target"
         fi
-      elif [[ -f "$dest/.kids-ai-skills-managed" ]]; then
+      elif [[ -f "$dest/.outsmart-ai-skills-managed" || -f "$dest/.kids-ai-skills-managed" ]]; then
         rm -rf "$dest"
         echo "Removed managed skill copy: $dest"
       fi
       continue
     fi
 
-    if [[ -e "$dest" && ! -L "$dest" && ! -f "$dest/.kids-ai-skills-managed" ]]; then
-      echo "WARNING: $dest exists and is not managed by kids-ai-skills; skipping." >&2
+    if [[ -e "$dest" && ! -L "$dest" && ! -f "$dest/.outsmart-ai-skills-managed" && ! -f "$dest/.kids-ai-skills-managed" ]]; then
+      echo "WARNING: $dest exists and is not managed by outsmart-ai-skills; skipping." >&2
       continue
     fi
 
@@ -166,7 +166,7 @@ for root in "${ROOTS[@]}"; do
       echo "Linked skill: $dest -> $s"
     else
       cp -R "$s" "$dest"
-      touch "$dest/.kids-ai-skills-managed"
+      touch "$dest/.outsmart-ai-skills-managed"
       echo "Copied skill: $s -> $dest"
     fi
   done

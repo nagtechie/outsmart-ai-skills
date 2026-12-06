@@ -32,8 +32,8 @@ GROWTH_OUT   ?= output/Growth_Map.pdf
 
 PORT         ?= 18400
 HOST         ?= 0.0.0.0
-SERVE_PID    := /tmp/kids-ai-skills-http.pid
-SERVE_LOG    := /tmp/kids-ai-skills-http.log
+SERVE_PID    := /tmp/outsmart-ai-skills-http.pid
+SERVE_LOG    := /tmp/outsmart-ai-skills-http.log
 
 .PHONY: help sync sync-status sync-project sync-global unlink test \
         voices voices-presets video video-male video-female video-kid video-short \

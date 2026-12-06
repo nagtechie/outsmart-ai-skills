@@ -2,8 +2,8 @@
 """Stateful zero-PII Growth Coach, Spaced Error Re-Injection Engine & Growth Map PDF Renderer.
 
 Usage:
-    python3 growth_tracker.py init-profile --profile p.json --nickname Nova --age-band 9-11 --themes oceans,space
-    python3 growth_tracker.py log-case --profile p.json --case-number 1 --subject science --theme oceans --flaws-caught factual_hallucination --flaws-missed logic_leap
+    python3 growth_tracker.py init-profile --profile p.json --nickname Nova --age-band 9-11 --themes ocean,space,dino
+    python3 growth_tracker.py log-case --profile p.json --case-number 1 --subject science --theme ocean --flaws-caught factual_hallucination --flaws-missed logic_leap
     python3 growth_tracker.py recommend-next --profile p.json
     python3 growth_tracker.py render-growth-map --profile p.json --output Growth_Map.pdf
 """
@@ -23,14 +23,21 @@ if str(SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(SHARED_DIR))
 
 from design_tokens import (  # noqa: E402
-    BADGE_SVGS,
+    RANK_BADGE_SVGS,
     RANK_LADDER,
+    SIDEKICK_PINS,
+    SIDEKICK_PIN_SVGS,
     SUBJECT_ACCENTS,
+    UI_ICONS_SVG,
     base_print_css,
+    get_badge_svg,
+    normalize_theme,
     render_html_to_pdf,
 )
+from readability import GRADE_STYLE_MAP  # noqa: E402
 
 SUBJECT_ROTATION = ["science", "math", "technology", "communication", "logic", "systems"]
+VALID_SIDEKICK_PINS = [pin_id for pin_id, _, _ in SIDEKICK_PINS]
 
 
 def _split_csv(val: str | None) -> list[str]:
@@ -39,44 +46,57 @@ def _split_csv(val: str | None) -> list[str]:
     return [item.strip() for item in val.split(",") if item.strip()]
 
 
+def _normalize_themes(raw_themes: list[str]) -> list[str]:
+    normalized: list[str] = []
+    for item in raw_themes:
+        slug = normalize_theme(item)
+        if slug not in normalized:
+            normalized.append(slug)
+    return normalized or ["ocean", "space", "dino"]
+
+
 def _validate_zero_pii_nickname(nickname: str) -> None:
     if re.search(r"@|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}", nickname):
         raise ValueError("Zero-PII Policy: nickname must not contain an email address or phone number.")
 
 
 def compute_rank(profile: dict) -> str:
+    """Compute detective rank 1:1 with shared RANK_LADDER (0 cases = Rookie Detective)."""
     total_caught = sum(profile.get("caught_error_counts", {}).values())
     cases_count = len(profile.get("cases_completed", []))
-    wildcards = int(profile.get("zero_error_wildcards_passed", 0))
-    taught = int(profile.get("taught_someone_count", 0))
+    wildcards_passed = int(profile.get("zero_error_wildcards_passed", 0))
+    taught_count = int(profile.get("taught_someone_count", 0))
     boss_done = any(c.get("subject") == "mixed" for c in profile.get("cases_completed", []))
 
-    if taught >= 2 and boss_done and cases_count >= 8:
+    if cases_count >= 8 and boss_done and taught_count >= 2:
         return "Bot Boss"
-    if wildcards >= 2 or cases_count >= 6:
+    if cases_count >= 6 and wildcards_passed >= 1:
         return "Myth Buster"
-    if total_caught >= 8 or cases_count >= 4:
+    if cases_count >= 5 and total_caught >= 6:
         return "Prompt Whisperer"
-    if total_caught >= 4 or cases_count >= 2:
+    if cases_count >= 3 and total_caught >= 3:
         return "Fact Auditor"
-    return "Bug Hunter"
+    if cases_count >= 1:
+        return "Bug Hunter"
+    return "Rookie Detective"
 
 
 def cmd_init_profile(args: argparse.Namespace) -> int:
     _validate_zero_pii_nickname(args.nickname)
-    themes = _split_csv(args.themes) or ["detective", "space", "ocean"]
+    themes = _normalize_themes(_split_csv(args.themes) or ["ocean", "space", "dino"])
     profile = {
         "schema_version": 1,
         "nickname": args.nickname.strip(),
         "age_band": args.age_band,
         "favorite_themes": themes,
-        "current_rank": "Bug Hunter",
+        "current_rank": "Rookie Detective",
         "cases_completed": [],
         "caught_error_counts": {},
         "missed_error_counts": {},
         "pending_reinjection": [],
         "zero_error_wildcards_passed": 0,
         "taught_someone_count": 0,
+        "sidekick_pins_earned": [],
         "trophies": [],
     }
     out_path = os.path.abspath(args.profile)
@@ -94,16 +114,29 @@ def cmd_log_case(args: argparse.Namespace) -> int:
     caught = _split_csv(args.flaws_caught)
     missed = _split_csv(args.flaws_missed)
     case_num = int(args.case_number)
+    theme_slug = normalize_theme(args.theme)
+
+    zero_error_passed = bool(args.zero_error_passed)
+    zero_error_missed = bool(args.zero_error_missed)
+    zero_error_attempted = bool(args.zero_error_attempted or zero_error_passed or zero_error_missed)
+
+    if zero_error_missed and "zero_error_wildcard" not in missed:
+        missed.append("zero_error_wildcard")
 
     entry = {
         "case_number": case_num,
         "subject": args.subject.lower(),
-        "theme": args.theme,
+        "theme": theme_slug,
+        "mode": args.mode,
         "flaws_caught": caught,
         "flaws_missed": missed,
-        "zero_error_passed": bool(args.zero_error_passed),
+        "zero_error_attempted": zero_error_attempted,
+        "zero_error_passed": zero_error_passed,
         "taught_someone": bool(args.taught_someone),
     }
+    if args.sidekick_pin:
+        entry["sidekick_pin"] = args.sidekick_pin
+
     profile.setdefault("cases_completed", []).append(entry)
 
     caught_counts = profile.setdefault("caught_error_counts", {})
@@ -120,10 +153,17 @@ def cmd_log_case(args: argparse.Namespace) -> int:
         if not any(p.get("flaw_type") == flaw for p in pending):
             pending.append({"flaw_type": flaw, "missed_at_case": case_num})
 
-    if args.zero_error_passed:
+    if zero_error_passed:
         profile["zero_error_wildcards_passed"] = int(profile.get("zero_error_wildcards_passed", 0)) + 1
+        pending[:] = [p for p in pending if p.get("flaw_type") != "zero_error_wildcard"]
+
     if args.taught_someone:
         profile["taught_someone_count"] = int(profile.get("taught_someone_count", 0)) + 1
+
+    pins_earned = profile.setdefault("sidekick_pins_earned", [])
+    if args.sidekick_pin and args.sidekick_pin not in pins_earned:
+        pins_earned.append(args.sidekick_pin)
+
     if args.trophy:
         profile.setdefault("trophies", []).append({"case_number": case_num, "note": args.trophy.strip()})
 
@@ -137,7 +177,9 @@ def cmd_log_case(args: argparse.Namespace) -> int:
             {
                 "status": "logged",
                 "case_number": case_num,
+                "theme": theme_slug,
                 "current_rank": profile["current_rank"],
+                "sidekick_pins_earned": pins_earned,
                 "pending_reinjection": profile["pending_reinjection"],
             },
             indent=2,
@@ -162,24 +204,25 @@ def recommend_next_mission(profile: dict) -> dict:
                 counts[subj] += 1
         subject = min(SUBJECT_ROTATION, key=lambda s: (counts[s], SUBJECT_ROTATION.index(s)))
 
-    # 2. Zero-Error Wildcard calibration (~1 in 5 cases)
+    # 2. Zero-Error Wildcard calibration (~1 in 5 cases; attempted wildcards reset streak)
     non_wc_streak = 0
     for c in reversed(completed):
-        if c.get("zero_error_passed"):
+        if c.get("zero_error_attempted") or c.get("zero_error_passed"):
             break
         non_wc_streak += 1
     is_wildcard = (next_case % 5 == 0) or (non_wc_streak >= 4 and not is_boss)
 
-    # 3. Spaced error re-injection (at least 1 case after miss)
+    # 3. Spaced error re-injection (at least 1 full spacing case after miss: diff >= 2)
     reinject_flaw = None
     if not is_wildcard:
         for item in profile.get("pending_reinjection", []):
-            if next_case - int(item.get("missed_at_case", 0)) >= 1:
+            if next_case - int(item.get("missed_at_case", 0)) >= 2:
                 reinject_flaw = item["flaw_type"]
                 break
 
-    # 4. Theme rotation + progressive difficulty dials
-    themes = profile.get("favorite_themes") or ["detective"]
+    # 4. Normalized theme rotation + progressive difficulty dials
+    raw_themes = profile.get("favorite_themes") or ["detective"]
+    themes = [normalize_theme(t) for t in raw_themes]
     theme = themes[(next_case - 1) % len(themes)]
 
     if len(completed) < 2:
@@ -197,14 +240,16 @@ def recommend_next_mission(profile: dict) -> dict:
     if is_wildcard:
         rationale.append("Scheduled Zero-Error Wildcard (~1 in 5) to train honest calibration over blind skepticism.")
     elif reinject_flaw:
-        rationale.append(f"Spaced error re-injection: re-testing '{reinject_flaw}' missed in an earlier case.")
+        rationale.append(
+            f"Spaced error re-injection: re-testing '{reinject_flaw}' after at least 1 spacing case."
+        )
     else:
         rationale.append(f"Balanced subject rotation picked '{subject}' with favorite theme '{theme}'.")
 
     return {
         "nickname": profile.get("nickname", "Explorer"),
         "age_band": profile.get("age_band", "9-11"),
-        "current_rank": profile.get("current_rank", "Bug Hunter"),
+        "current_rank": profile.get("current_rank", compute_rank(profile)),
         "next_case_number": next_case,
         "subject": subject,
         "is_interleaved_boss": is_boss,
@@ -224,33 +269,61 @@ def cmd_recommend_next(args: argparse.Namespace) -> int:
     return 0
 
 
+def _checkbox_html(checked: bool) -> str:
+    if checked:
+        return '<span class="checkbox-box checked" aria-label="Checked">&#10003;</span>'
+    return '<span class="checkbox-box" aria-label="Unchecked"></span>'
+
+
 def build_growth_map_html(profile: dict) -> str:
     nickname = profile.get("nickname", "Detective")
     age_band = profile.get("age_band", "9-11")
-    current_rank = profile.get("current_rank", "Bug Hunter")
-    completed = {int(c["case_number"]): c for c in profile.get("cases_completed", [])}
+    grade_style = GRADE_STYLE_MAP.get(age_band, "standard")
+    current_rank = profile.get("current_rank") or compute_rank(profile)
+    cases_list = profile.get("cases_completed", [])
+    completed = {int(c["case_number"]): c for c in cases_list}
     trophies = profile.get("trophies", [])
+    earned_pins = set(profile.get("sidekick_pins_earned", []))
     accent = SUBJECT_ACCENTS["mixed"]
 
-    rank_names = [r[0] for r in RANK_LADDER]
-    curr_idx = rank_names.index(current_rank) if current_rank in rank_names else 0
+    # Season pagination: 8 taller missions/season for 6-8; 12 missions/season for 9-14
+    per_season = 8 if age_band == "6-8" else 12
+    row_height_px = 28 if age_band == "6-8" else 22
+    max_case = max(max(completed.keys(), default=0), len(cases_list))
+    season_num = ((max(1, max_case) - 1) // per_season) + 1
+    start_case = (season_num - 1) * per_season + 1
+    end_case = season_num * per_season
 
-    ranks_html = "".join(
-        f'<div class="rank-pill {"earned" if i <= curr_idx else ""}">'
-        f'<div class="rank-num">{i + 1}</div>'
-        f'<div class="rank-name">{escape(name)}</div>'
-        f'<div class="rank-desc">{escape(desc)}</div>'
-        f"</div>"
-        for i, (name, desc) in enumerate(RANK_LADDER)
-    )
+    rank_names = [r[0] for r in RANK_LADDER]
+    curr_idx = rank_names.index(current_rank) if current_rank in rank_names else -1
+
+    ranks_html_parts = []
+    for i, (name, desc) in enumerate(RANK_LADDER):
+        is_earned = i <= curr_idx
+        badge_svg = RANK_BADGE_SVGS[name]
+        if is_earned:
+            status_html = '<div class="rank-status earned-pill">&#10003; EARNED</div>'
+            cls = "rank-pill earned"
+        else:
+            status_html = f'<div class="rank-status locked-pill">{UI_ICONS_SVG["lock"]} LOCKED</div>'
+            cls = "rank-pill locked"
+        ranks_html_parts.append(
+            f'<div class="{cls}">'
+            f'<div class="rank-icon-wrap">{badge_svg}</div>'
+            f'<div class="rank-name">{escape(name)}</div>'
+            f'<div class="rank-desc">{escape(desc)}</div>'
+            f"{status_html}"
+            f"</div>"
+        )
+    ranks_html = "".join(ranks_html_parts)
 
     rows_html = ""
-    for num in range(1, 13):
+    for num in range(start_case, end_case + 1):
         c = completed.get(num)
         subj = escape(c.get("subject", "").title()) if c else ""
-        ver = "&#9745;" if c else "&#9744;"
-        caught = "&#9745;" if (c and (c.get("flaws_caught") or c.get("zero_error_passed"))) else "&#9744;"
-        taught = "&#9745;" if (c and c.get("taught_someone")) else "&#9744;"
+        ver = _checkbox_html(bool(c))
+        caught = _checkbox_html(bool(c and (c.get("flaws_caught") or c.get("zero_error_passed"))))
+        taught = _checkbox_html(bool(c and c.get("taught_someone")))
         boss_tag = " <span class='mini-tag'>BOSS</span>" if num % 4 == 0 else ""
         rows_html += (
             f"<tr>"
@@ -262,13 +335,43 @@ def build_growth_map_html(profile: dict) -> str:
             f"</tr>"
         )
 
+    pins_html_parts = []
+    for pin_id, pin_label, character_name in SIDEKICK_PINS:
+        is_earned = pin_id in earned_pins
+        pin_svg = SIDEKICK_PIN_SVGS[pin_id]
+        if is_earned:
+            pin_cls = "pin-card earned"
+            pin_pill = '<span class="pin-pill earned-pill">&#10003; EARNED</span>'
+        else:
+            pin_cls = "pin-card locked"
+            pin_pill = f'<span class="pin-pill locked-pill">{UI_ICONS_SVG["lock"]} LOCKED</span>'
+        pins_html_parts.append(
+            f'<div class="{pin_cls}">'
+            f'<div class="pin-icon">{pin_svg}</div>'
+            f'<div class="pin-text">'
+            f'<div class="pin-label">{escape(pin_label)}</div>'
+            f'<div class="pin-sub">{escape(character_name)}</div>'
+            f"{pin_pill}"
+            f"</div>"
+            f"</div>"
+        )
+    pins_html = "".join(pins_html_parts)
+
     trophy_slots = []
-    for t in trophies[:4]:
+    for t in trophies[-4:]:
         trophy_slots.append(
             f'<div class="trophy-slot filled"><strong>Case #{int(t["case_number"]):02d}:</strong> {escape(t["note"])}</div>'
         )
     while len(trophy_slots) < 4:
-        trophy_slots.append('<div class="trophy-slot">My next "I Stumped the AI!" win:</div>')
+        trophy_slots.append(
+            '<div class="trophy-slot">'
+            '<div class="trophy-prompt">My next &ldquo;I Stumped the AI!&rdquo; win:</div>'
+            '<div class="trophy-rule"></div>'
+            "</div>"
+        )
+
+    rule_height_px = 23 if age_band == "6-8" else 19
+    trophy_min_h = 52 if age_band == "6-8" else 44
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -276,92 +379,261 @@ def build_growth_map_html(profile: dict) -> str:
 <meta charset="UTF-8" />
 <title>Growth Map — {escape(nickname)}</title>
 <style>
-{base_print_css("standard", accent)}
+{base_print_css(grade_style, accent)}
+  .header {{
+    padding: 8px 13px;
+    margin-bottom: 7px;
+  }}
+  .growth-title {{
+    font-size: 14.5pt !important;
+    white-space: nowrap;
+    line-height: 1.1;
+    margin: 0;
+  }}
+  .growth-subtitle {{
+    font-size: 8.2pt;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }}
+  .header-pills {{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }}
+  .pill-row-top {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }}
+  .season-pill {{
+    white-space: nowrap;
+    background: {accent["primary"]};
+    color: #ffffff;
+    border: 1.5px solid {accent["dark"]};
+    border-radius: var(--pill-radius);
+    padding: 2px 9px;
+    font-weight: 800;
+    font-size: 7.8pt;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }}
   .rank-pill-header {{
     white-space: nowrap;
     flex-shrink: 0;
     background: #ffffff;
     border: 1.8px solid {accent["primary"]};
-    border-radius: 999px;
-    padding: 4px 12px;
+    border-radius: var(--pill-radius);
+    padding: 2.5px 10px;
     font-weight: 800;
-    font-size: 8.8pt;
+    font-size: 8.3pt;
     color: {accent["dark"]};
   }}
   .rank-ladder {{
     display: flex;
-    gap: 7px;
-    margin-bottom: 9px;
+    gap: 6px;
+    margin-bottom: 7px;
   }}
   .rank-pill {{
     flex: 1;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 6px 6px;
+    border-radius: var(--card-radius);
+    padding: 6px 5px 5px 5px;
     text-align: center;
-    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
   }}
   .rank-pill.earned {{
-    border-color: #6d28d9;
+    border: 2.2px solid {accent["dark"]};
     background: #ede9fe;
   }}
-  .rank-num {{
-    display: inline-flex;
-    width: 18px;
-    height: 18px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #6d28d9;
-    color: #ffffff;
-    font-size: 7.8pt;
-    font-weight: 800;
+  .rank-pill.locked {{
+    border: 1.5px dashed #64748b;
+    background: #ffffff;
+  }}
+  .rank-icon-wrap {{
+    line-height: 0;
     margin-bottom: 2px;
   }}
-  .rank-name {{ font-size: 8.3pt; font-weight: 800; color: #1f2937; }}
-  .rank-desc {{ font-size: 7pt; color: #4b5563; line-height: 1.2; margin-top: 2px; }}
-  .log-table {{ width: 100%; border-collapse: collapse; font-size: 8.4pt; }}
+  .rank-svg {{
+    width: 28px;
+    height: 28px;
+    display: block;
+  }}
+  .rank-pill.locked .rank-svg {{
+    opacity: 0.45;
+    filter: grayscale(100%);
+  }}
+  .rank-name {{
+    font-size: 8.1pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }}
+  .rank-desc {{
+    font-size: 6.7pt;
+    color: #334155;
+    line-height: 1.18;
+    margin: 2px 0 4px 0;
+  }}
+  .rank-status, .pin-pill {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5px;
+    border-radius: var(--pill-radius);
+    padding: 1.5px 6px;
+    font-size: 6.5pt;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+  }}
+  .earned-pill {{
+    background: {accent["dark"]};
+    color: #ffffff;
+    border: 1.2px solid {accent["dark"]};
+  }}
+  .locked-pill {{
+    background: #ffffff;
+    color: #334155;
+    border: 1.1px solid #475569;
+  }}
+  .locked-pill .ui-icon {{
+    width: 9.5px;
+    height: 9.5px;
+    vertical-align: -1px;
+  }}
+  .card {{
+    margin-bottom: 7px;
+  }}
+  .card-header {{
+    padding: 4.5px 10px;
+  }}
+  .log-table {{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+  }}
   .log-table th {{
     background: #ede9fe;
     color: #3b0764;
-    padding: 4.5px 7px;
-    border: 1.2px solid #94a3b8;
+    padding: 4px 7px;
+    border: 1.2px solid #64748b;
     text-align: left;
+    font-size: 8pt;
   }}
   .log-table td {{
-    padding: 4px 7px;
+    padding: 2px 7px;
     border: 1.1px solid #cbd5e1;
-    height: 22px;
+    height: {row_height_px}px;
+    vertical-align: middle;
   }}
-  .chk {{ text-align: center; font-size: 11pt; color: #4c1d95; }}
+  .chk {{
+    text-align: center;
+    vertical-align: middle;
+  }}
   .mini-tag {{
-    font-size: 6.5pt;
+    font-size: 6.4pt;
     background: #fef3c7;
-    border: 1px solid #d97706;
-    color: #92400e;
-    border-radius: 4px;
+    border: 1.1px solid #92400e;
+    color: #78350f;
+    border-radius: 3px;
     padding: 0.5px 4px;
     font-weight: 800;
     margin-left: 3px;
   }}
+  .pin-strip {{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }}
+  .pin-card {{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border-radius: 7px;
+  }}
+  .pin-card.earned {{
+    border: 2px solid {accent["dark"]};
+    background: #f5f3ff;
+  }}
+  .pin-card.locked {{
+    border: 1.4px dashed #64748b;
+    background: #ffffff;
+  }}
+  .pin-icon {{
+    flex-shrink: 0;
+    line-height: 0;
+  }}
+  .pin-svg {{
+    width: 28px;
+    height: 28px;
+    display: block;
+  }}
+  .pin-card.locked .pin-svg {{
+    opacity: 0.45;
+    filter: grayscale(100%);
+  }}
+  .pin-text {{
+    flex: 1;
+    min-width: 0;
+  }}
+  .pin-label {{
+    font-size: 7.9pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    white-space: nowrap;
+  }}
+  .pin-sub {{
+    font-size: 6.8pt;
+    color: #475569;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }}
+  .pin-pill {{
+    padding: 1px 5.5px;
+    font-size: 6.1pt;
+  }}
   .trophy-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 7px;
   }}
   .trophy-slot {{
-    border: 1.4px dashed #d97706;
-    border-radius: 8px;
+    border: 1.4px dashed #92400e;
+    border-radius: 7px;
     background: #fffdf4;
-    padding: 6px 9px;
-    min-height: 44px;
+    padding: 5px 9px 6px 9px;
+    min-height: {trophy_min_h}px;
     font-size: 8pt;
     color: #78350f;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }}
   .trophy-slot.filled {{
-    border-style: solid;
+    border: 1.8px solid #92400e;
     background: #fef3c7;
     color: #1f2937;
+    justify-content: flex-start;
+  }}
+  .trophy-prompt {{
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #78350f;
+  }}
+  .trophy-rule {{
+    border-bottom: 1.1px solid #94a3b8;
+    height: {rule_height_px}px;
+    width: 100%;
+  }}
+  .footer {{
+    margin-top: 4px;
+    font-size: 7.4pt;
   }}
 </style>
 </head>
@@ -369,23 +641,28 @@ def build_growth_map_html(profile: dict) -> str:
 <div class="page">
   <div class="header">
     <div class="header-left">
-      {BADGE_SVGS["detective"]}
+      {get_badge_svg("detective")}
       <div>
-        <h1 class="title">DETECTIVE GROWTH MAP &amp; TROPHY WALL</h1>
-        <p class="subtitle">Detective: {escape(nickname)} &bull; Ages {escape(age_band)} &bull; Motto: Predict First. Trust, But Verify!</p>
+        <h1 class="title growth-title">GROWTH MAP &amp; TROPHY WALL</h1>
+        <p class="subtitle growth-subtitle">Detective: {escape(nickname)} &bull; Ages {escape(age_band)} &bull; Predict First. Trust, But Verify!</p>
       </div>
     </div>
-    <div class="rank-pill-header">Current Rank: {escape(current_rank)}</div>
+    <div class="header-pills">
+      <div class="pill-row-top">
+        <span class="season-pill">Season {season_num}</span>
+      </div>
+      <div class="rank-pill-header">Rank: {escape(current_rank)}</div>
+    </div>
   </div>
 
   <div class="rank-ladder">{ranks_html}</div>
 
   <div class="card">
     <div class="card-header teal">
-      <div class="card-title">12-MISSION COLLECTIBLE TRACKER</div>
-      <div class="card-tag">Color or Check Each Box!</div>
+      <div class="card-title">{per_season}-MISSION COLLECTIBLE TRACKER (CASES {start_case}&ndash;{end_case})</div>
+      <div class="card-tag">Check Each Box!</div>
     </div>
-    <div class="card-body" style="padding:6px 8px;">
+    <div class="card-body" style="padding:5px 8px;">
       <table class="log-table">
         <thead>
           <tr>
@@ -401,17 +678,27 @@ def build_growth_map_html(profile: dict) -> str:
     </div>
   </div>
 
+  <div class="card">
+    <div class="card-header slate">
+      <div class="card-title">LIVE SIDEKICK CHARACTER PINS</div>
+      <div class="card-tag">Outsmart All 4 Bots!</div>
+    </div>
+    <div class="card-body" style="padding:5px 8px;">
+      <div class="pin-strip">{pins_html}</div>
+    </div>
+  </div>
+
   <div class="card" style="margin-bottom:0;">
     <div class="card-header amber">
       <div class="card-title">&ldquo;I STUMPED THE AI!&rdquo; TROPHY WALL</div>
       <div class="card-tag">Best Catches &amp; Real-World Wins</div>
     </div>
-    <div class="card-body">
+    <div class="card-body" style="padding:6px 8px;">
       <div class="trophy-grid">{"".join(trophy_slots)}</div>
     </div>
   </div>
 
-  <div class="footer">Zero-PII Growth Map &bull; Kids AI Skill Suite &bull; Every 4th Case = Cross-Subject Boss Mission</div>
+  <div class="footer">Zero-PII Growth Map &bull; Kids AI Skill Suite &bull; Every 4th Case = Cross-Subject Boss Mission &bull; Season {season_num} (Cases {start_case}&ndash;{end_case})</div>
 </div>
 </body>
 </html>
@@ -435,7 +722,7 @@ def main() -> int:
     p_init.add_argument("--profile", required=True)
     p_init.add_argument("--nickname", required=True)
     p_init.add_argument("--age-band", choices=["6-8", "9-11", "12-14"], default="9-11")
-    p_init.add_argument("--themes", default="oceans,space,dinosaurs")
+    p_init.add_argument("--themes", default="ocean,space,dino")
     p_init.set_defaults(func=cmd_init_profile)
 
     p_log = sub.add_parser("log-case")
@@ -445,8 +732,12 @@ def main() -> int:
     p_log.add_argument("--theme", default="detective")
     p_log.add_argument("--flaws-caught", default="")
     p_log.add_argument("--flaws-missed", default="")
+    p_log.add_argument("--zero-error-attempted", action="store_true")
     p_log.add_argument("--zero-error-passed", action="store_true")
+    p_log.add_argument("--zero-error-missed", action="store_true")
     p_log.add_argument("--taught-someone", action="store_true")
+    p_log.add_argument("--sidekick-pin", choices=VALID_SIDEKICK_PINS, default=None)
+    p_log.add_argument("--mode", default="casefile")
     p_log.add_argument("--trophy", default="")
     p_log.set_defaults(func=cmd_log_case)
 

@@ -28,7 +28,7 @@ Outputs `docs/video/out/kids_ai_skills_short.mp4` (ready to upload to YouTube Sh
 | **0:32.5–0:38** | Scene 7 (CTA) | *"It's 100% free and open source. Grab the repo and try the live playground in the pinned comment!"* | Final CTA card |
 
 **Pinned Comment:**
-> Grab the free `kids-ai-skills` repo (works in Antigravity & OpenCode) + try the interactive *Trap the Yes-Bot* playground right in your browser: `<YOUR_LINK>`
+> Grab the free `outsmart-ai-skills` repo (works in Antigravity & OpenCode) + try the interactive *Trap the Yes-Bot* playground right in your browser: https://github.com/nagtechie/outsmart-ai-skills (Live Playground: https://nagtechie.github.io/outsmart-ai-skills/)
 
 **Hashtags:** `#AIforKids #ParentingInTheAIAge #STEMEducation #Antigravity #OpenCode #OpenSource #CriticalThinking`
 

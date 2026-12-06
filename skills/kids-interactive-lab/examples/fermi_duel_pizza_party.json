@@ -1,0 +1,58 @@
+{
+  "game_mode": "fermi_duel",
+  "title": "Fermi Duel: School Pizza Party",
+  "age_band": "9-11",
+  "subject": "math",
+  "theme": "math",
+  "motto": "Predict First. Trust, But Verify!",
+  "intro": "Your whole school is having a Friday pizza party! Build your own step-by-step math tree before seeing Bot-3PO's answer.",
+  "question": "How many whole pizzas does a typical elementary school need for one big lunch party?",
+  "steps": [
+    {
+      "label": "How many classes are in the school?",
+      "unit": "classes",
+      "op": "mul"
+    },
+    {
+      "label": "How many kids are in each class?",
+      "unit": "kids per class",
+      "op": "mul"
+    },
+    {
+      "label": "How many pizza slices does each kid eat?",
+      "unit": "slices per kid",
+      "op": "mul"
+    },
+    {
+      "label": "How many slices come in one whole pizza?",
+      "unit": "slices per pizza",
+      "op": "div"
+    }
+  ],
+  "hints": [
+    "Hint 1 (Nudge): Picture your own grade first—how many classes are in one grade, and how many grades are in the school?",
+    "Hint 2 (Analogy): Think of slices like trading cards: first find the total slices needed, then split them into packs of one whole pizza.",
+    "Hint 3 (First Step): Try clean round numbers like 20 classes, 25 kids per class, 2 slices each, and 8 slices per pizza."
+  ],
+  "bot_guess": 150,
+  "true_estimate": 125,
+  "bot_reasoning": "I estimated 24 classes times 25 kids equals 600 kids. At 2 slices per kid, that is 1,200 slices. Dividing 1,200 slices by 8 slices per pizza gives 150 whole pizzas!",
+  "reality_lab": {
+    "title": "Screen-to-World Lab: How Tall Is a 125-Pizza Stack?",
+    "age_band": "9-11",
+    "bot_prediction": "Bot-3PO predicts: '125 stacked pizza boxes will easily fit under a normal kitchen ceiling with plenty of room left over!'",
+    "materials": [
+      "1 empty pizza box, cereal box, or thick book (about 2 inches tall)",
+      "A ruler or tape measure",
+      "Paper and pencil for multiplication"
+    ],
+    "safety_note": "Do not climb on chairs to measure the ceiling—measure your own height and multiply safely on the floor.",
+    "predict_prompt": "STOP before measuring! Do you think 125 pizza boxes stacked flat would fit inside your kitchen, or smash right through the roof? Why?",
+    "trials": [
+      "Trial 1: Measure the thickness of 1 box (or 2-inch book) in inches",
+      "Trial 2: Multiply that thickness by 10 boxes, then by 125 boxes",
+      "Trial 3: Divide total inches by 12 to get feet and compare to your room"
+    ],
+    "science_takeaway": "One pizza box is about 2 inches tall, so 125 boxes reach 250 inches—nearly 21 feet tall! A normal room ceiling is 8 to 9 feet high, so reality stumps Bot-3PO by more than double!"
+  }
+}

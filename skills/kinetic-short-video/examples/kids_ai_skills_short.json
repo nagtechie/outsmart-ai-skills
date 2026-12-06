@@ -28,7 +28,7 @@
       "eyebrow_color": "#0c4a6e",
       "headline": "Works in Antigravity<br>&amp; OpenCode.",
       "sub": "One Git repo syncs every skill straight to <code style='color:#38bdf8;'>.agents/skills/</code>.",
-      "window_title": "kids-ai-skills",
+      "window_title": "outsmart-ai-skills",
       "command": "./scripts/sync-skills.sh",
       "check_lines": [
         "kids-casefile-worksheet",
@@ -118,7 +118,7 @@
         {"label": "4. Myth Buster (Wildcards)", "icon": "★"},
         {"label": "5. BOT BOSS", "icon": "🏆", "highlight": true}
       ],
-      "cta_text": "kids-ai-skills · Link Below 👇",
+      "cta_text": "outsmart-ai-skills · Link Below 👇",
       "narration": "It is free, zero P-I-I, and open source. Grab the kids AI skills repo and live playground in the link below!"
     }
   ]

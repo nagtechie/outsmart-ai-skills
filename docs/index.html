@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kids AI Skill Suite — Interactive Guide for Antigravity &amp; OpenCode</title>
+<title>Outsmart AI Skills — Open-Source STEM &amp; AI Literacy for Ages 6–14</title>
+<meta name="description" content="Open-source, Zero-PII AI skills that turn Antigravity and OpenCode into a kids STEM &amp; AI-literacy studio: printable Predict-First Case Files, offline HTML5 mini-games, and spaced error re-injection." />
+<meta name="theme-color" content="#0b1120" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Outsmart AI Skills — Let Kids Outsmart the AI" />
+<meta property="og:description" content="Zero-PII printable STEM &amp; AI-literacy Case Files, offline HTML5 mini-games, and confused alien sidekicks for ages 6–14. Open-source MIT skills." />
+<meta property="og:image" content="assets/preview_case01_p1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Outsmart AI Skills — Let Kids Outsmart the AI" />
+<meta name="twitter:description" content="Open-source, Zero-PII AI literacy &amp; STEM Case Files, offline mini-games, and growth coaching for ages 6–14." />
+<meta name="twitter:image" content="assets/preview_case01_p1.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='38' y1='38' x2='52' y2='52' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg: #0b1120;
@@ -37,7 +48,12 @@
     padding: 26px; border-radius: 20px; background: rgba(30, 41, 59, 0.75);
     border: 1.5px solid var(--border); margin-bottom: 24px;
   }
-  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .trust-footer {
+    margin-top: 34px; padding: 20px 22px; border-radius: 16px;
+    background: rgba(15, 23, 42, 0.9); border: 1.5px solid #334155;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center;
+  }
+  @media (max-width: 820px) { .hero, .trust-footer { grid-template-columns: 1fr; } }
   h1 { margin: 10px 0 10px; font-size: 2.15rem; line-height: 1.12; letter-spacing: -0.5px; }
   .grad { background: linear-gradient(90deg, #38bdf8, #a78bfa, #fbbf24); -webkit-background-clip: text; color: transparent; }
   .lead { color: #cbd5e1; font-size: 1.03rem; margin: 0 0 16px; }
@@ -158,14 +174,14 @@
     <div style="background:#0f172a;border:1.5px solid #334155;border-radius:14px;padding:16px;">
       <div style="font-size:0.78rem;font-weight:800;color:#38bdf8;letter-spacing:0.6px;margin-bottom:8px;">3-STEP QUICKSTART</div>
       <div class="code-box" style="margin-bottom:10px;">
-        <button class="copy-btn" onclick="copyText('git clone &lt;your-repo-url&gt; kids-ai-skills &amp;&amp; cd kids-ai-skills &amp;&amp; ./scripts/sync-skills.sh', this)">Copy</button>
-        <pre style="margin:0;padding-right:58px;white-space:pre-wrap;">git clone &lt;your-repo-url&gt; kids-ai-skills
-cd kids-ai-skills
+        <button class="copy-btn" id="cloneCopyBtn" onclick="copyCloneCmd(this)">Copy</button>
+        <pre id="cloneCmdPre" style="margin:0;padding-right:58px;white-space:pre-wrap;">git clone https://github.com/nagtechie/outsmart-ai-skills.git
+cd outsmart-ai-skills
 ./scripts/sync-skills.sh</pre>
       </div>
       <div class="muted" style="font-size:0.84rem;">
-        Syncs all 4 skills into <code>.agents/skills/</code>, <code>~/.agents/skills/</code>,
-        <code>~/.gemini/config/skills/</code> (Antigravity), and <code>~/.config/opencode/skills/</code> (OpenCode).
+        Syncs all skills &amp; specialist agents into <code>.agents/</code>, <code>~/.agents/</code>,
+        <code>~/.gemini/config/</code> (Antigravity), and <code>~/.config/opencode/</code> (OpenCode).
       </div>
     </div>
   </section>
@@ -352,9 +368,61 @@ cd kids-ai-skills
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="copyText(this.previousElementSibling.textContent.slice(1,-1), this)">Copy Prompt</button>
     </div>
   </div>
+  <!-- TRUST, PRIVACY & COMMUNITY FOOTER -->
+  <footer class="trust-footer">
+    <div>
+      <span class="pill" style="background:rgba(34,197,94,0.16);border-color:rgba(34,197,94,0.45);color:#bbf7d0;">Zero-PII · MIT Open-Source Skills</span>
+      <h3 style="margin:10px 0 6px;font-size:1.12rem;">Built for Parent &amp; School Trust — Read Every Line</h3>
+      <p class="muted" style="margin:0;font-size:0.86rem;">
+        No child logins, no telemetry, no ad scripts. Local profiles store only a nickname and age band.
+        Skill code, generators, readability checks, and HTML5 templates are MIT open source; brand &amp; curated commercial packs are reserved under our Open-Core boundary.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:0.82rem;font-weight:800;color:#fde68a;">TEACHERS &amp; PARENTS: SHARE A CASE FILE IDEA (NO CODE)</div>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="linkContribute" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">Submit a Case File →</a>
+        <a class="btn btn-ghost" id="linkLicense" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">Licensing &amp; Privacy</a>
+        <a class="btn btn-ghost" id="linkRepo" href="https://github.com" target="_blank" rel="noopener" style="padding:8px 13px;font-size:0.82rem;">View on GitHub</a>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <script>
+/* Auto-detect GitHub repository URL when hosted on <owner>.github.io/<repo>/ */
+(function initRepoLinks() {
+  const host = window.location.hostname || "";
+  const parts = (window.location.pathname || "").split("/").filter(Boolean);
+  let repoUrl = null;
+  if (host.endsWith(".github.io") && parts.length >= 1) {
+    const owner = host.replace(/\.github\.io$/, "");
+    repoUrl = "https://github.com/" + owner + "/" + parts[0];
+  }
+  window.__KIDS_REPO_URL__ = repoUrl;
+  const clonePre = document.getElementById("cloneCmdPre");
+  if (repoUrl && clonePre) {
+    clonePre.textContent = "git clone " + repoUrl + ".git\ncd " + parts[0] + "\n./scripts/sync-skills.sh";
+  }
+  const linkRepo = document.getElementById("linkRepo");
+  const linkLicense = document.getElementById("linkLicense");
+  const linkContribute = document.getElementById("linkContribute");
+  if (repoUrl) {
+    if (linkRepo) linkRepo.href = repoUrl;
+    if (linkLicense) linkLicense.href = repoUrl + "/blob/main/LICENSING.md";
+    if (linkContribute) linkContribute.href = repoUrl + "/issues/new/choose";
+  } else {
+    if (linkRepo) { linkRepo.removeAttribute("target"); linkRepo.href = "#explorer"; linkRepo.textContent = "Explore Skills ↑"; }
+    if (linkLicense) { linkLicense.removeAttribute("target"); linkLicense.href = "../LICENSING.md"; }
+    if (linkContribute) { linkContribute.removeAttribute("target"); linkContribute.href = "../CONTRIBUTING.md"; }
+  }
+})();
+
+function copyCloneCmd(btn) {
+  const pre = document.getElementById("cloneCmdPre");
+  const lines = pre ? pre.textContent.trim().split("\n") : [];
+  copyText(lines.join(" && "), btn);
+}
 const HOST_DATA = {
   antigravity: {
     label: "Antigravity",

@@ -6,10 +6,24 @@ import re
 from typing import Dict, Tuple
 
 GRADE_BAND_TARGETS: Dict[str, Tuple[float, float]] = {
-    "6-8": (0.0, 3.8),
-    "9-11": (3.0, 6.5),
-    "12-14": (5.5, 9.5),
+    "6-8": (0.0, 2.8),
+    "9-11": (2.8, 6.0),
+    "12-14": (5.5, 9.0),
 }
+
+# Common abbreviations whose periods must not be read as sentence ends.
+ABBREVIATIONS: Tuple[str, ...] = (
+    "Dr.", "Mr.", "Mrs.", "Ms.", "St.", "Prof.",
+    "Jr.", "Sr.", "vs.", "etc.", "e.g.", "i.e.",
+)
+
+_SENTINEL = "\x00"
+_ABBREVIATION_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(a) for a in sorted(ABBREVIATIONS, key=len, reverse=True)) + r")",
+    re.IGNORECASE,
+)
+_DECIMAL_RE = re.compile(r"\d+\.\d+")
+_WORD_RE = re.compile(r"[A-Za-z]+(?:['-][A-Za-z]+)*|\d+(?:[.,/]\d+)*")
 
 GRADE_STYLE_MAP: Dict[str, str] = {
     "6-8": "primary",
@@ -40,8 +54,15 @@ def flesch_kincaid_grade(text: str) -> Dict[str, float]:
     if not stripped:
         return {"grade": 0.0, "words": 0, "sentences": 0, "syllables": 0}
 
-    sentences = [s for s in re.split(r"[.!?]+", stripped) if s.strip()]
-    words = re.findall(r"[A-Za-z0-9']+", stripped)
+    # Shield abbreviations ("Dr.", "e.g.") and decimals ("4.5") so their periods
+    # are not mistaken for sentence terminators.
+    protected = _DECIMAL_RE.sub(
+        lambda m: m.group(0).replace(".", _SENTINEL),
+        _ABBREVIATION_RE.sub(lambda m: m.group(0).replace(".", _SENTINEL), stripped),
+    )
+
+    sentences = [s for s in re.split(r"[.!?]+", protected) if s.strip()]
+    words = re.findall(_WORD_RE, stripped)
     num_sentences = max(1, len(sentences))
     num_words = len(words)
     if num_words == 0:

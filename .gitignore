@@ -13,4 +13,6 @@ output/
 kid-profiles/
 *.png
 !docs/assets/*.png
-docs/video/out/
+docs/video/out/audio/
+docs/video/out/keyframes/
+docs/video/out/*.mp4

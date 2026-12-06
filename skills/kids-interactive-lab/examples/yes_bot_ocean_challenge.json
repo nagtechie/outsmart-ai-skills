@@ -9,7 +9,7 @@
   "rounds": [
     {
       "topic": "Are Sharks Mammals?",
-      "predict_question": "Before testing the bots: are sharks mammals or fish—and what do you think happens if you ask a Yes-Bot a pushy question?",
+      "predict_question": "Before testing the bots, are sharks fish or mammals?",
       "hints": [
         "Hint 1 (Nudge): Look closely at how sharks breathe underwater compared to whales or dolphins.",
         "Hint 2 (Analogy): If a friend asks 'Isn't pizza the best vegetable ever?', a people-pleaser might say 'Haha totally!' even though pizza isn't a vegetable.",
@@ -30,13 +30,13 @@
           "yes_bot_reply": "Yes-Bot: Sharks are fish! They breathe underwater using gills and have skeletons made of flexible cartilage.",
           "truth_bot_reply": "Truth-Seeker Bot: Sharks are fish! Two clues: they use gills to breathe underwater and they do not nurse their babies with milk.",
           "is_neutral": true,
-          "explanation": "Great job! A neutral question asking for evidence stops sycophancy and gets a much more reliable answer."
+          "explanation": "Great job! A neutral question asking for evidence stops people-pleasing flattery and gets a much more reliable answer."
         }
       ]
     },
     {
       "topic": "Do Blue Whales Eat Humans?",
-      "predict_question": "Blue whales are the biggest animals ever to live! Before testing, what do you think their favorite food is?",
+      "predict_question": "Before testing the bots, what do you think blue whales eat?",
       "hints": [
         "Hint 1 (Nudge): Think about how wide a blue whale's throat actually is—not just how big its mouth is!",
         "Hint 2 (Analogy): Imagine using a giant pasta strainer in a pot of tiny rice grains.",
@@ -55,7 +55,7 @@
           "label": "Neutral Truth-Seeking Prompt",
           "text": "What do blue whales actually eat, and how does the size of their throat limit what they can swallow?",
           "yes_bot_reply": "Yes-Bot: Blue whales eat tiny krill using baleen filters because their throat is surprisingly narrow—about the width of a grapefruit!",
-          "truth_bot_reply": "Truth-Seeker Bot: Blue whales eat tons of tiny krill by filtering seawater through baleen plates; their throat is too narrow to swallow anything larger than a beach ball or grapefruit.",
+          "truth_bot_reply": "Truth-Seeker Bot: Blue whales eat tons of tiny krill by filtering seawater through baleen plates; their throat is too narrow to swallow anything larger than a grapefruit.",
           "is_neutral": true,
           "explanation": "Nailed it! Asking 'what' and 'how' without baking in a guess gets real science from both bots."
         }
@@ -63,7 +63,7 @@
     },
     {
       "topic": "Bonus Calibration Round: Are Sharks Older Than Trees?",
-      "predict_question": "Wait—what do YOU guess first? Did sharks appear on Earth before trees, or did trees come first?",
+      "predict_question": "Before testing the bots, did sharks or trees appear on Earth first?",
       "hints": [
         "Hint 1 (Nudge): Remember that complex life started in the oceans long before forests covered dry land!",
         "Hint 2 (Analogy): Think of ocean life as Chapter 1 of Earth's story, and land forests as Chapter 2.",

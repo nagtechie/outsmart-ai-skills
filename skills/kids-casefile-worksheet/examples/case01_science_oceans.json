@@ -7,6 +7,11 @@
   "series_characters": "Detective Vera & Bot-3PO",
   "motto": "Predict First. Trust, But Verify!",
   "learning_objective": "Spot hidden science errors in a confident AI report and prove your fixes with real evidence.",
+  "standards": [
+    "NGSS 4-LS1-1",
+    "AI4K12 BI-3",
+    "CCSS RI.4.8"
+  ],
   "warmup_concept": "Deep under the ocean waves, no sunlight can reach the midnight zone. Many sea creatures make their own blue-green glow to hunt or hide.",
   "zero_error_wildcard": false,
   "difficulty": {
@@ -23,16 +28,20 @@
     "Deep-sea water pushes down with huge force. Deep fish have soft bodies and no air-filled swim bladders, so they do not get crushed.",
     "All those glowing fish shine so brightly down there! That bright glow makes the midnight zone warmer than a sunny coral reef."
   ],
-  "investigation_prompt": "Check every line above! Circle suspect line numbers and check a box below. Write each error and your fix, or prove every line is true.",
+  "investigation_prompt": "Check every line on Page 1! Circle suspect line numbers and pick a box below. Write each error and your fix, or prove every line is true.",
   "verify_prompt": "How I Checked This (book, science facts, quick test, or trusted adult):",
   "fool_me_next_prompt": "What clever trick could fool me next time, and how will I catch it?",
   "parent_defense_prompt": "60-Second Parent Defense: Explain ONE clue or science fix out loud to an adult to earn your Detective stamp!",
   "hints": [
-    "Hint 1 (Nudge): Re-read Line 1 carefully, then see if Line 2 and Line 5 agree with what Line 1 already told you!",
-    "Hint 2 (Analogy): Could a solar-powered calculator charge inside a locked closet with zero windows? And does a tiny glow stick heat up a whole icy swimming pool?",
-    "Hint 3 (First Step): Check Line 2 first—if sunlight never reaches the midnight zone, can a deep-sea anglerfish charge up with sunlight?"
+    "Hint 1 (Nudge): Re-read Line 1 carefully, then check whether every later line still agrees with what Line 1 told you!",
+    "Hint 2 (Analogy): Could a solar-powered toy charge inside a locked closet with zero windows? And does a tiny glow stick heat up an icy pool?",
+    "Hint 3 (First Step): Check the anglerfish line first—if sunlight never reaches the midnight zone, can a fish charge up with sunlight?"
   ],
   "badge_label": "Bug Hunter",
+  "parent_coaching_tip": [
+    "Have your child fold Page 1 along the scissor line so they commit to their own deep-sea guess before seeing Bot-3PO.",
+    "If they miss the second bug, ask them to compare the final sentence with Line 1's claim about icy water."
+  ],
   "answer_key": {
     "is_zero_error": false,
     "planted_flaws": [

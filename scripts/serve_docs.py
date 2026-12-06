@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight multi-threaded HTTP server for kids-ai-skills docs/ and output/.
+"""Lightweight multi-threaded HTTP server for outsmart-ai-skills docs/ and output/.
 
 Supports HTTP Range requests (206 Partial Content) so MP4 videos and MP3 audio
 stream and scrub smoothly in Chrome, Safari, and mobile browsers over LAN.
@@ -27,8 +27,19 @@ OUTPUT_DIR = REPO_ROOT / "output"
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 class RangeAwareHandler(SimpleHTTPRequestHandler):
     """Serves docs/ at / and output/ at /output/, with HTTP Range support."""
+
+    def log_message(self, format: str, *args: object) -> None:
+        try:
+            super().log_message(format, *args)
+        except OSError:
+            # Never drop an HTTP response if stdout/stderr PTY was detached or closed.
+            pass
 
     def translate_path(self, path: str) -> str:
         clean = unquote(path.split("?", 1)[0].split("#", 1)[0])
@@ -106,7 +117,7 @@ class RangeAwareHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Serve kids-ai-skills HTML pages, PDFs & MP4s over LAN HTTP.")
+    parser = argparse.ArgumentParser(description="Serve outsmart-ai-skills HTML pages, PDFs & MP4s over LAN HTTP.")
     parser.add_argument("--host", default="0.0.0.0", help="Bind address (default: 0.0.0.0)")
     parser.add_argument("--port", type=int, default=18400, help="HTTP port (default: 18400)")
     args = parser.parse_args()
@@ -115,8 +126,8 @@ def main() -> int:
     hostname = socket.gethostname()
     local_host = hostname if hostname.endswith(".local") else f"{hostname}.local"
 
-    server = ThreadingHTTPServer((args.host, args.port), RangeAwareHandler)
-    print(f"Serving kids-ai-skills on http://{args.host}:{args.port}", flush=True)
+    server = ReusableThreadingHTTPServer((args.host, args.port), RangeAwareHandler)
+    print(f"Serving outsmart-ai-skills on http://{args.host}:{args.port}", flush=True)
     print(f"  Showcase Guide : http://{local_host}:{args.port}/", flush=True)
     print(f"  Yes-Bot Game   : http://{local_host}:{args.port}/demo-yes-bot.html", flush=True)
     print(f"  Voiced Short   : http://{local_host}:{args.port}/video/short-9x16.html", flush=True)
