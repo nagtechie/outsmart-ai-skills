@@ -15,7 +15,7 @@ description: >-
 
 # Kinetic Short Video Generator (`kinetic-short-video`)
 
-Turn any topic, app demo, or printable worksheet into a **30fps kinetic animated MP4 with natural voiceover, word-synced karaoke captions, and subtle music/chimes**—plus an interactive voiced HTML5 player.
+Turn any topic, app demo, or printable worksheet into a **30fps kinetic animated MP4 with natural voiceover, word-synced karaoke captions, and subtle music/chimes**, plus an interactive voiced HTML5 player.
 
 ## Quick Voice Switching
 
@@ -92,9 +92,9 @@ uv run --with edge-tts --with playwright --with pillow \
 ```
 
 Outputs next to `--output`:
-- `my_short.mp4` — Upload-ready H.264 + AAC video (`1080×1920` for `9:16` or `1920×1080` for `16:9`)
-- `my_short_player.html` — Editable interactive HTML5 player synced to `voiceover_mix.mp3`
-- `keyframes/scene_XX_mid.jpg` — Mid-scene keyframes for fast visual QA
+- `my_short.mp4` - Upload-ready H.264 + AAC video (`1080×1920` for `9:16` or `1920×1080` for `16:9`)
+- `my_short_player.html` - Editable interactive HTML5 player synced to `voiceover_mix.mp3`
+- `keyframes/scene_XX_mid.jpg` - Mid-scene keyframes for fast visual QA
 
 ### 4. Visual QA Check
 

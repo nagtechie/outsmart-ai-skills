@@ -28,10 +28,10 @@ Every Case File pairs a **core human cognitive skill** with an **AI literacy com
 
 ### Ages 9–11 (Grades 3–5 · `standard` · FK 2.8–6.0)
 - **Focus:** Debugging multi-step math/science reasoning, spotting plausible-sounding errors, designing edge cases to break rules, noticing leading questions.
-- **Bot-3PO Flaw Style:** 2 subtle errors mixed with 3 accurate statements—plus ~1-in-5 **Zero-Error Wildcard** checks (using a normal subject theme badge, never `"wildcard"`).
+- **Bot-3PO Flaw Style:** 2 subtle errors mixed with 3 accurate statements, plus ~1-in-5 **Zero-Error Wildcard** checks (using a normal subject theme badge, never `"wildcard"`).
 - **Predict-First:** Write a concrete hypothesis or work out math/science steps in the 56/44 split scratchpad before folding open Page 1.
 
 ### Ages 12–14 (Grades 6–8 · `upper` Lab Journal · FK 5.5–9.0)
 - **Focus:** Cross-checking multiple claims, identifying sampling bias & correlation-vs-causation leaps, iterative prompt refinement, calibrated confidence, ethical attribution.
-- **Bot-3PO Flaw Style:** Plausible technical jargon hiding a logic leap, statistical bias, or subtly wrong assumption—plus tricky counterintuitive true wildcards.
+- **Bot-3PO Flaw Style:** Plausible technical jargon hiding a logic leap, statistical bias, or subtly wrong assumption, plus tricky counterintuitive true wildcards.
 - **Predict-First:** Commit to a structured hypothesis + **1–10 confidence rating** before unfolding the monospace `AI OUTPUT UNDER AUDIT`, then optionally complete the `STRETCH // BOSS EXTENSION` prompt challenge on Page 2.

@@ -44,7 +44,7 @@
   ],
   "badge_label": "Bug Hunter",
   "parent_coaching_tip": [
-    "Act out Bot-3PO's four steps like a super-literal robot—pretend to plop an uncracked egg into the bowl so your child laughs and spots the missing step.",
+    "Act out Bot-3PO's four steps like a super-literal robot - pretend to plop an uncracked egg into the bowl so your child laughs and spots the missing step.",
     "For ages 6–8, read the prompt aloud together and let them check a choice pill before writing a few words on the dotted primary line."
   ],
   "answer_key": {
@@ -62,6 +62,6 @@
       "Why did YOU know to crack the egg even though Bot-3PO forgot to say it?",
       "If you tell a kitchen robot 'put jelly on bread,' what funny mistake could happen if you forget to say 'open the jar'?"
     ],
-    "screen_to_world_bonus": "Play 'Literal Kitchen Robot' for 3 minutes! Let your child give you exact step-by-step commands to put on a sock or pour a cup of water—follow every word literally until they debug every missing step!"
+    "screen_to_world_bonus": "Play 'Literal Kitchen Robot' for 3 minutes! Let your child give you exact step-by-step commands to put on a sock or pour a cup of water - follow every word literally until they debug every missing step!"
   }
 }

@@ -67,7 +67,7 @@ Follow the schemas in:
    - `6-8`: **0.0–2.8**
    - `9-11`: **2.8–6.0**
    - `12-14`: **5.5–9.0**
-6. **No Em-Dashes (`—`) in Generated PDFs:** Never use `—` anywhere in Case File JSON text, titles, headers, hints, or Answer Keys. Use normal periods, commas, colons, or parentheses so the printed sheets look natural and human-written.
+6. **No Em-Dashes (` - `) in Generated PDFs:** Never use ` - ` anywhere in Case File JSON text, titles, headers, hints, or Answer Keys. Use normal periods, commas, colons, or parentheses so the printed sheets look natural and human-written.
 
 ### 4. Generate PDFs & Validate Readability
 

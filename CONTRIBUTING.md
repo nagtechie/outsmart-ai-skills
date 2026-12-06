@@ -6,16 +6,16 @@ You do **not** need to know how to code to contribute here. Some of the most val
 
 ---
 
-## Path 1: Teachers & Parents — Share a Case File Idea (No Coding Needed, ~5 Minutes)
+## Path 1: Teachers & Parents - Share a Case File Idea (No Coding Needed, ~5 Minutes)
 
 Have a great science myth, tricky math trap, logic puzzle, or real-world misconception your kids fell for?
 
 1. Go to the **Issues** tab and click **New Issue**.
-2. Choose **🕵️ Submit a Case File Idea (Teachers & Parents — No Code Needed)**.
+2. Choose **🕵️ Submit a Case File Idea (Teachers & Parents, No Code Needed)**.
 3. Fill out the guided form:
    - **Age band** (`6-8`, `9-11`, or `12-14`) and **subject** (`science`, `math`, `technology`, `communication`, `logic`, or `systems`)
    - **Predict-First question** (what the child guesses *before* reading the AI report)
-   - **Bot-3PO's 4–5 sentence report** (with 1–2 subtle, plausible mistakes — **or 0 mistakes** if you're submitting a *Zero-Error Wildcard*!)
+   - **Bot-3PO's 4–5 sentence report** (with 1–2 subtle, plausible mistakes - **or 0 mistakes** if you're submitting a *Zero-Error Wildcard*!)
    - **The real fix & why it fools kids** (for the 1-page Parent/Teacher Answer Key)
    - **Optional:** Standards tags (`NGSS`, `CCSS`, `CSTA`, `AI4K12`) and a 5-minute kitchen/classroom reality test!
 4. Click **Submit new issue**.
@@ -26,7 +26,7 @@ A maintainer (or community contributor) will convert approved submissions into a
 
 ---
 
-## Path 2: Developers & Technical Parents — Submit a Pull Request
+## Path 2: Developers & Technical Parents - Submit a Pull Request
 
 You can contribute new Case File JSON examples, interactive HTML5 lab configs, readability/layout fixes, or skill improvements.
 
@@ -47,7 +47,7 @@ Every Case File in `skills/kids-casefile-worksheet/examples/` must satisfy all s
    - **Hint 3 (First Step):** Concrete first verification move (still lets the kid finish the proof).
 4. **Calibration (~1 in 5 Zero-Error Wildcards):**
    - For standard bug-hunt cases: set `"zero_error_wildcard": false` and list each planted bug under `answer_key.planted_flaws`.
-   - For Zero-Error Wildcard cases: set `"zero_error_wildcard": true`, `"difficulty": {"error_count": 0, ...}`, `"answer_key": {"is_zero_error": true, "planted_flaws": [], "verification_notes": [...]}` — and **never spoil** on Page 1 or Page 2 that Bot-3PO is 100% right!
+   - For Zero-Error Wildcard cases: set `"zero_error_wildcard": true`, `"difficulty": {"error_count": 0, ...}`, `"answer_key": {"is_zero_error": true, "planted_flaws": [], "verification_notes": [...]}`, and **never spoil** on Page 1 or Page 2 that Bot-3PO is 100% right!
 5. **60-Second Parent Defense + Screen-to-World Bonus:** Every case ends with an out-loud explanation check and a short off-screen reality test.
 6. **Zero PII & Transparent AI:** No real child names, external tracking URLs, or AI personas pretending to be human friends.
 

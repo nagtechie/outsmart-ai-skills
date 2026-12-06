@@ -35,7 +35,7 @@
   "hints": [
     "Hint 1 (Nudge): Re-read Line 1 carefully, then check whether every later line still agrees with what Line 1 told you!",
     "Hint 2 (Analogy): Could a solar-powered toy charge inside a locked closet with zero windows? And does a tiny glow stick heat up an icy pool?",
-    "Hint 3 (First Step): Check the anglerfish line first—if sunlight never reaches the midnight zone, can a fish charge up with sunlight?"
+    "Hint 3 (First Step): Check the anglerfish line first - if sunlight never reaches the midnight zone, can a fish charge up with sunlight?"
   ],
   "badge_label": "Bug Hunter",
   "parent_coaching_tip": [
@@ -50,13 +50,13 @@
         "flaw_type": "factual_hallucination",
         "what_ai_said": "Anglerfish soak up sunlight on their fins like solar panels.",
         "correction": "Anglerfish do NOT use sunlight or solar panels! Their glowing lure is powered by glowing bacteria (bioluminescence) living inside the lure.",
-        "why_it_fools_kids": "Solar panels are a real, familiar way to make light, and the sentence sounds super confident—even though it contradicts Line 1 (no sunlight!)."
+        "why_it_fools_kids": "Solar panels are a real, familiar way to make light, and the sentence sounds super confident, even though it contradicts Line 1 (no sunlight!)."
       },
       {
         "location": "Line 5",
         "flaw_type": "logic_leap",
         "what_ai_said": "Because glowing fish are bright, the midnight zone is warmer than a sunny coral reef.",
-        "correction": "Bioluminescence is 'cold light' that gives off almost no heat, and the midnight zone stays near freezing (about 4°C / 39°F)—much colder than a sunny coral reef.",
+        "correction": "Bioluminescence is 'cold light' that gives off almost no heat, and the midnight zone stays near freezing (about 4°C / 39°F) - much colder than a sunny coral reef.",
         "why_it_fools_kids": "Kids associate light bulbs and fire with heat, so jumping from 'glowing light' to 'warm water' sounds reasonable unless you check Line 1 and think about cold light."
       }
     ],
@@ -64,6 +64,6 @@
       "Notice how Line 2 and Line 5 actually contradicted Line 1 inside the exact same AI report! Why can AI contradict itself just three sentences later?",
       "Which line sounded surprising at first, even though it turned out to be TRUE? (Line 4 about soft bodies and high pressure!)"
     ],
-    "screen_to_world_bonus": "Grab a flashlight and a glow stick (or watch a quick video of a firefly). Feel the glow stick: notice how chemical light gives off light WITHOUT heat—just like deep-sea bioluminescence!"
+    "screen_to_world_bonus": "Grab a flashlight and a glow stick (or watch a quick video of a firefly). Feel the glow stick: notice how chemical light gives off light WITHOUT heat, just like deep-sea bioluminescence!"
   }
 }

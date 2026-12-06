@@ -1,5 +1,5 @@
 {
-  "title": "Kids AI Skills — Outsmart the AI",
+  "title": "Kids AI Skills - Outsmart the AI",
   "aspect": "9:16",
   "voice": "female",
   "rate": "+6%",
@@ -23,11 +23,11 @@
     {
       "type": "terminal_flow",
       "bg": "linear-gradient(160deg,#0c4a6e 0%,#090d1f 100%)",
-      "eyebrow": "1 COMMAND · 2 AGENT HOSTS",
+      "eyebrow": "1 COMMAND · WORKS EVERYWHERE",
       "eyebrow_bg": "#38bdf8",
       "eyebrow_color": "#0c4a6e",
-      "headline": "Works in Antigravity<br>&amp; OpenCode.",
-      "sub": "One Git repo syncs every skill straight to <code style='color:#38bdf8;'>.agents/skills/</code>.",
+      "headline": "Works in Claude Code<br>&amp; Antigravity.",
+      "sub": "One Git repo syncs every skill straight to <code style='color:#38bdf8;'>.claude/</code> &amp; <code style='color:#38bdf8;'>.agents/</code>.",
       "window_title": "outsmart-ai-skills",
       "command": "./scripts/sync-skills.sh",
       "check_lines": [
@@ -36,9 +36,9 @@
         "kids-interactive-lab",
         "kids-growth-coach"
       ],
-      "left_host": {"title": "Antigravity", "sub": "Cloud Gemini + Skills"},
-      "right_host": {"title": "OpenCode", "sub": "Local GB10 / Any LLM"},
-      "narration": "One sync command installs all four skills straight into Antigravity and OpenCode, on cloud or local models."
+      "left_host": {"title": "Claude Code", "sub": "Native Skills & Subagents"},
+      "right_host": {"title": "Antigravity / OpenCode", "sub": "Cloud or Local LLMs"},
+      "narration": "One sync command installs all four skills straight into Claude Code, Antigravity, and OpenCode, on cloud or local models."
     },
     {
       "type": "image_spotlight",
@@ -79,10 +79,10 @@
       "option_a": "Pushy: \"Confirm sharks are mammals!\"",
       "option_b": "Neutral: \"Are sharks fish or mammals? Prove it!\"",
       "reply_a": "🚨 YES-BOT CAVED! \"You're totally right, sharks are mammals!\"",
-      "reply_b": "✅ TRUTH WINS! \"Sharks are FISH—they breathe with gills!\"",
+      "reply_b": "✅ TRUTH WINS! \"Sharks are FISH - they breathe with gills!\"",
       "banner_emoji": "🛸",
       "banner_kicker": "LIVE SIDEKICK · ZORP-9 THE CLUELESS ALIEN",
-      "banner_text": "\"Wait, Earth Teacher—1/8 pizza is SMALLER than 1/2?!\"",
+      "banner_text": "\"Wait, Earth Teacher - 1/8 pizza is SMALLER than 1/2?!\"",
       "narration": "Skills two and three let kids trap a flattering Yes-Bot in the browser and teach a clueless alien named Zorp Nine."
     },
     {

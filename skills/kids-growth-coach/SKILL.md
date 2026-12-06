@@ -11,13 +11,13 @@ description: >-
 
 # Kids Growth Coach & Unplugged Playbook
 
-Turn one-off activities into **compounding cognitive growth** over weeks and months—without ever storing personal data (nicknames and age bands only!).
+Turn one-off activities into **compounding cognitive growth** over weeks and months, without ever storing personal data (nicknames and age bands only!).
 
 ## Plain-English Parent Intake (No CLI Jargon for Families!)
 
 When a parent or teacher asks to track progress, log a mission, or print a Growth Map:
 - Ask in warm, plain English for just **3 things**: the child's **nickname** (never full name/email/phone), **age band** (`6-8`, `9-11`, or `12-14`), and **favorite topics** (e.g., ocean, space, dinosaurs, robots).
-- When logging a finished Case File or live sidekick session, translate the parent's everyday report (*"She caught the fake fact, missed the math slip, and explained it to Dad!"*) into the structured CLI flags below behind the scenes—never ask parents to type flag names or JSON schemas.
+- When logging a finished Case File or live sidekick session, translate the parent's everyday report (*"She caught the fake fact, missed the math slip, and explained it to Dad!"*) into the structured CLI flags below behind the scenes, never ask parents to type flag names or JSON schemas.
 
 ## Core Intelligence-Compounding Mechanics
 

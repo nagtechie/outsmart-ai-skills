@@ -30,7 +30,7 @@
   <circle cx="24" cy="19" r="6" fill="#ef4444"/>
   <circle cx="44" cy="19" r="6" fill="#f59e0b"/>
   <circle cx="64" cy="19" r="6" fill="#22c55e"/>
-  <text x="480" y="24" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">Claude Code / Antigravity / OpenCode / Codex — Live Skill Session Preview</text>
+  <text x="480" y="24" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">Claude Code / Antigravity / OpenCode / Codex: Live Skill Session Preview</text>
 
   <!-- LEFT: Prompt & Agent Activation -->
   <g class="step1">

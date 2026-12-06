@@ -13,15 +13,15 @@ description: >-
 
 # Kids Interactive Lab & Reality Check Generator
 
-Build joyful, zero-dependency, offline-friendly **HTML5 mini-games** that let kids actively test, trick, and outsmart simulated AI behaviors—plus optional printable **1-page Screen-to-World Physical Reality Lab Cards** where kids run real-world experiments to prove Bot-3PO right or wrong.
+Build joyful, zero-dependency, offline-friendly **HTML5 mini-games** that let kids actively test, trick, and outsmart simulated AI behaviors, plus optional printable **1-page Screen-to-World Physical Reality Lab Cards** where kids run real-world experiments to prove Bot-3PO right or wrong.
 
 ## Supported Interactive Game Modes
 
 | `game_mode` | What Kids Do | Cognitive & AI Skill |
 | :--- | :--- | :--- |
-| `trap_yes_bot` | Predict first, then test shuffled neutral-titled buttons (`Prompt A`, `Prompt B`, `Prompt C`—labels hidden until post-click!) to see how a people-pleasing Yes-Bot vs. Truth-Seeker Bot react, and choose the neutral prompt. | Anti-flattery inquiry, neutral questioning, skepticism |
+| `trap_yes_bot` | Predict first, then test shuffled neutral-titled buttons (`Prompt A`, `Prompt B`, `Prompt C` - labels hidden until post-click!) to see how a people-pleasing Yes-Bot vs. Truth-Seeker Bot react, and choose the neutral prompt. | Anti-flattery inquiry, neutral questioning, skepticism |
 | `trick_classifier` | Toggle rule chips (e.g., `has_wings`, `lays_eggs`) to classify targets, then unleash edge cases (Penguin, Bat, Platypus) to break and refine their rules. | Algorithmic rules, edge cases, ML training limits |
-| `spot_the_bug` | Lock in a prediction first, then tap suspect lines in `ai_lines` (colorblind-safe flag badge + dashed accent)—or press **No Bugs — Zero-Error Wildcard!** when `bug_lines: []`. | Error analysis, calibrated trust |
+| `spot_the_bug` | Lock in a prediction first, then tap suspect lines in `ai_lines` (colorblind-safe flag badge + dashed accent), or press **No Bugs - Zero-Error Wildcard!** when `bug_lines: []`. | Error analysis, calibrated trust |
 | `fermi_duel` | Build a step-by-step estimation tree using per-step `"op"` (`"mul"`, `"div"`, `"add"`, `"sub"`) with a 3-tier hint ladder before comparing against `bot_guess` and `true_estimate`. | First-principles math, estimation intuition |
 
 ## Age-Band Pacing & Ergonomics
@@ -49,10 +49,10 @@ Reference all five canonical examples:
 1. **True Predict-First Lock:** Step 2 renders with the HTML `inert` attribute and a visible lock banner until Step 1 is locked in. For ages `6-8`, supply `predict_choices: ["Choice 1", "Choice 2", ...]` (round-level or top-level) to render tap-to-predict pills instead of forcing typing.
 2. **No Answer Spoilers:** In `trap_yes_bot`, prompt options are shuffled per round and shown only as neutral `Prompt A` / `Prompt B` / `Prompt C` buttons; `p.label` is revealed exclusively in the post-click feedback panel.
 3. **No Infinite Score Farming:** `spot_the_bug` and `fermi_duel` guard scoring with solved locks and disable submit controls once scored.
-4. **Accessible & Inline Feedback:** Zero native `alert(...)` popups—all validation uses polite inline nudges (`role="status" aria-live="polite"`), semantic `<button type="button" aria-pressed="...">` controls, `:focus-visible` rings, vector `UI_ICONS_SVG` chrome, and colorblind-safe `FLAGGED` pill badges.
-5. **3-Tier Hint Ladder:** Progressive reveal (`Hint 1 (Nudge)` → `Hint 2 (Analogy)` → `Hint 3 (First Step)`) wired across all 4 modes—never leak the final answer inside a hint.
+4. **Accessible & Inline Feedback:** Zero native `alert(...)` popups - all validation uses polite inline nudges (`role="status" aria-live="polite"`), semantic `<button type="button" aria-pressed="...">` controls, `:focus-visible` rings, vector `UI_ICONS_SVG` chrome, and colorblind-safe `FLAGGED` pill badges.
+5. **3-Tier Hint Ladder:** Progressive reveal (`Hint 1 (Nudge)` → `Hint 2 (Analogy)` → `Hint 3 (First Step)`) wired across all 4 modes, never leak the final answer inside a hint.
 6. **1-Sentence Predict Questions & Plain Language:** Keep `predict_question` crisp (1 sentence) and avoid heavy jargon like "sycophancy" in kid-facing copy.
-7. **Low-Ink Trophy Card + Upside-Down Science Takeaway:** HTML Trophy Cards print cleanly on white paper with student reflection text; Reality Lab PDFs render `reality_lab.science_takeaway` in an upside-down `"FLIP TO CHECK — PARENT / SCIENTIST TAKEAWAY"` strip at the bottom of Page 1.
+7. **Low-Ink Trophy Card + Upside-Down Science Takeaway:** HTML Trophy Cards print cleanly on white paper with student reflection text; Reality Lab PDFs render `reality_lab.science_takeaway` in an upside-down `"FLIP TO CHECK - PARENT / SCIENTIST TAKEAWAY"` strip at the bottom of Page 1.
 
 ### 2. Generate the HTML Game (and Optional 1-Page Reality Lab PDF)
 

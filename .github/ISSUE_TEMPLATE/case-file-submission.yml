@@ -1,4 +1,4 @@
-name: "🕵️ Submit a Case File Idea (Teachers & Parents — No Code Needed)"
+name: "🕵️ Submit a Case File Idea (Teachers & Parents, No Code Needed)"
 description: Share a classroom- or home-tested STEM / AI-literacy mystery, math check, or Zero-Error Wildcard!
 title: "[Case File]: "
 labels: ["case-file-submission", "community-curriculum"]
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for contributing a kid-tested mystery! **No coding or JSON required.**
-        Fill out what you can — maintainers will format it, run readability checks, and credit you.
+        Fill out what you can - maintainers will format it, run readability checks, and credit you.
         > **Zero-PII Rule:** Please do NOT include any real student names, photos, or school emails.
 
   - type: input
@@ -67,7 +67,7 @@ body:
   - type: textarea
     id: predict_first
     attributes:
-      label: Step 1 — Predict-First Prompt (Before Reading Bot-3PO)
+      label: Step 1 - Predict-First Prompt (Before Reading Bot-3PO)
       description: What should the child guess, estimate, or sketch BEFORE seeing Bot-3PO's answer?
       placeholder: "STOP before reading Bot-3PO! Why do you think...?"
     validations:
@@ -76,7 +76,7 @@ body:
   - type: textarea
     id: ai_report
     attributes:
-      label: Step 2 — Bot-3PO's Field Report (4–5 short lines)
+      label: Step 2 - Bot-3PO's Field Report (4–5 short lines)
       description: Write 4–5 numbered sentences in Bot-3PO's confident voice. Include 1–2 subtle, plausible errors (or 0 errors if Wildcard).
       placeholder: |
         1. ...
@@ -89,7 +89,7 @@ body:
   - type: textarea
     id: answer_key
     attributes:
-      label: Step 3 — Parent/Teacher Answer Key (Planted Bugs & Why They Fool Kids)
+      label: Step 3 - Parent/Teacher Answer Key (Planted Bugs & Why They Fool Kids)
       description: List which line(s) are wrong, the accurate correction, and why kids often fall for it (or verification notes for a Zero-Error Wildcard).
       placeholder: |
         - Line 2: ...

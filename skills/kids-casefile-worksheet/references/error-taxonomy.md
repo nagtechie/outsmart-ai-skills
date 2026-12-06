@@ -23,6 +23,6 @@ Use these standardized `flaw_type` keys in Case File answer keys and `kids-growt
 - **`cross-check`** (Advanced / Ages 12–14): Looks completely convincing on the surface; requires checking two parts against each other or consulting a reference source.
 
 ## Zero-Error Wildcard Guidelines (~1 in 5 Cases)
-1. **Never warn the kid in advance** that a specific sheet is a wildcard—always keep the standard detective prompt (*"Bot-3PO often slips up—or might be 100% right!"*).
+1. **Never warn the kid in advance** that a specific sheet is a wildcard, always keep the standard detective prompt (*"Bot-3PO often slips up, or might be 100% right!"*).
 2. **Include 1 genuinely surprising TRUE detail** so the child feels the real tension of verification (*"Wait... is that actually true?!"*).
-3. **Celebrate verified wildcards equally** with bug catches—knowing *when* an AI is right is half of calibrated intelligence.
+3. **Celebrate verified wildcards equally** with bug catches - knowing *when* an AI is right is half of calibrated intelligence.

@@ -9,7 +9,7 @@
   "target_category": "BIRD",
   "predict_question": "If your only rule is 'Has Wings + Can Fly = Bird', which real animal will break your rule?",
   "hints": [
-    "Hint 1 (Nudge): Think about a bird that wears a tuxedo and swims—and a mammal that flies at night!",
+    "Hint 1 (Nudge): Think about a bird that wears a tuxedo and swims, and a mammal that flies at night!",
     "Hint 2 (Analogy): A rule that works for robins and eagles can still get tricked by unusual cousins.",
     "Hint 3 (First Step): Ask what single feature ALL birds share that bats, bees, and drones do NOT have."
   ],
@@ -26,14 +26,14 @@
       "emoji": "🐦",
       "is_target": true,
       "traits": ["has_wings", "can_fly", "lays_eggs", "has_feathers", "has_beak"],
-      "note": "Classic songbird—almost any bird rule catches this one."
+      "note": "Classic songbird - almost any bird rule catches this one."
     },
     {
       "name": "Penguin",
       "emoji": "🐧",
       "is_target": true,
       "traits": ["has_wings", "lays_eggs", "has_feathers", "has_beak"],
-      "note": "EDGE CASE! Penguins are real birds, but they CANNOT fly—they swim!"
+      "note": "EDGE CASE! Penguins are real birds, but they CANNOT fly - they swim!"
     },
     {
       "name": "Bat",

@@ -211,7 +211,7 @@ def build_student_html(cfg: dict) -> str:
         warmup_label = "Context Brief:"
         anti_peek_text = "FOLD PAPER HERE BEFORE READING AI OUTPUT"
         step2_title = "AI OUTPUT UNDER AUDIT"
-        step2_tag = "Flawed — Or 100% Accurate?"
+        step2_tag = "Flawed, Or 100% Accurate?"
         page2_bench_label = "AUDIT WORKBENCH"
         step3_title = "AUDIT VERDICT &amp; EVIDENCE"
         step3_tag = "Cite Line # + Proof"
@@ -235,8 +235,8 @@ def build_student_html(cfg: dict) -> str:
         step1_tag = "Brain Before AI"
         warmup_label = "Warm-Up Clue:"
         anti_peek_text = "FOLD PAPER HERE (OR COVER BELOW) BEFORE READING AI OUTPUT"
-        step2_title = f"{escape(ai_char.upper())}&rsquo;S REPORT &mdash; TRUE OR TRICKY?"
-        step2_tag = "Could Have Bugs — Or 0 Bugs!"
+        step2_title = f"{escape(ai_char.upper())}&rsquo;S REPORT - TRUE OR TRICKY?"
+        step2_tag = "Could Have Bugs, Or 0 Bugs!"
         page2_bench_label = "DETECTIVE WORKBENCH"
         step3_title = "SPOT, FIX, OR VERIFY!"
         step3_tag = "Reconcile with Evidence"
@@ -753,7 +753,7 @@ def build_student_html(cfg: dict) -> str:
 <!-- PAGE 2 -->
 <div class="page">
   <div class="mini-header">
-    <div class="mini-header-title">{escape(case_code)}: {escape(title)} &mdash; {page2_bench_label}</div>
+    <div class="mini-header-title">{escape(case_code)}: {escape(title)} - {page2_bench_label}</div>
     <div class="mini-header-page">Page 2 of 2</div>
   </div>
 
@@ -808,7 +808,7 @@ def build_student_html(cfg: dict) -> str:
 
   <div class="hints-box">
     <div class="hints-flipped">
-      <div class="hints-title">FLIP PAPER TO PEEK! &mdash; 3-TIER DETECTIVE HINT LADDER (Try Your Own Brain First!)</div>
+      <div class="hints-title">FLIP PAPER TO PEEK! 3-TIER DETECTIVE HINT LADDER (Try Your Own Brain First!)</div>
       {hint_items_html}
     </div>
   </div>
@@ -874,7 +874,7 @@ def build_parent_key_html(cfg: dict, readability_report: dict) -> str:
             f'{UI_ICONS_SVG["shield_check"]}'
             '<div><strong>ZERO-ERROR WILDCARD (CALIBRATION CHECK):</strong> '
             f"Every line in {escape(ai_char)}&rsquo;s report is <strong>100% accurate</strong>! "
-            "Praise genuine checking&mdash;knowing when AI is right is just as important as catching bugs.</div>"
+            "Praise genuine checking, knowing when AI is right is just as important as catching bugs.</div>"
             "</div>"
         )
     else:
@@ -951,7 +951,7 @@ def build_parent_key_html(cfg: dict, readability_report: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Parent Answer Key — {escape(case_code)}</title>
+<title>Parent Answer Key - {escape(case_code)}</title>
 <style>
 {base_print_css("standard", accent)}
   .header {{

@@ -220,7 +220,7 @@ def build_player_html(cfg: dict, width: int, height: int, audio_rel: str, timeli
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{escape(title)} — Kinetic Video Player</title>
+<title>{escape(title)} - Kinetic Video Player</title>
 <style>
   * {{ box-sizing: border-box; }}
   html, body {{

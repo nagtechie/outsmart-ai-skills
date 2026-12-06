@@ -6,7 +6,7 @@
   "theme": "space",
   "series_characters": "Detective Vera & Bot-3PO",
   "motto": "Predict First. Trust, But Verify!",
-  "learning_objective": "Check every step of an AI math solution by solving it yourself first—and decide if Bot-3PO slipped up OR nailed it!",
+  "learning_objective": "Check every step of an AI math solution by solving it yourself first, and decide if Bot-3PO slipped up OR nailed it!",
   "standards": [
     "CCSS 4.NF.A.1",
     "CCSS 4.NF.B.4",
@@ -33,13 +33,13 @@
   "fool_me_next_prompt": "What math trick could fool me next time, and how will I double-check it?",
   "parent_defense_prompt": "60-Second Parent Defense: Walk an adult through Step 3 (why 2/8 = 1/4) and prove whether 10 liters is right!",
   "hints": [
-    "Hint 1 (Nudge): Double-check the shortcut in Line 3—if you cut a pizza into 8 slices and eat 2 slices, is that really 1/4 of the pizza?",
+    "Hint 1 (Nudge): Double-check the shortcut in Line 3 - if you cut a pizza into 8 slices and eat 2 slices, is that really 1/4 of the pizza?",
     "Hint 2 (Analogy): Work backward! Start with Bot-3PO's final answer (10) and add back Stage 1 and Stage 2. Do you land right back on 24?",
     "Hint 3 (First Step): Compute 2/8 of 24 the long way too: 24 divided by 8 is 3, and 3 times 2 is 6. Does that match Line 3?"
   ],
   "badge_label": "Myth Buster",
   "parent_coaching_tip": [
-    "Keep a neutral poker face! Kids often assume Bot-3PO MUST have a bug—let them prove for themselves that all 5 steps check out.",
+    "Keep a neutral poker face! Kids often assume Bot-3PO MUST have a bug - let them prove for themselves that all 5 steps check out.",
     "Ask them to draw a 24-unit bar model in the Step 1 dot-grid box before unfolding Page 1."
   ],
   "answer_key": {
@@ -48,14 +48,14 @@
     "verification_notes": [
       "Line 1: Total = 24 liters (Correct).",
       "Line 2: 1/3 of 24 = 8 liters (Correct).",
-      "Line 3: 2/8 simplifies to 1/4; 1/4 of 24 = 6 liters (Correct—this equivalent-fraction shortcut often makes kids pause and verify!).",
+      "Line 3: 2/8 simplifies to 1/4; 1/4 of 24 = 6 liters (Correct - this equivalent-fraction shortcut often makes kids pause and verify!).",
       "Line 4: 8 + 6 = 14 liters used (Correct).",
-      "Line 5: 24 - 14 = 10 liters remaining (Correct—and 10 + 8 + 6 = 24 checks out!)."
+      "Line 5: 24 - 14 = 10 liters remaining (Correct, and 10 + 8 + 6 = 24 checks out!)."
     ],
     "discussion_questions": [
       "Were you tempted to hunt for a fake mistake just because Bot-3PO usually makes errors? How did solving it yourself protect you?",
       "Why is checking 2/8 = 1/4 two different ways (simplifying AND computing 24 ÷ 8 × 2) such a strong detective habit?"
     ],
-    "screen_to_world_bonus": "Grab 24 coins, Legos, or beans! Split all 24 into 3 equal piles of 8 and slide 8 aside for Stage 1 (leaving 16). Since 2/8 of the full 24 is 6, slide 6 aside from the remaining 16—count what is left: 10!"
+    "screen_to_world_bonus": "Grab 24 coins, Legos, or beans! Split all 24 into 3 equal piles of 8 and slide 8 aside for Stage 1 (leaving 16). Since 2/8 of the full 24 is 6, slide 6 aside from the remaining 16 - count what is left: 10!"
   }
 }

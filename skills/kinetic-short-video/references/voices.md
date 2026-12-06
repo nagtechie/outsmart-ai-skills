@@ -11,7 +11,7 @@ Pass any alias via `--voice <alias>` or `"voice": "<alias>"` in your storyboard 
 - `female-warm` → `en-US-AvaNeural` (Warm, natural modern voice)
 - `female-friendly` → `en-US-JennyNeural` (Bright, approachable teacher vibe)
 - `female-calm` → `en-US-MichelleNeural` (Calm, clear explainer)
-- `kid` / `female-kid` → `en-US-AnaNeural` (Playful young child narrator — great for kids content!)
+- `kid` / `female-kid` → `en-US-AnaNeural` (Playful young child narrator - great for kids content!)
 - `female-uk` → `en-GB-SoniaNeural` (British English)
 - `female-uk-bright` → `en-GB-LibbyNeural` (Upbeat British English)
 - `female-in` → `en-IN-NeerjaExpressiveNeural` (Expressive Indian English)

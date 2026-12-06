@@ -30,7 +30,7 @@ SCENE_SPECS = [
     {
         "id": 1,
         "bg": "linear-gradient(160deg,#0c4a6e 0%,#090d1f 100%)",
-        "text": "One sync command installs all four skills straight into Antigravity and OpenCode, on cloud or local models.",
+        "text": "One sync command installs all four skills straight into Claude Code, Antigravity, and OpenCode, on cloud or local models.",
     },
     {
         "id": 2,

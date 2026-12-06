@@ -33,7 +33,7 @@ The MIT License grants rights to the **code and skill specifications in this rep
 Because this project serves children ages 6–14, privacy is an architectural requirement, not an afterthought:
 
 - **No telemetry or tracking:** The open-source generators, PDFs, and offline HTML5 mini-games make zero tracking calls and include zero third-party ad scripts.
-- **Local, pseudonymous profiles only:** `kids-growth-coach` stores only a **nickname** and **age band** (`6-8`, `9-11`, or `12-14`) in local JSON — never real names, birthdates, emails, school names, or photos.
+- **Local, pseudonymous profiles only:** `kids-growth-coach` stores only a **nickname** and **age band** (`6-8`, `9-11`, or `12-14`) in local JSON, never real names, birthdates, emails, school names, or photos.
 - **Transparent AI:** Every conversational persona (`kids-outsmart-sidekick`) explicitly identifies as a play-along AI character and never claims human friendship or asks for personal information.
 - **COPPA / FERPA readiness:** Any parent- or school-hosted deployment built on this toolkit must gate accounts behind adult/parental consent, avoid behavioral advertising, and never collect or sell student PII.
 

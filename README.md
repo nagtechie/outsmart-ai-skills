@@ -1,6 +1,6 @@
 # Outsmart AI Skills (`outsmart-ai-skills`)
 
-An open, cross-agent **AI Skills suite** following the open `SKILL.md` standard — works natively with **Claude Code**, **Antigravity**, **OpenCode**, **OpenAI Codex CLI**, **Cursor**, and any `SKILL.md`-compatible agent. Designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
+An open, cross-agent **AI Skills suite** following the open `SKILL.md` standard - works natively with **Claude Code**, **Antigravity**, **OpenCode**, **OpenAI Codex CLI**, **Cursor**, and any `SKILL.md`-compatible agent. Designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
 
 Instead of using AI as an answer machine, every skill flips the dynamic so children **predict first, catch flaws, teach confused bots, run real-world experiments, and outsmart statistical clichés**.
 
@@ -46,13 +46,13 @@ This links every skill in `skills/` and specialist agent in `agents/` into:
 - **Cursor (opt-in):** pass `--cursor` to also link `./.cursor/` and `~/.cursor/`
 
 Useful flags:
-- `./scripts/sync-skills.sh --status` — check symlink status across all targets
-- `./scripts/sync-skills.sh --claude` — sync only Claude Code (`.claude/` and `~/.claude/`)
-- `./scripts/sync-skills.sh --codex` — sync only Codex / universal `.agents/`
-- `./scripts/sync-skills.sh --antigravity` / `--opencode` — sync a single host
-- `./scripts/sync-skills.sh --project` / `--global` — limit to repo-local or user-global paths
-- `./scripts/sync-skills.sh --copy` — copy files instead of symlinking
-- `./scripts/sync-skills.sh --unlink` — cleanly remove symlinks managed by this repo
+- `./scripts/sync-skills.sh --status` - check symlink status across all targets
+- `./scripts/sync-skills.sh --claude` - sync only Claude Code (`.claude/` and `~/.claude/`)
+- `./scripts/sync-skills.sh --codex` - sync only Codex / universal `.agents/`
+- `./scripts/sync-skills.sh --antigravity` / `--opencode` - sync a single host
+- `./scripts/sync-skills.sh --project` / `--global` - limit to repo-local or user-global paths
+- `./scripts/sync-skills.sh --copy` - copy files instead of symlinking
+- `./scripts/sync-skills.sh --unlink` - cleanly remove symlinks managed by this repo
 
 ### 2. Run Everything Easily via `Makefile`
 
@@ -95,7 +95,7 @@ python3 -m unittest discover -s tests -v
 
 ## Contributing (Teachers, Parents & Developers)
 
-- **Teachers & Parents (No Coding Needed):** Share a classroom- or home-tested STEM/AI mystery using the **Submit a Case File Idea** form in the GitHub **Issues** tab — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+- **Teachers & Parents (No Coding Needed):** Share a classroom- or home-tested STEM/AI mystery using the **Submit a Case File Idea** form in the GitHub **Issues** tab - see [CONTRIBUTING.md](./CONTRIBUTING.md).
 - **Developers:** Add Case File JSON examples, interactive HTML5 labs, or readability/print improvements and validate locally with `python3 -m unittest discover -s tests -v`.
 
 ## Publishing the Interactive Showcase (GitHub Pages)

@@ -285,6 +285,26 @@ class TestKidsAISkillSuite(unittest.TestCase):
         self.assertIn("name: kids-review-council", council)
         self.assertIn("social-media-producer", council)
 
+    def test_no_em_dashes_or_workstation_hardware_mentions(self) -> None:
+        skip = {".git", ".agents", ".claude", ".cursor", "out", "output", "__pycache__"}
+        binary_exts = {".png", ".jpg", ".jpeg", ".pdf", ".mp3", ".mp4", ".webp", ".pyc", ".ico"}
+        em_dash_hits = []
+        hw_hits = []
+        for path in sorted(REPO_ROOT.rglob("*")):
+            if any(part in skip for part in path.parts) or not path.is_file():
+                continue
+            if path.suffix.lower() in binary_exts:
+                continue
+            if path.resolve() == Path(__file__).resolve():
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if "\u2014" in text or "&mdash;" in text:
+                em_dash_hits.append(str(path.relative_to(REPO_ROOT)))
+            if "gb10" in text.lower():
+                hw_hits.append(str(path.relative_to(REPO_ROOT)))
+        self.assertEqual(em_dash_hits, [], f"Em-dashes found in: {em_dash_hits}")
+        self.assertEqual(hw_hits, [], f"Workstation hardware mentions found in: {hw_hits}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -47,5 +47,5 @@ All three agents include `name`, `description`, and `mode: all` frontmatter and 
 - **OpenCode:** Mention **`@kids-teacher-po`**, **`@kids-ux-designer`**, or **`@social-media-producer`** directly in chat (or switch to them via Tab).
 
 ## Grounding & Verification Rules
-- **Inspect real files and real rendered PNGs** (`docs/assets/preview_*.png`, `skills/*/SKILL.md`, `shared/design_tokens.py`, `skills/*/scripts/*.py`)—never produce generic advice without citing exact file paths and lines.
-- **Do NOT modify skills during a review turn** unless the user explicitly asks to apply the changes—present the prioritized findings first so the user stays in control.
+- **Inspect real files and real rendered PNGs** (`docs/assets/preview_*.png`, `skills/*/SKILL.md`, `shared/design_tokens.py`, `skills/*/scripts/*.py`), never produce generic advice without citing exact file paths and lines.
+- **Do NOT modify skills during a review turn** unless the user explicitly asks to apply the changes - present the prioritized findings first so the user stays in control.

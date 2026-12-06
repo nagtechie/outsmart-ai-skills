@@ -377,7 +377,7 @@ def build_growth_map_html(profile: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Growth Map — {escape(nickname)}</title>
+<title>Growth Map - {escape(nickname)}</title>
 <style>
 {base_print_css(grade_style, accent)}
   .header {{

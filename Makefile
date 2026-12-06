@@ -42,7 +42,7 @@ SERVE_LOG    := /tmp/outsmart-ai-skills-http.log
 
 help: ## Show all available commands and configurable variables
 	@echo ""
-	@echo "Kids AI Skill Suite — Makefile Targets"
+	@echo "Kids AI Skill Suite - Makefile Targets"
 	@echo "======================================"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
@@ -87,13 +87,13 @@ voices-presets: ## Print curated male/female/kid/accent voice presets offline
 	$(UV_TTS) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
 		--list-voices --presets-only
 
-audition: ## Fast ~3s voiceover audition (no MP4 encode) — e.g. `make audition VOICE=male`
+audition: ## Fast ~3s voiceover audition (no MP4 encode) - e.g. `make audition VOICE=male`
 	$(UV_VIDEO) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
 		--config $(VIDEO_CONFIG) \
 		--voice $(VOICE) --rate "$(RATE)" --pitch "$(PITCH)" \
 		--audio-only --output $(VIDEO_OUT)
 
-video: ## Render 30fps kinetic MP4 + interactive player — override VOICE, RATE, ASPECT, VIDEO_CONFIG, VIDEO_OUT
+video: ## Render 30fps kinetic MP4 + interactive player - override VOICE, RATE, ASPECT, VIDEO_CONFIG, VIDEO_OUT
 	$(UV_VIDEO) $(PYTHON) skills/kinetic-short-video/scripts/generate_video.py \
 		--config $(VIDEO_CONFIG) \
 		--voice $(VOICE) --rate "$(RATE)" --pitch "$(PITCH)" \
@@ -141,7 +141,7 @@ growth-map: ## Render 1-page printable Growth Map & Trophy Wall PDF
 demo-all: casefile casefile-wildcard lab growth-init growth-map ## Generate all sample PDFs and interactive HTML demos into output/
 	@echo "All sample printables and interactive HTML demos generated in output/."
 
-# ---- Local / LAN HTTP Showcase Server (http://promaxgb10-7010.local:18400) ----
+# ---- Local / LAN HTTP Showcase Server (http://<host>.local:18400) ----
 
 serve: ## Serve docs/ and output/ over LAN HTTP in foreground (PORT=18400)
 	$(PYTHON) scripts/serve_docs.py --host $(HOST) --port $(PORT)

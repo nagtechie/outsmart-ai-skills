@@ -572,7 +572,7 @@ def build_game_html(cfg: dict) -> str:
   <div id="trophyRoot" class="hidden">
     <div class="trophy-card">
       <div>{trophy_svg}</div>
-      <h2 style="margin:6px 0;color:var(--primary-dark);">I STUMPED THE AI! &mdash; TROPHY CARD</h2>
+      <h2 style="margin:6px 0;color:var(--primary-dark);">I STUMPED THE AI! TROPHY CARD</h2>
       <p id="trophySummary" style="font-weight:700;margin:6px 0 12px;"></p>
       <div style="text-align:left;background:#ffffff;border:1.5px solid #334155;border-radius:10px;padding:12px;">
         <strong>What clever trick could fool me next time, and how will I catch it?</strong>
@@ -674,14 +674,14 @@ function wirePredictLock(choices, onUnlocked) {{
   lockBtn.onclick = () => {{
     if (hasChoices) {{
       if (!selectedChoice) {{
-        showNudge("predictNudge", "Tap one of the prediction choices first — your brain goes first!");
+        showNudge("predictNudge", "Tap one of the prediction choices first - your brain goes first!");
         return;
       }}
       document.querySelectorAll("#predictChoices .predict-choice-btn").forEach(b => b.disabled = true);
     }} else {{
       const inp = document.getElementById("predInput");
       if (!inp || inp.value.trim().length < 3) {{
-        showNudge("predictNudge", "Write at least a few words for your prediction first — your brain goes first!");
+        showNudge("predictNudge", "Write at least a few words for your prediction first - your brain goes first!");
         return;
       }}
       inp.disabled = true;
@@ -901,7 +901,7 @@ function renderClassifier() {{
       document.getElementById("finishClassBtn").classList.remove("hidden");
     }} else {{
       summary.className = "feedback warn";
-      summary.innerHTML = `${{ICONS.warning_triangle}} Score: ${{correct}}/${{items.length}} &mdash; Edge cases broke your rule! Tweak your checkboxes and test again!`;
+      summary.innerHTML = `${{ICONS.warning_triangle}} Score: ${{correct}}/${{items.length}} - Edge cases broke your rule! Tweak your checkboxes and test again!`;
     }}
   }};
 
@@ -935,12 +935,12 @@ function renderSpotBug() {{
     </div>
     <div class="card locked-panel" id="arenaCard" inert>
       ${{renderLockBannerHtml()}}
-      <span class="step-tag">Step 2: Tap Any Buggy Lines &mdash; OR Call a Zero-Error Wildcard!</span>
+      <span class="step-tag">Step 2: Tap Any Buggy Lines, OR Call a Zero-Error Wildcard!</span>
       <div id="linesBox" style="margin-top:10px;"></div>
       <div class="inline-nudge hidden" id="bugNudge" role="status" aria-live="polite"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button type="button" class="btn" id="submitBugsBtn">Submit Flagged Lines</button>
-        <button type="button" class="btn green" id="wildcardBtn">${{ICONS.shield_check}} No Bugs &mdash; Zero-Error Wildcard!</button>
+        <button type="button" class="btn green" id="wildcardBtn">${{ICONS.shield_check}} No Bugs - Zero-Error Wildcard!</button>
       </div>
       <div id="bugFeedback"></div>
       ${{renderHintsHtml(r.hints)}}
@@ -979,7 +979,7 @@ function renderSpotBug() {{
     if (roundSolved) return;
     clearNudge("bugNudge");
     if (!calledWildcard && flagged.size === 0) {{
-      showNudge("bugNudge", "Tap at least one suspect line first, or click 'No Bugs — Zero-Error Wildcard!' if every line is true!");
+      showNudge("bugNudge", "Tap at least one suspect line first, or click 'No Bugs - Zero-Error Wildcard!' if every line is true!");
       return;
     }}
     const fb = document.getElementById("bugFeedback");
@@ -1027,7 +1027,7 @@ function renderFermi() {{
       <span class="step-tag amber">Step 1: Build Your Own Fermi Tree (No AI Allowed Yet!)</span>
       <h3 style="margin:4px 0 8px;">${{esc(CFG.question || "Fermi Wild Guess Challenge")}}</h3>
       ${{inputsHtml}}
-      <div id="liveEst" style="font-weight:800;color:var(--primary-dark);margin-top:6px;">Your Live Estimate: &mdash;</div>
+      <div id="liveEst" style="font-weight:800;color:var(--primary-dark);margin-top:6px;">Your Live Estimate: --</div>
       <div class="inline-nudge hidden" id="fermiNudge" role="status" aria-live="polite"></div>
       <button type="button" class="btn amber" id="lockFermiBtn">Lock In My Wild Guess &amp; Compare With Bot-3PO</button>
       ${{renderHintsHtml(CFG.hints)}}
@@ -1066,7 +1066,7 @@ function renderFermi() {{
       const est = computeUserEstimate();
       document.getElementById("liveEst").textContent = est !== null
         ? `Your Live Estimate: ~${{est.toLocaleString()}}`
-        : "Your Live Estimate: —";
+        : "Your Live Estimate: --";
     }};
   }});
 
@@ -1076,7 +1076,7 @@ function renderFermi() {{
     if (fermiScored) return;
     const userEst = computeUserEstimate();
     if (userEst === null) {{
-      showNudge("fermiNudge", "Fill in every step with a positive number first — your brain goes first!");
+      showNudge("fermiNudge", "Fill in every step with a positive number first - your brain goes first!");
       return;
     }}
     clearNudge("fermiNudge");
@@ -1178,7 +1178,7 @@ def build_reality_lab_pdf_html(cfg: dict) -> str:
         takeaway_html = f"""
   <div class="takeaway-strip">
     <div class="takeaway-inner">
-      <div class="takeaway-title">FLIP TO CHECK &mdash; PARENT / SCIENTIST TAKEAWAY</div>
+      <div class="takeaway-title">FLIP TO CHECK - PARENT / SCIENTIST TAKEAWAY</div>
       <div class="takeaway-body">{escape(takeaway_text)}</div>
     </div>
   </div>"""
@@ -1301,7 +1301,7 @@ def build_reality_lab_pdf_html(cfg: dict) -> str:
       {badge_svg}
       <div>
         <h1 class="title">{escape(lab.get("title", "SCREEN-TO-WORLD REALITY LAB"))}</h1>
-        <p class="subtitle">AI Has No Hands &mdash; Test Bot-3PO in Real Life! <span class="nowrap">&bull; Ages {escape(age_band)}</span></p>
+        <p class="subtitle">AI Has No Hands - Test Bot-3PO in Real Life! <span class="nowrap">&bull; Ages {escape(age_band)}</span></p>
       </div>
     </div>
     <div class="header-meta">
