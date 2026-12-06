@@ -41,9 +41,12 @@ SERVE_LOG    := /tmp/outsmart-ai-skills-http.log
         demo-all serve serve-bg serve-stop serve-status clean
 
 help: ## Show all available commands and configurable variables
-	@echo ""
-	@echo "Kids AI Skill Suite - Makefile Targets"
-	@echo "======================================"
+	@printf "\n"
+	@printf "\033[36m╭────────────────────────────────────────────╮\033[0m\n"
+	@printf "\033[36m│\033[0m  \033[1;35m[o_o]\033[0m  \033[1;36mO U T S M A R T\033[0m   \033[1;33mA I\033[0m  \033[2m(Ages 6-14)\033[0m \033[36m│\033[0m\n"
+	@printf "\033[36m│\033[0m  \033[1;35m/| |\\\\\033[0m  \033[33mPredict First. Trust, But Verify!\033[0m  \033[36m│\033[0m\n"
+	@printf "\033[36m╰────────────────────────────────────────────╯\033[0m\n"
+	@printf "\n"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 	@echo ""
