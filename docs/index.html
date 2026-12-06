@@ -155,6 +155,44 @@
     width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #475569;
     background: #0f172a; color: #ffffff; font-size: 0.92rem; margin-top: 6px;
   }
+
+  /* Free Weekend Starter Pack Gallery */
+  .starter-section {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid #334155;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 24px;
+  }
+  .starter-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .sample-subhead {
+    font-size: 0.86rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    color: #94a3b8; margin: 18px 0 10px;
+  }
+  .sample-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+  }
+  .sample-card {
+    background: #1e293b; border: 1.5px solid #334155; border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .sample-card.hidden-card { display: none; }
+  .sample-card h4 { margin: 4px 0 2px; font-size: 0.98rem; color: #f8fafc; }
+  .sample-card p { margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.42; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .age-chip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+  }
+  .age-68 { background: rgba(45, 212, 191, 0.16); border: 1px solid rgba(45, 212, 191, 0.5); color: #99f6e4; }
+  .age-911 { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
+  .age-1214 { background: rgba(167, 139, 250, 0.18); border: 1px solid rgba(167, 139, 250, 0.55); color: #ddd6fe; }
+  .chip-wild { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a; }
+  .chip-mode { background: rgba(148, 163, 184, 0.14); border: 1px solid #475569; color: #e2e8f0; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -171,9 +209,9 @@
         printable <em>Predict-First</em> Case Files, confused alien sidekicks, offline HTML5 mini-games, and spaced error re-injection.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener">Download Free Sample PDF</a>
+        <a class="btn btn-primary" href="#starter-pack">Browse Free PDFs &amp; Games ↓</a>
         <a class="btn btn-amber" href="demo-yes-bot.html">Play Trap-the-Yes-Bot Game</a>
-        <a class="btn btn-ghost" href="#quickstart">2-Minute Setup Guide ↓</a>
+        <a class="btn btn-ghost" href="#quickstart">2-Minute Local Setup ↓</a>
       </div>
     </div>
     <div style="background:#0f172a;border:1.5px solid #334155;border-radius:14px;padding:16px;">
@@ -187,6 +225,217 @@ cd outsmart-ai-skills
       <div class="muted" style="font-size:0.84rem;">
         Syncs all skills &amp; specialist agents into <code>.agents/</code>, <code>.claude/</code> (Claude Code),
         <code>~/.gemini/config/</code> (Antigravity), and <code>~/.config/opencode/</code> (OpenCode). Add <code>--cursor</code> for Cursor.
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE WEEKEND STARTER PACK GALLERY -->
+  <section class="starter-section" id="starter-pack">
+    <div class="starter-head">
+      <div>
+        <span class="pill" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.5);color:#bae6fd;">Zero Install · Try Tonight With Your Kids</span>
+        <h2 style="margin:8px 0 4px;font-size:1.45rem;">Free Weekend Starter Pack (6 Printable Case Files + 5 Browser Games)</h2>
+        <p class="muted" style="margin:0;">Filter by your child's age to download print-ready 2-page PDFs (with matching 1-page Parent Keys) or launch all 4 interactive game modes right in your browser.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Filter starter pack by age band" style="flex-wrap:wrap;">
+        <button class="active" onclick="filterStarterAge('all', this)">All Ages</button>
+        <button onclick="filterStarterAge('6-8', this)">Ages 6–8</button>
+        <button onclick="filterStarterAge('9-11', this)">Ages 9–11</button>
+        <button onclick="filterStarterAge('12-14', this)">Ages 12–14</button>
+      </div>
+    </div>
+
+    <div class="sample-subhead">Printable Case Files (2-Page US Letter Worksheet + 1-Page Parent Key)</div>
+    <div class="sample-grid" id="pdfGrid">
+      <div class="sample-card" data-age="6-8">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-68">Ages 6–8 · Primary Lines</span>
+            <span class="age-chip chip-mode">Technology</span>
+          </div>
+          <h4>The Pancake Egg Bug</h4>
+          <p>Bot-3PO writes a breakfast recipe with missing steps. Kids predict first and debug the overly literal robot.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Ages6-8_Pancake_Egg_Bug_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="6-8">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-68">Ages 6–8 · Primary Lines</span>
+            <span class="age-chip chip-mode">Communication</span>
+          </div>
+          <h4>The Yes-Bot Puppy Trap</h4>
+          <p>Shows younger kids how pushy, begging questions trick a people-pleasing AI into giving unsafe pet advice.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Ages6-8_YesBot_Puppy_Trap_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="9-11">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-911">Ages 9–11 · Standard</span>
+            <span class="age-chip chip-mode">Science</span>
+          </div>
+          <h4>The Deep-Sea Glow Mystery</h4>
+          <p>Spot two subtle biology errors hidden inside Bot-3PO's confident report on glowing midnight-zone creatures.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Case01_Ocean_Mystery.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Case01_Ocean_Mystery_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="9-11">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-911">Ages 9–11 · Standard</span>
+            <span class="age-chip chip-wild">Zero-Error Wildcard</span>
+          </div>
+          <h4>The Rocket Fuel Fraction Check</h4>
+          <p>Calibration twist: Bot-3PO's math is actually accurate (not spoiled on the kid sheet!), teaching honest verification.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Ages9-11_Rocket_Fuel_Wildcard_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="12-14">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-1214">Ages 12–14 · Lab Journal</span>
+            <span class="age-chip chip-mode">Systems &amp; Data</span>
+          </div>
+          <h4>The 6:30 A.M. School Start Audit</h4>
+          <p>Audit an AI-generated school schedule summary for selection bias, missing context, and cherry-picked statistics.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Ages12-14_School_Start_Audit.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Ages12-14_School_Start_Audit_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="12-14">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-1214">Ages 12–14 · Lab Journal</span>
+            <span class="age-chip chip-mode">Media Literacy</span>
+          </div>
+          <h4>The Fake Quote &amp; Flattering Bot</h4>
+          <p>Investigate fabricated citations and sycophantic persuasion tricks using structured source-verification rules.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="samples/Ages12-14_Fake_Quote_Bot.pdf" target="_blank" rel="noopener">Worksheet PDF (2p)</a>
+          <a class="btn btn-ghost btn-sm" href="samples/Ages12-14_Fake_Quote_Bot_ParentKey.pdf" target="_blank" rel="noopener">Parent Key (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="all">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip chip-wild">All Ages · 5-Min Kitchen Lab</span>
+            <span class="age-chip chip-mode">Reality Check</span>
+          </div>
+          <h4>Screen-to-World: Floating Egg Lab</h4>
+          <p>1-page kitchen experiment where kids test Bot-3PO's density prediction with tap water, salt, and an egg.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="samples/RealityLab_Floating_Egg.pdf" target="_blank" rel="noopener">Download Reality Lab (1p)</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="all">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip chip-wild">All Ages · Fridge Poster</span>
+            <span class="age-chip chip-mode">Zero-PII Tracker</span>
+          </div>
+          <h4>Detective Growth Map &amp; Trophy Wall</h4>
+          <p>1-page printable rank tracker from Bug Hunter to Bot Boss with space for favorite "I Stumped the AI!" catches.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="samples/GrowthMap_Trophy_Wall.pdf" target="_blank" rel="noopener">Download Growth Map (1p)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-subhead">Playable Browser Mini-Games (All 4 Modes · Offline Single-File HTML5)</div>
+    <div class="sample-grid" id="gamesGrid">
+      <div class="sample-card" data-age="9-11">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip chip-wild">Trap the Yes-Bot</span>
+            <span class="age-chip age-911">Ages 9–11</span>
+          </div>
+          <h4>Ocean Myths Sycophancy Lab</h4>
+          <p>Test how pushy vs. neutral prompts change whether an AI flatters you about sharks, blue whales, and ancient trees.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="demo-yes-bot.html">Play Game →</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="6-8,9-11">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip chip-wild">Trap the Yes-Bot</span>
+            <span class="age-chip age-68">Ages 6–11</span>
+          </div>
+          <h4>Dinosaur Edition Sycophancy Lab</h4>
+          <p>Catch a polite bot agreeing with silly T. rex and Triceratops myths, then rewrite the question to unlock truth.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="games/yes-bot-dinosaurs.html">Play Game →</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="6-8,9-11,12-14">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-68">Trick the Classifier</span>
+            <span class="age-chip chip-mode">ML Edge Cases</span>
+          </div>
+          <h4>Trick the Animal Classifier!</h4>
+          <p>See why rule-based &amp; ML classifiers get fooled by penguins, bats, and whales when features don't tell the whole story.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="games/trick-classifier-animals.html">Play Game →</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="9-11,12-14">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-1214">Spot the Bug Arena</span>
+            <span class="age-chip chip-mode">Line-by-Line Audit</span>
+          </div>
+          <h4>Space Station Mission Audit</h4>
+          <p>Flag hidden science bugs inside an AI space-station briefing (including a zero-error calibration check!).</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="games/spot-the-bug-space.html">Play Game →</a>
+        </div>
+      </div>
+
+      <div class="sample-card" data-age="9-11,12-14">
+        <div>
+          <div class="badge-row">
+            <span class="age-chip age-911">Fermi Wild-Guess Duel</span>
+            <span class="age-chip chip-mode">Estimation</span>
+          </div>
+          <h4>School Pizza Party Estimation Duel</h4>
+          <p>Break down a wild estimation puzzle step-by-step and challenge an overconfident bot's order-of-magnitude blunder.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="games/fermi-duel-pizza.html">Play Game →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -568,6 +817,18 @@ function showMiniBot(isNeutral) {
       <span class="tag-ok">✓ You beat sycophancy! Open the full 3-round game above to test Blue Whales &amp; Sharks-vs-Trees.</span>
     </div>`;
   }
+}
+
+function filterStarterAge(band, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  document.querySelectorAll("#starter-pack .sample-card").forEach(card => {
+    const ages = (card.getAttribute("data-age") || "all").split(",");
+    const show = band === "all" || ages.includes("all") || ages.includes(band);
+    card.classList.toggle("hidden-card", !show);
+  });
 }
 
 setHost("claude");

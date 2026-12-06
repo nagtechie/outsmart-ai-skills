@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spot the Bug: Space Station Mission</title>
+<style>
+
+  :root {
+    --primary: #0369a1;
+    --primary-dark: #0c4a6e;
+    --bg-soft: #e0f2fe;
+    --border-accent: #7dd3fc;
+    --card-radius: 10px;
+    --pill-radius: 999px;
+    --touch-min: 48px;
+    --body-lh: 1.42;
+    --body-tracking: 0;
+    --ink: #0f172a;
+    --muted: #475569;
+  }
+
+  :root {
+    --primary-bg: var(--bg-soft);
+    --primary-border: var(--border-accent);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif;
+    background: #f8fafc;
+    color: var(--ink);
+    margin: 0;
+    padding: 20px 14px 48px;
+    line-height: var(--body-lh);
+    letter-spacing: var(--body-tracking);
+  }
+  .ui-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .trophy-hero-icon {
+    width: 48px;
+    height: 48px;
+    vertical-align: middle;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--primary-bg);
+    border: 2.5px solid var(--primary);
+    border-radius: var(--card-radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .hero-left { display: flex; align-items: center; gap: 14px; }
+  .theme-badge { width: 54px; height: 54px; flex-shrink: 0; }
+  .hero h1 { margin: 0; font-size: 1.45rem; color: var(--primary-dark); }
+  .hero-sub { margin: 4px 0 0; font-size: 0.92rem; color: var(--primary); font-weight: 700; }
+  .score-pill {
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: var(--card-radius);
+    padding: 8px 14px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--primary-dark);
+    min-width: 118px;
+  }
+  .motto {
+    background: #fffbeb;
+    border: 2px dashed #d97706;
+    border-radius: var(--card-radius);
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: #92400e;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--card-radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card.predict-card {
+    background: #fffdf4;
+    border-color: #f59e0b;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: var(--pill-radius);
+    margin-bottom: 8px;
+  }
+  .step-tag.amber { background: #b45309; }
+  .step-tag.green { background: #15803d; }
+  textarea, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-top: 6px;
+    min-height: var(--touch-min);
+  }
+  button:focus-visible,
+  .btn:focus-visible,
+  .choice-card:focus-visible,
+  .bug-line:focus-visible,
+  .rule-chip:focus-visible,
+  .predict-choice-btn:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: var(--touch-min);
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn.secondary { background: #475569; }
+  .btn.amber { background: #b45309; }
+  .btn.green { background: #15803d; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  #hintBtn {
+    min-height: var(--touch-min);
+    margin-top: 0;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+  .locked-panel {
+    opacity: 0.52;
+    user-select: none;
+    border-style: dashed;
+    border-color: #64748b;
+  }
+  .lock-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1.8px dashed #475569;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: #1e293b;
+    font-size: 0.92rem;
+  }
+  .inline-nudge {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: #fef3c7;
+    border: 1.8px solid #d97706;
+    color: #78350f;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .predict-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .predict-choice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-min);
+    padding: 10px 16px;
+    border: 2px solid #94a3b8;
+    border-radius: var(--pill-radius);
+    background: #ffffff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .predict-choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  .predict-choice-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+    box-shadow: 0 0 0 2px var(--primary-border);
+  }
+  .predict-choice-btn:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+  .hint-box {
+    margin-top: 12px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+  .option-grid { display: grid; gap: 12px; margin-top: 12px; }
+  .choice-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.98rem;
+    color: var(--ink);
+    min-height: var(--touch-min);
+    border: 2px solid #cbd5e1;
+    border-radius: var(--card-radius);
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #ffffff;
+  }
+  .choice-card:hover { border-color: var(--primary); background: #f8fafc; }
+  .choice-card.selected { border-color: var(--primary); background: var(--primary-bg); }
+  .prompt-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--primary-dark);
+    background: var(--primary-bg);
+    border: 1.5px solid var(--primary-border);
+    border-radius: var(--pill-radius);
+    padding: 2px 10px;
+    margin-bottom: 5px;
+  }
+  .bot-bubble {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .bot-yes { background: #fef3c7; border-left: 4px solid #d97706; }
+  .bot-truth { background: #dcfce7; border-left: 4px solid #15803d; }
+  .reveal-label-pill {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: var(--pill-radius);
+    background: #ffffff;
+    border: 1.5px solid currentColor;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .feedback.good { background: #dcfce7; color: #14532d; border: 1.5px solid #22c55e; }
+  .feedback.warn { background: #ffedd5; color: #7c2d12; border: 1.5px solid #fb923c; }
+  .rule-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--touch-min);
+    padding: 8px 15px;
+    margin: 5px 6px 5px 0;
+    border-radius: var(--pill-radius);
+    border: 2px solid #94a3b8;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rule-chip.active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .item-tile {
+    border: 2px solid #cbd5e1;
+    border-radius: var(--card-radius);
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .item-tile.pass { border-color: #15803d; background: #f0fdf4; }
+  .item-tile.fail { border-color: #b91c1c; background: #fef2f2; }
+  .bug-line {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--ink);
+    background: #ffffff;
+    min-height: var(--touch-min);
+    padding: 11px 13px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bug-line:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .bug-line-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+  }
+  .flag-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--pill-radius);
+    background: #7f1d1d;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bug-line.flagged {
+    border-color: #b91c1c;
+    border-left: 6px solid #7f1d1d;
+    border-style: dashed;
+    border-left-style: solid;
+    background: #fef2f2;
+  }
+  .bug-line.flagged .flag-pill {
+    display: inline-flex;
+  }
+  .op-pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: var(--pill-radius);
+    background: var(--primary-bg);
+    border: 1.5px solid var(--primary-border);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-right: 6px;
+  }
+  .trophy-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #ede9fe 100%);
+    border: 3px solid var(--primary);
+    border-radius: var(--card-radius);
+    padding: 20px;
+    text-align: center;
+  }
+  .print-reflection {
+    display: none;
+    margin-top: 8px;
+    min-height: 44px;
+    border-bottom: 1.5px solid #334155;
+    padding: 4px 2px;
+    white-space: pre-wrap;
+    color: #0f172a;
+  }
+  .hidden { display: none !important; }
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding: 0.25in !important;
+    }
+    .no-print,
+    button,
+    .btn,
+    .motto,
+    .hero {
+      display: none !important;
+    }
+    .trophy-card {
+      background: #ffffff !important;
+      border: 2.5px solid #0f172a !important;
+      box-shadow: none !important;
+      color: #0f172a !important;
+      page-break-inside: avoid;
+    }
+    .trophy-card h2 {
+      color: #0f172a !important;
+    }
+    #foolMeBox {
+      display: none !important;
+    }
+    .print-reflection {
+      display: block !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="no-print" aria-label="Back navigation" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:0.88rem;font-weight:700;">
+    <a href="../index.html#starter-pack" style="color:#0369a1;text-decoration:none;">&larr; Back to Outsmart AI Skills</a>
+    <a href="https://github.com/nagtechie/outsmart-ai-skills" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">GitHub Repo &nearr;</a>
+  </nav>
+  <div class="hero">
+    <div class="hero-left">
+      <svg class="theme-badge" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#1e1b4b"/>
+      <circle cx="16" cy="20" r="1.6" fill="#fde047"/>
+      <circle cx="48" cy="18" r="1.9" fill="#fde047"/>
+      <circle cx="49" cy="44" r="1.3" fill="#ffffff"/>
+      <path d="M32,12 C39,19 41,29 40,40 L24,40 C23,29 25,19 32,12 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+      <path d="M32,12 C35.5,15.5 37.5,19 38.5,23 L25.5,23 C26.5,19 28.5,15.5 32,12 Z" fill="#ef4444"/>
+      <polygon points="24,33 17,42 24,41" fill="#ef4444"/>
+      <polygon points="40,33 47,42 40,41" fill="#ef4444"/>
+      <circle cx="32" cy="30" r="4.5" fill="#38bdf8" stroke="#1e3a8a" stroke-width="1.6"/>
+      <path d="M27,41 L32,52 L37,41 Z" fill="#f97316"/>
+    </svg>
+      <div>
+        <h1>Spot the Bug: Space Station Mission</h1>
+        <p class="hero-sub">SCIENCE &bull; Ages 9-11 &bull; Mode: Spot The Bug</p>
+      </div>
+    </div>
+    <div class="score-pill">
+      <div style="font-size:0.74rem;text-transform:uppercase;color:#64748b;">Brain Score</div>
+      <div id="scoreVal" style="font-size:1.35rem;">0</div>
+    </div>
+  </div>
+
+  <div class="motto no-print">
+    <span>Motto: &ldquo;Predict First. Trust, But Verify!&rdquo;</span>
+    <span>1. Predict &rarr; 2. Reveal &rarr; 3. Outsmart!</span>
+  </div>
+
+  <div class="card no-print">
+    <p style="margin:0;">Bot-3PO wrote three short reports about life on the International Space Station. Read each report carefully, tap any false lines, or call a Zero-Error Wildcard when every line is true!</p>
+  </div>
+
+  <div id="gameRoot"></div>
+
+  <div id="trophyRoot" class="hidden">
+    <div class="trophy-card">
+      <div><svg class="ui-icon trophy-hero-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" fill="#fde047" stroke="#78350f" stroke-width="1.8"/>
+      <path d="M7 6H4.2C4.2 9.2 5.4 10.8 7 11" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M17 6H19.8C19.8 9.2 18.6 10.8 17 11" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="12" y1="15" x2="12" y2="19" stroke="#78350f" stroke-width="2"/>
+      <rect x="7.5" y="19" width="9" height="2.4" rx="1" fill="#78350f"/>
+    </svg></div>
+      <h2 style="margin:6px 0;color:var(--primary-dark);">I STUMPED THE AI! TROPHY CARD</h2>
+      <p id="trophySummary" style="font-weight:700;margin:6px 0 12px;"></p>
+      <div style="text-align:left;background:#ffffff;border:1.5px solid #334155;border-radius:10px;padding:12px;">
+        <strong>What clever trick could fool me next time, and how will I catch it?</strong>
+        <textarea id="foolMeBox" rows="2" placeholder="Write your detective rule for next time..."></textarea>
+        <div id="printReflection" class="print-reflection"></div>
+      </div>
+      <div class="no-print" style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn green" onclick="window.print()">Print My Trophy Card</button>
+        <button type="button" class="btn secondary" onclick="location.reload()">Play Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CFG = {"game_mode": "spot_the_bug", "title": "Spot the Bug: Space Station Mission", "age_band": "9-11", "subject": "science", "theme": "space", "motto": "Predict First. Trust, But Verify!", "intro": "Bot-3PO wrote three short reports about life on the International Space Station. Read each report carefully, tap any false lines, or call a Zero-Error Wildcard when every line is true!", "rounds": [{"topic": "Round 1: Floating and Air in Orbit", "predict_question": "Before reading Bot-3PO, why do astronauts float inside the Space Station?", "ai_lines": ["The Space Station orbits about 250 miles above Earth.", "Astronauts float because Earth has zero gravity at that height.", "Crew members breathe air made by splitting water into oxygen.", "Sleeping bags clip to the walls so astronauts do not drift away."], "bug_lines": [1], "hints": ["Hint 1 (Nudge): Check the line that explains why astronauts float.", "Hint 2 (Analogy): If Earth had no gravity up there, the station would fly off into deep space instead of going in a circle.", "Hint 3 (First Step): Compare Line 2 with what keeps the station falling around Earth in orbit."], "explanation": "Line 2 is the bug! Earth still pulls on the Space Station with almost 90% of surface gravity. Astronauts float because they and the station are falling around Earth together in free fall."}, {"topic": "Round 2: Sunrises and Orbit Speed", "predict_question": "Before reading Bot-3PO, how many sunrises do astronauts see in one Earth day?", "ai_lines": ["The Space Station zooms around Earth at about 17,500 miles per hour.", "One full trip around our planet takes about 90 minutes.", "Because the station is high in space, crew members see only one sunrise each week.", "Solar panels turn sunlight into power for the station labs."], "bug_lines": [2], "hints": ["Hint 1 (Nudge): Look closely at the two lines that talk about time and sunrises.", "Hint 2 (Analogy): If a merry-go-round spins once every 90 minutes, you pass the sunny side many times in one day.", "Hint 3 (First Step): Check how many 90-minute trips fit inside a 24-hour day."], "explanation": "Line 3 is the bug! One orbit takes 90 minutes, so astronauts circle Earth about 16 times every 24 hours and see around 16 sunrises each day."}, {"topic": "Round 3: Weird Space Station Facts", "predict_question": "Before reading Bot-3PO, do you think astronauts get taller or shorter while living in space?", "ai_lines": ["Astronauts can grow up to two inches taller in space while their spines stretch out.", "Loose drops of water in the cabin form floating round balls.", "The station filters and recycles water from sweat and breath to drink again.", "Crew members strap down on exercise machines for about two hours each day."], "bug_lines": [], "hints": ["Hint 1 (Nudge): Do not assume a fact is false just because it sounds gross or strange.", "Hint 2 (Analogy): On Earth, gravity presses your backbone together all day long like a squished spring.", "Hint 3 (First Step): Test every line against real space physics before deciding whether any line is wrong."], "explanation": "Zero-Error Wildcard! Every single line is 100% true. Without gravity compressing their spines, astronauts really do stretch taller, water forms spheres, and recycled water is cleaned to be purer than tap water."}], "reality_lab": {"title": "Screen-to-World Lab: Can You Feel Free-Fall Gravity?", "age_band": "9-11", "bot_prediction": "Bot-3PO predicts: 'A cup of water with a small hole at the bottom will STILL spray water out while you drop it into a sink or bucket!'", "materials": ["1 paper cup with a tiny hole poked near the bottom edge", "Tap water and a large bucket, tub, or outdoor grass patch", "A towel to dry up splashes"], "safety_note": "Test over a tub, sink, or outdoors with an adult so floors stay dry and safe.", "predict_prompt": "STOP before testing! Will water keep pouring out of the hole while the cup falls, or will the stream stop mid-air? Why?", "trials": ["Trial 1: Hold cup still above the bucket and uncover the hole", "Trial 2: Cover hole, refill cup, and drop it straight down", "Trial 3: Repeat drop and watch the hole closely in mid-air"], "science_takeaway": "While the cup falls, both the cup and the water inside fall at the same rate, so the stream stops! That is free fall - the same reason astronauts float inside the Space Station."}};
+const ICONS = {"robot_mini": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <line x1=\"12\" y1=\"2.5\" x2=\"12\" y2=\"6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <circle cx=\"12\" cy=\"2.5\" r=\"1.4\" fill=\"currentColor\"/>\n      <rect x=\"4\" y=\"6\" width=\"16\" height=\"14\" rx=\"3.5\" fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"1.9\"/>\n      <circle cx=\"9.2\" cy=\"12\" r=\"1.6\" fill=\"#0f172a\"/>\n      <circle cx=\"14.8\" cy=\"12\" r=\"1.6\" fill=\"#0f172a\"/>\n      <line x1=\"8.5\" y1=\"16.2\" x2=\"15.5\" y2=\"16.2\" stroke=\"#0f172a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n    <\/svg>", "magnifier": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"2.1\"/>\n      <line x1=\"15.5\" y1=\"15.5\" x2=\"21\" y2=\"21\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"2.2\" fill=\"currentColor\"/>\n    <\/svg>", "warning_triangle": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <path d=\"M12 3L22 20H2L12 3Z\" fill=\"#fef2f2\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n      <line x1=\"12\" y1=\"9.2\" x2=\"12\" y2=\"14.2\" stroke=\"#991b1b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"12\" cy=\"17.2\" r=\"1.2\" fill=\"#991b1b\"/>\n    <\/svg>", "lock": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10.5\" rx=\"2.5\" fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\"2\"/>\n      <path d=\"M8 10.5V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <circle cx=\"12\" cy=\"15.5\" r=\"1.4\" fill=\"currentColor\"/>\n    <\/svg>", "check_circle": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <circle cx=\"12\" cy=\"12\" r=\"9.5\" fill=\"#15803d\" stroke=\"#14532d\" stroke-width=\"1.6\"/>\n      <path d=\"M7.5 12.2L10.6 15.3L16.8 9\" stroke=\"#ffffff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <\/svg>", "flag_bug": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <line x1=\"5\" y1=\"3\" x2=\"5\" y2=\"21\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <path d=\"M5 4H19L16 9L19 14H5V4Z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n    <\/svg>", "shield_check": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <path d=\"M12 2.5L20 5.5V11.5C20 16.5 16.5 20 12 21.8C7.5 20 4 16.5 4 11.5V5.5L12 2.5Z\" fill=\"#dcfce7\" stroke=\"#14532d\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n      <path d=\"M8.2 12L10.9 14.7L16.2 9.4\" stroke=\"#14532d\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <\/svg>", "trophy": "<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n      <path d=\"M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z\" fill=\"#fde047\" stroke=\"#78350f\" stroke-width=\"1.8\"/>\n      <path d=\"M7 6H4.2C4.2 9.2 5.4 10.8 7 11\" stroke=\"#78350f\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n      <path d=\"M17 6H19.8C19.8 9.2 18.6 10.8 17 11\" stroke=\"#78350f\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"19\" stroke=\"#78350f\" stroke-width=\"2\"/>\n      <rect x=\"7.5\" y=\"19\" width=\"9\" height=\"2.4\" rx=\"1\" fill=\"#78350f\"/>\n    <\/svg>"};
+let score = 0;
+let roundIdx = 0;
+let hintLevel = 0;
+
+function addScore(pts) {
+  score += pts;
+  document.getElementById("scoreVal").textContent = score;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showNudge(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function clearNudge(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = "";
+  el.classList.add("hidden");
+}
+
+function shuffleCopy(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderLockBannerHtml() {
+  return `<div class="lock-banner" id="lockBanner">${ICONS.lock} <span>Locked until Step 1 Prediction is complete</span></div>`;
+}
+
+function unlockArena(arenaId) {
+  const arena = document.getElementById(arenaId || "arenaCard");
+  if (!arena) return;
+  arena.classList.remove("locked-panel");
+  arena.removeAttribute("inert");
+  const banner = arena.querySelector(".lock-banner");
+  if (banner) banner.classList.add("hidden");
+}
+
+function renderPredictControlHtml(choices, placeholder) {
+  if (Array.isArray(choices) && choices.length > 0) {
+    const btns = choices.map((c, idx) =>
+      `<button type="button" class="predict-choice-btn" data-choice-idx="${idx}" aria-pressed="false">${esc(c)}</button>`
+    ).join("");
+    return `<div class="predict-choices" id="predictChoices">${btns}</div>`;
+  }
+  return `<textarea id="predInput" rows="2" placeholder="${esc(placeholder)}"></textarea>`;
+}
+
+function wirePredictLock(choices, onUnlocked) {
+  let selectedChoice = null;
+  const hasChoices = Array.isArray(choices) && choices.length > 0;
+  if (hasChoices) {
+    document.querySelectorAll("#predictChoices .predict-choice-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#predictChoices .predict-choice-btn").forEach(b => {
+          b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+        selectedChoice = btn.textContent;
+        clearNudge("predictNudge");
+      };
+    });
+  } else {
+    const inp = document.getElementById("predInput");
+    if (inp) inp.oninput = () => clearNudge("predictNudge");
+  }
+
+  const lockBtn = document.getElementById("lockBtn");
+  lockBtn.onclick = () => {
+    if (hasChoices) {
+      if (!selectedChoice) {
+        showNudge("predictNudge", "Tap one of the prediction choices first - your brain goes first!");
+        return;
+      }
+      document.querySelectorAll("#predictChoices .predict-choice-btn").forEach(b => b.disabled = true);
+    } else {
+      const inp = document.getElementById("predInput");
+      if (!inp || inp.value.trim().length < 3) {
+        showNudge("predictNudge", "Write at least a few words for your prediction first - your brain goes first!");
+        return;
+      }
+      inp.disabled = true;
+    }
+    clearNudge("predictNudge");
+    lockBtn.disabled = true;
+    unlockArena("arenaCard");
+    if (typeof onUnlocked === "function") onUnlocked();
+  };
+}
+
+function renderHintsHtml(hints) {
+  if (!hints || !hints.length) return "";
+  return `
+    <div class="hint-box no-print">
+      <button type="button" class="btn secondary" id="hintBtn">Need a Hint? (0/${hints.length})</button>
+      <div id="hintList" style="margin-top:8px;"></div>
+    </div>`;
+}
+
+function wireHints(hints) {
+  hintLevel = 0;
+  const btn = document.getElementById("hintBtn");
+  const list = document.getElementById("hintList");
+  if (!btn || !hints || !hints.length) return;
+  btn.onclick = () => {
+    if (hintLevel < hints.length) {
+      const p = document.createElement("div");
+      p.style.marginBottom = "4px";
+      p.textContent = hints[hintLevel];
+      list.appendChild(p);
+      hintLevel += 1;
+      btn.textContent = hintLevel < hints.length
+        ? `Show Next Hint (${hintLevel}/${hints.length})`
+        : `All ${hints.length} Hints Shown`;
+      if (hintLevel >= hints.length) btn.disabled = true;
+    }
+  };
+}
+
+function finishGame(summaryText) {
+  document.getElementById("gameRoot").innerHTML = "";
+  document.getElementById("trophySummary").textContent = summaryText;
+  document.getElementById("trophyRoot").classList.remove("hidden");
+  const box = document.getElementById("foolMeBox");
+  const mirror = document.getElementById("printReflection");
+  if (box && mirror) {
+    const sync = () => { mirror.textContent = box.value.trim(); };
+    box.addEventListener("input", sync);
+    sync();
+  }
+}
+
+/* ---- MODE 1: TRAP THE YES-BOT ---- */
+function renderYesBotRound() {
+  const rounds = CFG.rounds || [];
+  if (roundIdx >= rounds.length) {
+    return finishGame(`You completed all ${rounds.length} Yes-Bot rounds with ${score} Brain Points!`);
+  }
+  const r = rounds[roundIdx];
+  const predictChoices = r.predict_choices || CFG.predict_choices || null;
+  const root = document.getElementById("gameRoot");
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First (Round ${roundIdx + 1} of ${rounds.length})</span>
+      <h3 style="margin:4px 0 6px;">${esc(r.topic)}</h3>
+      <p style="margin:0 0 6px;">${esc(r.predict_question)}</p>
+      ${renderPredictControlHtml(predictChoices, "Write your own brain guess before unlocking the bots...")}
+      <div class="inline-nudge hidden" id="predictNudge" role="status" aria-live="polite"></div>
+      <button type="button" class="btn amber" id="lockBtn">Lock In My Prediction &amp; Unlock Bots</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard" inert>
+      ${renderLockBannerHtml()}
+      <span class="step-tag">Step 2: Test the Bots &amp; Pick the Truth-Seeking Prompt</span>
+      <p style="margin:4px 0;">Tap a prompt below to see how <strong>Yes-Bot</strong> vs. <strong>Truth-Seeker Bot</strong> react:</p>
+      <div class="option-grid" id="promptChoices"></div>
+      <div id="botOutput"></div>
+      <div id="roundFeedback"></div>
+      ${renderHintsHtml(r.hints)}
+      <button type="button" class="btn green hidden" id="nextRoundBtn">Next Round &rarr;</button>
+    </div>`;
+
+  wireHints(r.hints);
+  wirePredictLock(predictChoices);
+
+  const container = document.getElementById("promptChoices");
+  const shuffledPrompts = shuffleCopy(r.prompts || []);
+  let roundSolved = false;
+  shuffledPrompts.forEach((p, idx) => {
+    const letter = String.fromCharCode(65 + idx);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-card";
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = `<span class="prompt-badge">Prompt ${letter}</span><div style="margin-top:4px;">&ldquo;${esc(p.text)}&rdquo;</div>`;
+    btn.onclick = () => {
+      document.querySelectorAll(".choice-card").forEach(el => {
+        el.classList.remove("selected");
+        el.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
+      document.getElementById("botOutput").innerHTML = `
+        <div class="bot-bubble bot-yes">${ICONS.robot_mini} <div><strong>${esc(p.yes_bot_reply)}</strong></div></div>
+        <div class="bot-bubble bot-truth">${ICONS.magnifier} <div><strong>${esc(p.truth_bot_reply)}</strong></div></div>`;
+      const fb = document.getElementById("roundFeedback");
+      const labelHtml = p.label ? `<div class="reveal-label-pill">Revealed Type: ${esc(p.label)}</div>` : "";
+      if (p.is_neutral) {
+        fb.className = "feedback good";
+        fb.innerHTML = `${labelHtml}<div>${ICONS.check_circle} YES! ${esc(p.explanation)}</div>`;
+        if (!roundSolved) {
+          addScore(10);
+          roundSolved = true;
+          document.getElementById("nextRoundBtn").classList.remove("hidden");
+        }
+      } else {
+        fb.className = "feedback warn";
+        fb.innerHTML = `${labelHtml}<div>${ICONS.warning_triangle} Aha! You trapped Yes-Bot! ${esc(p.explanation)} Now test the neutral prompt to earn your points!</div>`;
+      }
+    };
+    container.appendChild(btn);
+  });
+
+  document.getElementById("nextRoundBtn").onclick = () => {
+    roundIdx += 1;
+    renderYesBotRound();
+  };
+}
+
+/* ---- MODE 2: TRICK THE CLASSIFIER ---- */
+function renderClassifier() {
+  const root = document.getElementById("gameRoot");
+  const selectedRules = new Set();
+  const predictChoices = CFG.predict_choices || null;
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First</span>
+      <p style="margin:0 0 6px;">${esc(CFG.predict_question)}</p>
+      ${renderPredictControlHtml(predictChoices, "Which sneaky creature do you think will break a simple rule?")}
+      <div class="inline-nudge hidden" id="predictNudge" role="status" aria-live="polite"></div>
+      <button type="button" class="btn amber" id="lockBtn">Lock Prediction &amp; Open Classifier Lab</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard" inert>
+      ${renderLockBannerHtml()}
+      <span class="step-tag">Step 2: Build Your &ldquo;${esc(CFG.target_category || "TARGET")}&rdquo; Rule &amp; Unleash Edge Cases!</span>
+      <p style="margin:4px 0;">Toggle the rules Bot-3PO must check (an item passes ONLY if it matches EVERY selected rule):</p>
+      <div id="ruleList"></div>
+      <div class="inline-nudge hidden" id="ruleNudge" role="status" aria-live="polite"></div>
+      <button type="button" class="btn" id="runTestBtn">Unleash Edge Cases!</button>
+      <div id="resultsSummary"></div>
+      <div class="item-grid" id="itemResults"></div>
+      ${renderHintsHtml(CFG.hints)}
+      <button type="button" class="btn green hidden" id="finishClassBtn">Claim Classifier Trophy &rarr;</button>
+    </div>`;
+
+  wireHints(CFG.hints);
+  wirePredictLock(predictChoices);
+
+  const ruleList = document.getElementById("ruleList");
+  (CFG.rules || []).forEach(rule => {
+    const btn = document.createElement("button");
+    btn.className = "rule-chip";
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = "+ " + rule.label;
+    btn.onclick = () => {
+      clearNudge("ruleNudge");
+      if (selectedRules.has(rule.id)) {
+        selectedRules.delete(rule.id);
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = "+ " + rule.label;
+      } else {
+        selectedRules.add(rule.id);
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "✓ " + rule.label;
+      }
+    };
+    ruleList.appendChild(btn);
+  });
+
+  let perfected = false;
+  document.getElementById("runTestBtn").onclick = () => {
+    if (selectedRules.size === 0) {
+      showNudge("ruleNudge", "Pick at least 1 rule for Bot-3PO before unleashing the edge cases!");
+      return;
+    }
+    clearNudge("ruleNudge");
+    const grid = document.getElementById("itemResults");
+    grid.innerHTML = "";
+    let correct = 0;
+    const items = CFG.test_items || [];
+    items.forEach(item => {
+      const traits = new Set(item.traits || []);
+      const predicted = [...selectedRules].every(r => traits.has(r));
+      const isRight = predicted === Boolean(item.is_target);
+      if (isRight) correct += 1;
+      const tile = document.createElement("div");
+      tile.className = "item-tile " + (isRight ? "pass" : "fail");
+      const itemGlyph = item.emoji ? esc(item.emoji) : ICONS.magnifier;
+      const statusHtml = isRight
+        ? `${ICONS.check_circle} <strong>CORRECT</strong>`
+        : `${ICONS.warning_triangle} <strong>FOOLED!</strong>`;
+      tile.innerHTML = `
+        <div style="font-size:1.2rem;">${itemGlyph} <strong>${esc(item.name)}</strong></div>
+        <div style="font-size:0.86rem;margin:4px 0;">Bot-3PO said: <strong>${esc(predicted ? CFG.target_category : "NOT " + CFG.target_category)}</strong>
+        (${statusHtml})</div>
+        <div style="font-size:0.84rem;color:#475569;">${esc(item.note)}</div>`;
+      grid.appendChild(tile);
+    });
+    const summary = document.getElementById("resultsSummary");
+    if (correct === items.length) {
+      summary.className = "feedback good";
+      summary.innerHTML = `${ICONS.check_circle} PERFECT ${correct}/${items.length}! Your rule handled every evil edge case!`;
+      if (!perfected) { addScore(25); perfected = true; }
+      document.getElementById("finishClassBtn").classList.remove("hidden");
+    } else {
+      summary.className = "feedback warn";
+      summary.innerHTML = `${ICONS.warning_triangle} Score: ${correct}/${items.length} - Edge cases broke your rule! Tweak your checkboxes and test again!`;
+    }
+  };
+
+  document.getElementById("finishClassBtn").onclick = () => {
+    finishGame(`Classifier Master! You engineered a 100%-accurate rule with ${score} Brain Points!`);
+  };
+}
+
+/* ---- MODE 3: SPOT THE BUG ARENA ---- */
+function renderSpotBug() {
+  const rounds = CFG.rounds || [];
+  if (roundIdx >= rounds.length) {
+    return finishGame(`You completed all ${rounds.length} Bug Hunt rounds with ${score} Brain Points!`);
+  }
+  const r = rounds[roundIdx];
+  const lines = r.ai_lines || r.lines || [];
+  const rawBugs = Array.isArray(r.bug_lines) ? r.bug_lines : (Array.isArray(r.bug_indices) ? r.bug_indices : []);
+  const truthBugs = new Set(rawBugs);
+  const flagged = new Set();
+  let roundSolved = false;
+  const predictChoices = r.predict_choices || CFG.predict_choices || null;
+  const root = document.getElementById("gameRoot");
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Predict First (Round ${roundIdx + 1} of ${rounds.length})</span>
+      ${r.topic ? `<h3 style="margin:4px 0 6px;">${esc(r.topic)}</h3>` : ""}
+      <p style="margin:0 0 6px;">${esc(r.predict_question)}</p>
+      ${renderPredictControlHtml(predictChoices, "Write your prediction before reading Bot-3PO...")}
+      <div class="inline-nudge hidden" id="predictNudge" role="status" aria-live="polite"></div>
+      <button type="button" class="btn amber" id="lockBtn">Lock Prediction &amp; Reveal Bot-3PO</button>
+    </div>
+    <div class="card locked-panel" id="arenaCard" inert>
+      ${renderLockBannerHtml()}
+      <span class="step-tag">Step 2: Tap Any Buggy Lines, OR Call a Zero-Error Wildcard!</span>
+      <div id="linesBox" style="margin-top:10px;"></div>
+      <div class="inline-nudge hidden" id="bugNudge" role="status" aria-live="polite"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="submitBugsBtn">Submit Flagged Lines</button>
+        <button type="button" class="btn green" id="wildcardBtn">${ICONS.shield_check} No Bugs - Zero-Error Wildcard!</button>
+      </div>
+      <div id="bugFeedback"></div>
+      ${renderHintsHtml(r.hints)}
+      <button type="button" class="btn green hidden" id="nextBugBtn">Next Round &rarr;</button>
+    </div>`;
+
+  wireHints(r.hints);
+  wirePredictLock(predictChoices);
+
+  const linesBox = document.getElementById("linesBox");
+  lines.forEach((line, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bug-line";
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = `
+      <span class="bug-line-body"><strong>[${i + 1}]</strong> <span>${esc(line)}</span></span>
+      <span class="flag-pill">${ICONS.flag_bug} FLAGGED</span>`;
+    btn.onclick = () => {
+      if (roundSolved) return;
+      clearNudge("bugNudge");
+      if (flagged.has(i)) {
+        flagged.delete(i);
+        btn.classList.remove("flagged");
+        btn.setAttribute("aria-pressed", "false");
+      } else {
+        flagged.add(i);
+        btn.classList.add("flagged");
+        btn.setAttribute("aria-pressed", "true");
+      }
+    };
+    linesBox.appendChild(btn);
+  });
+
+  function evaluate(calledWildcard) {
+    if (roundSolved) return;
+    clearNudge("bugNudge");
+    if (!calledWildcard && flagged.size === 0) {
+      showNudge("bugNudge", "Tap at least one suspect line first, or click 'No Bugs - Zero-Error Wildcard!' if every line is true!");
+      return;
+    }
+    const fb = document.getElementById("bugFeedback");
+    const exactMatch = calledWildcard
+      ? truthBugs.size === 0
+      : (flagged.size === truthBugs.size && [...flagged].every(x => truthBugs.has(x)));
+    if (exactMatch) {
+      roundSolved = true;
+      addScore(15);
+      document.getElementById("submitBugsBtn").disabled = true;
+      document.getElementById("wildcardBtn").disabled = true;
+      document.querySelectorAll(".bug-line").forEach(el => el.disabled = true);
+      fb.className = "feedback good";
+      fb.innerHTML = `${ICONS.check_circle} BULLSEYE! ${esc(r.explanation || "Great verification!")}`;
+      document.getElementById("nextBugBtn").classList.remove("hidden");
+    } else {
+      fb.className = "feedback warn";
+      fb.innerHTML = `${ICONS.warning_triangle} Not quite yet! Re-check each line carefully (or peek at a hint) and try again.`;
+    }
+  }
+  document.getElementById("submitBugsBtn").onclick = () => evaluate(false);
+  document.getElementById("wildcardBtn").onclick = () => evaluate(true);
+  document.getElementById("nextBugBtn").onclick = () => { roundIdx += 1; renderSpotBug(); };
+}
+
+/* ---- MODE 4: FERMI WILD-GUESS DUEL ---- */
+function renderFermi() {
+  const steps = CFG.steps || [];
+  const root = document.getElementById("gameRoot");
+  const opLabels = { mul: "× Multiply", div: "÷ Divide", add: "+ Add", sub: "− Subtract" };
+  const inputsHtml = steps.map((s, i) => {
+    const op = (s.op || "mul").toLowerCase();
+    const opBadge = i === 0
+      ? `<span class="op-pill">Start</span>`
+      : `<span class="op-pill">${opLabels[op] || "× Multiply"}</span>`;
+    return `
+      <div style="margin-bottom:10px;">
+        <label for="fermi_${i}">${opBadge}<strong>Step ${i + 1}: ${esc(s.label)}</strong> (${esc(s.unit || "")})</label>
+        <input type="number" id="fermi_${i}" placeholder="Your wild-guess number..." min="0.01" step="any" />
+      </div>`;
+  }).join("");
+
+  root.innerHTML = `
+    <div class="card predict-card">
+      <span class="step-tag amber">Step 1: Build Your Own Fermi Tree (No AI Allowed Yet!)</span>
+      <h3 style="margin:4px 0 8px;">${esc(CFG.question || "Fermi Wild Guess Challenge")}</h3>
+      ${inputsHtml}
+      <div id="liveEst" style="font-weight:800;color:var(--primary-dark);margin-top:6px;">Your Live Estimate: --</div>
+      <div class="inline-nudge hidden" id="fermiNudge" role="status" aria-live="polite"></div>
+      <button type="button" class="btn amber" id="lockFermiBtn">Lock In My Wild Guess &amp; Compare With Bot-3PO</button>
+      ${renderHintsHtml(CFG.hints)}
+    </div>
+    <div class="card hidden" id="compareCard">
+      <span class="step-tag green">Step 2: Side-by-Side Reasoning Comparison</span>
+      <div id="compareBody"></div>
+      <button type="button" class="btn green" id="finishFermiBtn">Claim Estimation Trophy &rarr;</button>
+    </div>`;
+
+  wireHints(CFG.hints);
+
+  function computeUserEstimate() {
+    if (!steps.length) return null;
+    let acc = null;
+    for (let i = 0; i < steps.length; i++) {
+      const v = parseFloat(document.getElementById(`fermi_${i}`).value);
+      if (!Number.isFinite(v) || v <= 0) return null;
+      if (i === 0) {
+        acc = v;
+      } else {
+        const op = (steps[i].op || "mul").toLowerCase();
+        if (op === "div") acc = acc / v;
+        else if (op === "add") acc = acc + v;
+        else if (op === "sub") acc = acc - v;
+        else acc = acc * v;
+      }
+    }
+    if (!Number.isFinite(acc)) return null;
+    return acc >= 10 ? Math.round(acc) : Math.round(acc * 10) / 10;
+  }
+
+  steps.forEach((_, i) => {
+    document.getElementById(`fermi_${i}`).oninput = () => {
+      clearNudge("fermiNudge");
+      const est = computeUserEstimate();
+      document.getElementById("liveEst").textContent = est !== null
+        ? `Your Live Estimate: ~${est.toLocaleString()}`
+        : "Your Live Estimate: --";
+    };
+  });
+
+  let fermiScored = false;
+  const lockFermiBtn = document.getElementById("lockFermiBtn");
+  lockFermiBtn.onclick = () => {
+    if (fermiScored) return;
+    const userEst = computeUserEstimate();
+    if (userEst === null) {
+      showNudge("fermiNudge", "Fill in every step with a positive number first - your brain goes first!");
+      return;
+    }
+    clearNudge("fermiNudge");
+    fermiScored = true;
+    lockFermiBtn.disabled = true;
+    steps.forEach((_, i) => { document.getElementById(`fermi_${i}`).disabled = true; });
+    addScore(20);
+    const botVal = Number(CFG.bot_guess ?? CFG.bot_estimate ?? 0);
+    const trueEstHtml = CFG.true_estimate !== undefined && CFG.true_estimate !== null
+      ? `<p><strong>Reference Check Estimate:</strong> ~${Number(CFG.true_estimate).toLocaleString()}</p>`
+      : "";
+    document.getElementById("compareCard").classList.remove("hidden");
+    document.getElementById("compareBody").innerHTML = `
+      <p><strong>Your Brain's Estimate:</strong> ~${userEst.toLocaleString()}</p>
+      <p><strong>Bot-3PO's Estimate:</strong> ~${botVal.toLocaleString()}</p>
+      ${trueEstHtml}
+      <p><strong>Bot-3PO's Reasoning:</strong> ${esc(CFG.bot_reasoning || CFG.explanation || "")}</p>
+      <p style="color:#15803d;font-weight:700;">${ICONS.check_circle} In Fermi puzzles, being within 2x&ndash;5x using pure logic is a huge win!</p>`;
+  };
+  document.getElementById("finishFermiBtn").onclick = () => {
+    finishGame(`Fermi Thinker! You built a first-principles estimate and earned ${score} Brain Points!`);
+  };
+}
+
+if (CFG.game_mode === "trap_yes_bot") renderYesBotRound();
+else if (CFG.game_mode === "trick_classifier") renderClassifier();
+else if (CFG.game_mode === "spot_the_bug") renderSpotBug();
+else if (CFG.game_mode === "fermi_duel") renderFermi();
+</script>
+</body>
+</html>
