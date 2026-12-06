@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sync all skills in ./skills/ AND specialist agents in ./agents/ to .agents/
-# (project + home) and global Antigravity (~/.gemini/config/) + OpenCode
-# (~/.config/opencode/) directories so everything is discoverable in both tools.
+# Sync all skills in ./skills/ AND specialist agents in ./agents/ across major
+# Agent Skills-compatible hosts:
+#   - Universal / Codex CLI / Antigravity / OpenCode: ./.agents/ and ~/.agents/
+#   - Claude Code: ./.claude/ and ~/.claude/
+#   - Antigravity global: ~/.gemini/config/
+#   - OpenCode global: ~/.config/opencode/
+#   - Cursor (opt-in via --cursor): ./.cursor/ and ~/.cursor/
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -11,28 +15,39 @@ SKILLS_SOURCE_DIR="$REPO_ROOT/skills"
 AGENTS_SOURCE_DIR="$REPO_ROOT/agents"
 
 PROJECT_AGENTS_ROOT="$REPO_ROOT/.agents"
+PROJECT_CLAUDE_ROOT="$REPO_ROOT/.claude"
+PROJECT_CURSOR_ROOT="$REPO_ROOT/.cursor"
+
 HOME_AGENTS_ROOT="${HOME}/.agents"
+CLAUDE_ROOT="${HOME}/.claude"
 ANTIGRAVITY_ROOT="${HOME}/.gemini/config"
 OPENCODE_ROOT="${HOME}/.config/opencode"
+CURSOR_ROOT="${HOME}/.cursor"
 
 MODE="symlink"
 SCOPE="all"
 ACTION="sync"
+INCLUDE_CURSOR=0
 
 usage() {
   cat <<'EOF'
 Usage: ./scripts/sync-skills.sh [options]
 
-Syncs both skills/ and agents/ to .agents, Antigravity, and OpenCode.
+Syncs both skills/ and agents/ to Claude Code, Antigravity, OpenCode, Codex (.agents), and optionally Cursor.
 
 Options:
-  --all        Sync to repo .agents/, ~/.agents/, Antigravity, and OpenCode (default)
-  --project    Sync only to repo .agents/
-  --global     Sync only to ~/.agents/, ~/.gemini/config/, and ~/.config/opencode/
-  --copy       Copy files/directories instead of creating symlinks
-  --status     Show sync status across all target directories
-  --unlink     Remove symlinks/copies managed by this repo from selected targets
-  -h, --help   Show this help message
+  --all          Sync to project (.agents, .claude) + global (~/.agents, ~/.claude, ~/.gemini/config, ~/.config/opencode) [default]
+  --project      Sync only to repo-local .agents/ and .claude/
+  --global       Sync only to global ~/.agents/, ~/.claude/, ~/.gemini/config/, and ~/.config/opencode/
+  --claude       Sync only to Claude Code (.claude/ and ~/.claude/)
+  --antigravity  Sync only to Antigravity (.agents/ and ~/.gemini/config/)
+  --opencode     Sync only to OpenCode (.agents/ and ~/.config/opencode/)
+  --codex        Sync only to Codex / universal standard (.agents/ and ~/.agents/)
+  --cursor       Also include Cursor (.cursor/ and ~/.cursor/)
+  --copy         Copy files/directories instead of creating symlinks
+  --status       Show sync status across selected target directories
+  --unlink       Remove symlinks/copies managed by this repo from selected targets
+  -h, --help     Show this help message
 EOF
 }
 
@@ -41,6 +56,11 @@ while [[ $# -gt 0 ]]; do
     --all) SCOPE="all" ;;
     --project) SCOPE="project" ;;
     --global) SCOPE="global" ;;
+    --claude) SCOPE="claude" ;;
+    --antigravity) SCOPE="antigravity" ;;
+    --opencode) SCOPE="opencode" ;;
+    --codex) SCOPE="codex" ;;
+    --cursor) INCLUDE_CURSOR=1 ;;
     --copy) MODE="copy" ;;
     --status) ACTION="status" ;;
     --unlink) ACTION="unlink" ;;
@@ -53,15 +73,38 @@ done
 ROOTS=()
 case "$SCOPE" in
   all)
-    ROOTS=("$PROJECT_AGENTS_ROOT" "$HOME_AGENTS_ROOT" "$ANTIGRAVITY_ROOT" "$OPENCODE_ROOT")
+    ROOTS=(
+      "$PROJECT_AGENTS_ROOT"
+      "$PROJECT_CLAUDE_ROOT"
+      "$HOME_AGENTS_ROOT"
+      "$CLAUDE_ROOT"
+      "$ANTIGRAVITY_ROOT"
+      "$OPENCODE_ROOT"
+    )
     ;;
   project)
-    ROOTS=("$PROJECT_AGENTS_ROOT")
+    ROOTS=("$PROJECT_AGENTS_ROOT" "$PROJECT_CLAUDE_ROOT")
     ;;
   global)
-    ROOTS=("$HOME_AGENTS_ROOT" "$ANTIGRAVITY_ROOT" "$OPENCODE_ROOT")
+    ROOTS=("$HOME_AGENTS_ROOT" "$CLAUDE_ROOT" "$ANTIGRAVITY_ROOT" "$OPENCODE_ROOT")
+    ;;
+  claude)
+    ROOTS=("$PROJECT_CLAUDE_ROOT" "$CLAUDE_ROOT")
+    ;;
+  antigravity)
+    ROOTS=("$PROJECT_AGENTS_ROOT" "$ANTIGRAVITY_ROOT")
+    ;;
+  opencode)
+    ROOTS=("$PROJECT_AGENTS_ROOT" "$OPENCODE_ROOT")
+    ;;
+  codex)
+    ROOTS=("$PROJECT_AGENTS_ROOT" "$HOME_AGENTS_ROOT")
     ;;
 esac
+
+if [[ "$INCLUDE_CURSOR" -eq 1 ]]; then
+  ROOTS+=("$PROJECT_CURSOR_ROOT" "$CURSOR_ROOT")
+fi
 
 if [[ ! -d "$SKILLS_SOURCE_DIR" ]]; then
   echo "Error: source skills directory not found at $SKILLS_SOURCE_DIR" >&2

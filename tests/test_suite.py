@@ -272,6 +272,7 @@ class TestKidsAISkillSuite(unittest.TestCase):
             (social, "social-media-producer"),
         ]:
             self.assertTrue(doc.startswith("---\n"), f"{name} missing YAML frontmatter")
+            self.assertIn(f"name: {name}", doc)
             self.assertIn("description:", doc)
             self.assertIn("mode: all", doc)
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Outsmart AI Skills — Open-Source STEM &amp; AI Literacy for Ages 6–14</title>
-<meta name="description" content="Open-source, Zero-PII AI skills that turn Antigravity and OpenCode into a kids STEM &amp; AI-literacy studio: printable Predict-First Case Files, offline HTML5 mini-games, and spaced error re-injection." />
+<meta name="description" content="Open-source, Zero-PII AI skills (Claude Code, Antigravity, OpenCode, Codex) that turn any coding agent into a kids STEM &amp; AI-literacy studio: printable Predict-First Case Files, offline HTML5 mini-games, and spaced error re-injection." />
 <meta name="theme-color" content="#0b1120" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Outsmart AI Skills — Let Kids Outsmart the AI" />
@@ -158,12 +158,12 @@
   <!-- HERO -->
   <section class="hero">
     <div>
-      <span class="pill">Open-Source AI Skills · Antigravity + OpenCode</span>
+      <span class="pill">Open-Source SKILL.md · Claude Code · Antigravity · OpenCode · Codex</span>
       <h1>Don't Let AI Think For Kids.<br><span class="grad">Let Kids Outsmart the AI.</span></h1>
       <p class="lead">
-        A 4-skill suite that turns <strong>Antigravity</strong> and <strong>OpenCode</strong> into a
-        personalized kids STEM &amp; AI-literacy studio: printable <em>Predict-First</em> Case Files,
-        confused alien sidekicks, offline HTML5 mini-games, and spaced error re-injection.
+        A cross-agent <strong>AI Skills &amp; Specialist Agents suite</strong> that works in <strong>Claude Code</strong>,
+        <strong>Antigravity</strong>, <strong>OpenCode</strong>, <strong>Codex</strong>, and any <code>SKILL.md</code> host:
+        printable <em>Predict-First</em> Case Files, confused alien sidekicks, offline HTML5 mini-games, and spaced error re-injection.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#explorer">Try Interactive Demos ↓</a>
@@ -180,21 +180,23 @@ cd outsmart-ai-skills
 ./scripts/sync-skills.sh</pre>
       </div>
       <div class="muted" style="font-size:0.84rem;">
-        Syncs all skills &amp; specialist agents into <code>.agents/</code>, <code>~/.agents/</code>,
-        <code>~/.gemini/config/</code> (Antigravity), and <code>~/.config/opencode/</code> (OpenCode).
+        Syncs all skills &amp; specialist agents into <code>.agents/</code>, <code>.claude/</code> (Claude Code),
+        <code>~/.gemini/config/</code> (Antigravity), and <code>~/.config/opencode/</code> (OpenCode). Add <code>--cursor</code> for Cursor.
       </div>
     </div>
   </section>
 
-  <!-- ANTIGRAVITY vs OPENCODE SWITCHER -->
+  <!-- AGENT HOST SWITCHER -->
   <section class="toggle-bar">
     <div>
       <strong style="font-size:1rem;">Choose Your Agent Host:</strong>
-      <div class="muted" id="hostDesc" style="margin-top:2px;">Showing setup paths &amp; live prompts tailored for <strong>Antigravity</strong>.</div>
+      <div class="muted" id="hostDesc" style="margin-top:2px;">Showing setup paths &amp; live prompts tailored for <strong>Claude Code</strong>.</div>
     </div>
-    <div class="seg" role="tablist">
-      <button class="active" id="btnAgy" onclick="setHost('antigravity')">Antigravity</button>
+    <div class="seg" role="tablist" style="flex-wrap:wrap;">
+      <button class="active" id="btnClaude" onclick="setHost('claude')">Claude Code</button>
+      <button id="btnAgy" onclick="setHost('antigravity')">Antigravity</button>
       <button id="btnOc" onclick="setHost('opencode')">OpenCode</button>
+      <button id="btnCodex" onclick="setHost('codex')">Codex / Any Agent</button>
     </div>
   </section>
 
@@ -424,33 +426,55 @@ function copyCloneCmd(btn) {
   copyText(lines.join(" && "), btn);
 }
 const HOST_DATA = {
+  claude: {
+    label: "Claude Code",
+    desc: 'Showing setup paths &amp; live prompts tailored for <strong>Claude Code</strong> (discovers <code>.claude/skills/</code>, <code>~/.claude/skills/</code> &amp; native subagents in <code>.claude/agents/</code>).',
+    snippet: `# 1. Sync skills & specialist agents to Claude Code (.claude/ and ~/.claude/)
+./scripts/sync-skills.sh --claude
+
+# 2. Launch Claude Code and ask naturally (or invoke /kids-casefile-worksheet):
+claude
+> "Make Case File #1 about deep-sea creatures for a 9-year-old + a Trap-the-Yes-Bot HTML game."`
+  },
   antigravity: {
     label: "Antigravity",
-    desc: 'Showing setup paths & live prompts tailored for <strong>Antigravity</strong> (discovers <code>.agents/skills/</code> &amp; <code>~/.gemini/config/skills/</code>).',
-    snippet: `# 1. Sync once so Antigravity discovers all 4 skills globally & in-project
-./scripts/sync-skills.sh --status
+    desc: 'Showing setup paths &amp; live prompts tailored for <strong>Antigravity</strong> (discovers <code>.agents/skills/</code> &amp; <code>~/.gemini/config/skills/</code>).',
+    snippet: `# 1. Sync once so Antigravity discovers all skills globally & in-project
+./scripts/sync-skills.sh --antigravity
 
 # 2. In Antigravity chat, just ask naturally (skills auto-activate):
 "Make Case File #1 about deep-sea creatures for a 9-year-old + a Trap-the-Yes-Bot HTML game."`
   },
   opencode: {
     label: "OpenCode",
-    desc: 'Showing setup paths & live prompts tailored for <strong>OpenCode</strong> (discovers <code>.agents/skills/</code> &amp; <code>~/.config/opencode/skills/</code> — works on local vLLM too!).',
-    snippet: `# 1. Sync once so OpenCode discovers all 4 skills automatically
-./scripts/sync-skills.sh --status
+    desc: 'Showing setup paths &amp; live prompts tailored for <strong>OpenCode</strong> (discovers <code>.agents/skills/</code> &amp; <code>~/.config/opencode/</code> — works on local vLLM too!).',
+    snippet: `# 1. Sync skills & native @agents to OpenCode
+./scripts/sync-skills.sh --opencode
 
 # 2. Launch OpenCode in any folder and prompt naturally:
 opencode
 > "Use kids-outsmart-sidekick as Zorp-9 so my 9yo can teach fractions, then log progress in kids-growth-coach."`
+  },
+  codex: {
+    label: "Codex / Any SKILL.md Agent",
+    desc: 'Showing setup paths for <strong>OpenAI Codex CLI, Cursor &amp; any open Agent Skills host</strong> (uses universal <code>.agents/skills/</code> &amp; <code>~/.agents/skills/</code>; add <code>--cursor</code> for Cursor).',
+    snippet: `# 1. Sync to the open cross-agent standard (.agents/ & ~/.agents/)
+./scripts/sync-skills.sh --codex    # add --cursor if using Cursor
+
+# 2. Run your agent in any workspace and ask naturally:
+codex
+> "Use kids-casefile-worksheet to generate Case File #1 on oceans for ages 9-11."`
   }
 };
 
-let currentHost = "antigravity";
+let currentHost = "claude";
 
 function setHost(host) {
   currentHost = host;
+  document.getElementById("btnClaude").classList.toggle("active", host === "claude");
   document.getElementById("btnAgy").classList.toggle("active", host === "antigravity");
   document.getElementById("btnOc").classList.toggle("active", host === "opencode");
+  document.getElementById("btnCodex").classList.toggle("active", host === "codex");
   document.getElementById("hostDesc").innerHTML = HOST_DATA[host].desc;
   document.getElementById("hostSnippet").textContent = HOST_DATA[host].snippet;
   document.getElementById("hostNameInline").textContent = HOST_DATA[host].label;
@@ -530,7 +554,7 @@ function showMiniBot(isNeutral) {
   }
 }
 
-setHost("antigravity");
+setHost("claude");
 resetZorp();
 </script>
 </body>

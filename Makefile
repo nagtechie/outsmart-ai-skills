@@ -54,10 +54,16 @@ help: ## Show all available commands and configurable variables
 	@echo "  make voices LOCALE=en-US GENDER=Male"
 	@echo ""
 
-# ---- Skill Sync (Antigravity + OpenCode) ----
+# ---- Skill & Agent Sync (Claude Code, Antigravity, OpenCode, Codex) ----
 
-sync: ## Sync all skills to .agents/skills, ~/.agents/skills, Antigravity & OpenCode
+sync: ## Sync all skills & agents to .agents, .claude, Claude Code, Antigravity & OpenCode
 	./scripts/sync-skills.sh
+
+sync-claude: ## Sync skills & agents to Claude Code (.claude/ and ~/.claude/)
+	./scripts/sync-skills.sh --claude
+
+sync-codex: ## Sync skills & agents to Codex / universal standard (.agents/ and ~/.agents/)
+	./scripts/sync-skills.sh --codex
 
 sync-status: ## Show symlink sync status across all agent targets
 	./scripts/sync-skills.sh --status

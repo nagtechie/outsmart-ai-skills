@@ -1,12 +1,12 @@
 # Outsmart AI Skills (`outsmart-ai-skills`)
 
-An open, cross-agent **AI Skills suite** (compatible with **Antigravity** and **OpenCode**) designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
+An open, cross-agent **AI Skills suite** following the open `SKILL.md` standard — works natively with **Claude Code**, **Antigravity**, **OpenCode**, **OpenAI Codex CLI**, **Cursor**, and any `SKILL.md`-compatible agent. Designed to build authentic childhood intelligence, curiosity, and critical AI literacy across **Science, Math, Technology, Communication, Logic, and Systems Thinking**.
 
 Instead of using AI as an answer machine, every skill flips the dynamic so children **predict first, catch flaws, teach confused bots, run real-world experiments, and outsmart statistical clichés**.
 
 ![Outsmart AI Skills Architecture](./docs/assets/hero-workflow.svg)
 
-> **Live Interactive Playground:** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to toggle **Antigravity ↔ OpenCode**, flip through real Case File previews, and play a live *Trap the Yes-Bot* demo.
+> **Live Interactive Playground:** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to switch between **Claude Code, Antigravity, OpenCode & Codex**, flip through real Case File previews, and play a live *Trap the Yes-Bot* demo.
 > **Creator Video Pack:** Editable 9:16 YouTube Short storyboard at [`docs/video/short-9x16.html`](./docs/video/short-9x16.html) + full scripts in [`docs/video/YOUTUBE_SCRIPTS.md`](./docs/video/YOUTUBE_SCRIPTS.md).
 
 ## Included Skills
@@ -18,37 +18,40 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 | **`kids-interactive-lab`** | Offline HTML5 Mini-Games + Reality Labs | Generates standalone single-file HTML mini-games (*Trap the Yes-Bot*, *Trick the Classifier*, *Spot the Bug Arena*, *Fermi Wild-Guess Duel*) plus printable 1-page **Screen-to-World Physical Experiment Cards**. |
 | **`kids-growth-coach`** | Stateful Tracker + Unplugged Play | Zero-PII local `kid-profile.json` engine with **spaced error re-injection**, every-4th-case 4-subject **interleaving**, ~1-in-5 **Zero-Error Wildcard** scheduling, printable 1-page **Growth Map & Trophy Wall** PDF, and unplugged games for ages 6–8. |
 | **`kinetic-short-video`** | 30fps Voiced MP4 + HTML5 Player | Generates animated 9:16 YouTube Shorts / Reels or 16:9 explainers from editable JSON storyboards with switchable **male, female, kid, and international neural voices** (318 Edge-TTS voices), exact word-synced karaoke captions, and synthesized music/chimes. |
-| **`kids-review-council`** | Specialist Agent Orchestrator | Runs the **Master Teacher & Curriculum PO** (`agents/kids-teacher-po.md`) and **Kids Learning UX Designer** (`agents/kids-ux-designer.md`) to audit, simplify, and redesign skills and templates in Antigravity or OpenCode. |
+| **`kids-review-council`** | Specialist Agent Orchestrator | Runs the **Master Teacher & Curriculum PO** (`agents/kids-teacher-po.md`), **Kids Learning UX Designer** (`agents/kids-ux-designer.md`), and **Social Media Producer** (`agents/social-media-producer.md`) across Claude Code, Antigravity, OpenCode, or Codex. |
 
 ## Specialist Review Agents (`agents/`)
 
 | Agent | Role & Decision Authority | How to Invoke |
 | :--- | :--- | :--- |
-| **`kids-teacher-po`** | **Master K–8 Teacher & Product Owner:** Decides which skills to add/simplify, aligns with NGSS / CCSS / CSTA / AI4K12, calibrates age-band rigor (6–8, 9–11, 12–14), and cuts template bloat. | OpenCode: `@kids-teacher-po` · Antigravity: *"Have the Teacher agent review our skills"* |
-| **`kids-ux-designer`** | **Kids Learning UX & Visual Designer:** Owns colors, B&W print contrast, dyslexia/ADHD ergonomics, layouts, typography, SVG icons/badges, and HTML/video visual QA. | OpenCode: `@kids-ux-designer` · Antigravity: *"Have the UX agent review our templates"* |
-| **`social-media-producer`** | **Video, Slide Deck & Infographic Specialist:** Owns YouTube Shorts/Long-Form, LinkedIn/IG PDF carousels, X.com infographics, video pacing, captions, thumbnails, and social repurposing. | OpenCode: `@social-media-producer` · Antigravity: *"Have the Social Media agent review our Shorts & infographics"* |
+| **`kids-teacher-po`** | **Master K–8 Teacher & Product Owner:** Decides which skills to add/simplify, aligns with NGSS / CCSS / CSTA / AI4K12, calibrates age-band rigor (6–8, 9–11, 12–14), and cuts template bloat. | Claude Code / OpenCode: `kids-teacher-po` (`@kids-teacher-po`) · Any host: *"Have the Teacher agent review our skills"* |
+| **`kids-ux-designer`** | **Kids Learning UX & Visual Designer:** Owns colors, B&W print contrast, dyslexia/ADHD ergonomics, layouts, typography, SVG icons/badges, and HTML/video visual QA. | Claude Code / OpenCode: `kids-ux-designer` (`@kids-ux-designer`) · Any host: *"Have the UX agent review our templates"* |
+| **`social-media-producer`** | **Video, Slide Deck & Infographic Specialist:** Owns YouTube Shorts/Long-Form, LinkedIn/IG PDF carousels, X.com infographics, video pacing, captions, thumbnails, and social repurposing. | Claude Code / OpenCode: `social-media-producer` (`@social-media-producer`) · Any host: *"Have the Social Media agent review our Shorts & infographics"* |
 
 ![Prompt-to-Printable Walkthrough](./docs/assets/demo-walkthrough.svg)
 
 ## Quick Start
 
-### 1. Sync Skills to `.agents` (Antigravity + OpenCode)
+### 1. Sync Skills & Agents (Claude Code, Antigravity, OpenCode, Codex & Cursor)
 
 ```bash
 ./scripts/sync-skills.sh
 ```
 
-This links every skill in `skills/` into:
-- `./.agents/skills/` (project-level discovery for both Antigravity and OpenCode)
-- `~/.agents/skills/` (user-level `.agents` standard directory)
-- `~/.gemini/config/skills/` (Antigravity global skills)
-- `~/.config/opencode/skills/` (OpenCode global skills)
+This links every skill in `skills/` and specialist agent in `agents/` into:
+- **Universal / Codex CLI / Antigravity / OpenCode:** `./.agents/` and `~/.agents/`
+- **Claude Code:** `./.claude/` and `~/.claude/`
+- **Antigravity (global):** `~/.gemini/config/`
+- **OpenCode (global):** `~/.config/opencode/`
+- **Cursor (opt-in):** pass `--cursor` to also link `./.cursor/` and `~/.cursor/`
 
 Useful flags:
 - `./scripts/sync-skills.sh --status` — check symlink status across all targets
-- `./scripts/sync-skills.sh --project` — sync only to repo `.agents/skills/`
-- `./scripts/sync-skills.sh --global` — sync only to user-global directories
-- `./scripts/sync-skills.sh --copy` — copy directories instead of symlinking
+- `./scripts/sync-skills.sh --claude` — sync only Claude Code (`.claude/` and `~/.claude/`)
+- `./scripts/sync-skills.sh --codex` — sync only Codex / universal `.agents/`
+- `./scripts/sync-skills.sh --antigravity` / `--opencode` — sync a single host
+- `./scripts/sync-skills.sh --project` / `--global` — limit to repo-local or user-global paths
+- `./scripts/sync-skills.sh --copy` — copy files instead of symlinking
 - `./scripts/sync-skills.sh --unlink` — cleanly remove symlinks managed by this repo
 
 ### 2. Run Everything Easily via `Makefile`

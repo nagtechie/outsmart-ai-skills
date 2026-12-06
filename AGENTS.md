@@ -1,4 +1,4 @@
-# Kids AI Skill Suite — Agent Rules (Antigravity & OpenCode)
+# Outsmart AI Skills — Cross-Agent Rules (Claude Code, Antigravity, OpenCode, Codex)
 
 ## Purpose
 This repository hosts a portable, cross-agent suite of skills for authentic children's cognitive & AI-literacy development across Science, Math, Technology, Communication, Logic, and Systems Thinking.
@@ -13,7 +13,7 @@ This repository hosts a portable, cross-agent suite of skills for authentic chil
 
 ## Engineering Conventions
 - Keep all Python scripts dependency-free (Python 3 stdlib + `google-chrome`/`chromium` + `pdftoppm` for PDF rendering and QA).
-- Skill scripts must resolve `shared/` via `Path(__file__).resolve().parents[3] / "shared"` so symlinks into `.agents/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/` work seamlessly.
+- Skill scripts must resolve `shared/` via `Path(__file__).resolve().parents[3] / "shared"` so symlinks into `.agents/skills/`, `.claude/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/` work seamlessly.
 - Visually inspect every generated PDF via `pdftoppm` to verify exact page counts and clean print margins.
 - Run `./scripts/sync-skills.sh` after adding or renaming a skill under `skills/` or an agent under `agents/`.
 
@@ -21,4 +21,4 @@ This repository hosts a portable, cross-agent suite of skills for authentic chil
 - **Curriculum & Product Owner (`agents/kids-teacher-po.md`):** Owns skill roadmap, scope/simplification, K-8 standards (NGSS, CCSS-M, CCSS-ELA, CSTA, AI4K12), and developmental calibration across ages 6-14.
 - **Kids Learning UX Designer (`agents/kids-ux-designer.md`):** Owns visual hierarchy, color & grayscale contrast, dyslexia/ADHD accessibility, handwriting ergonomics, icons/badges, print margins, and interactive/video ergonomics.
 - **Social Media Video, Slide Deck & Infographic Specialist (`agents/social-media-producer.md`):** Owns YouTube Shorts/Long-Form, LinkedIn/IG PDF carousels, X.com infographics, video pacing/audio/captions, thumbnails, and platform safe zones.
-- Invoke any combination via `kids-review-council` (Antigravity & OpenCode) or natively as `@kids-teacher-po`, `@kids-ux-designer`, and `@social-media-producer` in OpenCode.
+- Invoke any combination via `kids-review-council` (Claude Code, Antigravity, OpenCode, Codex) or natively as subagents (`kids-teacher-po`, `kids-ux-designer`, `social-media-producer`) in Claude Code and OpenCode.

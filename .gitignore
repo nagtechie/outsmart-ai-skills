@@ -10,6 +10,10 @@ tmp/
 output/
 .agents/skills/
 .agents/agents/
+.claude/skills/
+.claude/agents/
+.cursor/skills/
+.cursor/agents/
 kid-profiles/
 *.png
 !docs/assets/*.png

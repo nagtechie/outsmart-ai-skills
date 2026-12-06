@@ -41,10 +41,10 @@ Orchestrate rigorous, role-faithful reviews and redesigns using the repository's
    - **Social hooks, video pacing/editing, audio/captions, slide decks/carousels, infographics, platform safe zones** → `social-media-producer` has final authority.
    - **Shared trade-offs** → present the reconciled recommendation clearly and ask the user which `P0`/`P1` items to implement first!
 
-### In OpenCode (Native Agents)
-All three agents are synced directly to `~/.config/opencode/agents/` and `.agents/agents/`, so you can invoke them natively:
-- Mention **`@kids-teacher-po`**, **`@kids-ux-designer`**, or **`@social-media-producer`** directly in chat (or switch to them via Tab).
-- Or ask the main agent to run a parallel Council review delegating to them together.
+### In Claude Code & OpenCode (Native Subagents)
+All three agents include `name`, `description`, and `mode: all` frontmatter and are synced directly into `.claude/agents/`, `~/.claude/agents/` (Claude Code), and `.agents/agents/`, `~/.config/opencode/agents/` (OpenCode):
+- **Claude Code:** Ask *"Use the `kids-teacher-po` and `kids-ux-designer` subagents to review our skills"* (or invoke them via `/agents`).
+- **OpenCode:** Mention **`@kids-teacher-po`**, **`@kids-ux-designer`**, or **`@social-media-producer`** directly in chat (or switch to them via Tab).
 
 ## Grounding & Verification Rules
 - **Inspect real files and real rendered PNGs** (`docs/assets/preview_*.png`, `skills/*/SKILL.md`, `shared/design_tokens.py`, `skills/*/scripts/*.py`)—never produce generic advice without citing exact file paths and lines.
