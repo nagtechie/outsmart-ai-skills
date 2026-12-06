@@ -10,7 +10,7 @@ Instead of using AI as an answer machine, every skill flips the dynamic so child
 
 ![Outsmart AI Skills Architecture](./docs/assets/hero-workflow.svg)
 
-> **Live Interactive Playground (No Install Required):** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to browse the **Free Weekend Starter Pack** (6 printable Case File PDFs + Parent Keys across ages 6–14, 1 Kitchen Reality Lab, 1 Growth Map, and 5 playable browser games across all 4 modes) and copy setup prompts for **Claude Code, Antigravity, OpenCode & Codex**.
+> **Live Interactive Playground (No Install Required):** Visit **https://nagtechie.github.io/outsmart-ai-skills/** (or open [`docs/index.html`](./docs/index.html) locally) to browse the **Free Weekend Starter Pack** (6 printable Case File PDFs + Parent Keys across ages 6–14, 1 Kitchen Reality Lab, 1 Growth Map, and 5 interactive HTML5 AI labs across all 4 modes) and copy setup prompts for **Claude Code, Antigravity, OpenCode & Codex**.
 
 ## Included Skills
 
